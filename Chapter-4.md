@@ -127,7 +127,7 @@ Click over every example to see the corresponding output:
 ####   · [Prediction of acceptor splice sites](https://github.com/Victorg1999/geneid/wiki/Acceptor)
 ####   · [Prediction of exons](https://github.com/Victorg1999/geneid/wiki/Geneid-Samples)
 ####   · [Gene prediction](https://github.com/Victorg1999/geneid/wiki/Gene-Prediction)
-*   [External information 1: annotations](./samples_html/evidences.html)
+####   · [External information 1: annotations](https://github.com/Victorg1999/geneid/wiki/Re-annotation)
 *   [External information 2: sequence homology](./samples_html/sr.html)
 
 This the sequence used to generate these outputs: [test.fa](./sequence/test.fa)
