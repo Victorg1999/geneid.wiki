@@ -2,13 +2,7 @@
 
 ### Table of contents:
 
-1.  [FASTA format](#fasta)
-2.  [General considerations](#main)
-3.  [geneid command line options](#menu)
-4.  [geneid output formats](#output)
-5.  [Samples](#samples)
-6.  [Multi-fasta files](#multi)
-7.  [INDEX](./../index.html)
+[INDEX](./../index.html) ·. [FASTA format](#fasta) ·. [General considerations](#main) ·. [geneid command line options](#menu) ·. [geneid output formats](#output) ·. [Samples](#samples) ·. [Multi-fasta files](#multi)
 
 ## FASTA format
 
