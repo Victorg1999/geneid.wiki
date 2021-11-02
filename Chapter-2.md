@@ -1,6 +1,4 @@
-# Chapter 2
-
-## **Signals Exons and Genes**
+# ## **Signals Exons and Genes**
 
 * * *
 
