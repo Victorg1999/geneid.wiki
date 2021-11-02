@@ -108,6 +108,7 @@ satisfactory so this problem will be solved in next releases.
 [Chapter 4](https://github.com/Victorg1999/geneid/wiki/Chapter-4) -
 [Chapter 6](https://github.com/Victorg1999/geneid/wiki/Chapter-6)
 
+[Back to top](#top) 
 
 Enrique Blanco Garcia &copy; 2003<br><p><br><p>
 </center>
