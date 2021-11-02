@@ -1,11 +1,6 @@
 <html>
 <head>
-<style type="text/css">
-div.bulk { text-align: justify }
-</style>
-<title>
-geneid docs
-</title>
+
 </head>
 
 <BODY 
