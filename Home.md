@@ -1,6 +1,3 @@
-Geneid Documentation v1.2
-
-  
 **Geneid v 1.2 Documentation**
 
 * * *
