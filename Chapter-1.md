@@ -43,7 +43,7 @@ _Comments, suggestions and other questions will be warmly welcomed by the author
 
 *   [geneid@imim.es](mailto:geneid@imim.es)
 
-[Next Chapter](../chapter2/index.html)  
+[Next Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-2)  
 
 [Back to top](#top)
 
