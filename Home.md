@@ -9,9 +9,9 @@ Geneid Documentation v1.2
 
 ![](https://github.com/Victorg1999/geneid/blob/master/geneid.jpg)        
 
-1.  [What is geneid ?](./chapter1/index.html)
-2.  [Signals, exons and genes](./chapter2/index.html)
-3.  [How to install geneid](./chapter3/index.html)
+1.  [What is geneid ?](https://github.com/Victorg1999/geneid/wiki/Chapter-1)
+2.  [Signals, exons and genes](https://github.com/Victorg1999/geneid/wiki/Chapter-2)
+3.  [How to install geneid](https://github.com/Victorg1999/geneid/wiki/Chapter-3)
 4.  [Running geneid](./chapter4/index.html)
 5.  [Assembling predicted exons into gene structures](./chapter5/index.html)
 6.  [Introducing external evidence: re-annotation](./chapter6/index.html)
