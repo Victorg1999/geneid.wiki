@@ -75,11 +75,7 @@ NOTE: The character 'X' denotes unknown codons in the translation process
 
 Gene structures are series of frame compatible exons that are assembled following some fixed rules and restrictions specified in a **Gene Model**. Two exons are frame compatible if the frame of the second exon plus the remainder of the first one MODULUS 3 is 0. Predicted exons are connected as long as frame compatibility rule and gene model restrictions are respected properly.
 
-[Previous Chapter](../chapter1/index.html) · . [Next Chaprter](../chapter3/index.html)  
-  
-
-var modifieddate = document.lastModified document.write("<font size=1 face = 'arial black' color='white'>" + "Last modified: " + modifieddate)
-
+[Previous Chapter](../chapter1/index.html) · . [Next Chapter](../chapter3/index.html)  
   
 [Back to top](#top)
 
