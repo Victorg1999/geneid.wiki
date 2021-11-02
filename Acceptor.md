@@ -11,6 +11,9 @@ VLINK="black"
 ALINK="black">
 
 <br><p>
+
+[INDEX](./../index.html)
+
 <center>
 <table border=0 width=700 cellpadding=10>
 <tr>
@@ -112,8 +115,6 @@ test    geneid_v1.2   Acceptor  478   479  -0.15   +   .    # AGCAAGCTCCTCCTTGTG
 </div>
 </td>
 </table>
-
-<br><p><br><p><br><p>
 
 <table border=0>
 
