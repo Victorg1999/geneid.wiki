@@ -58,135 +58,60 @@ Selection of genomic elements to display
 | t | Display best Terminal exons found on sequence |
 | s | Display best Single genes found on sequence |
 | x | Display best exons (all) found on sequence |
-| x | Display best exons (all) found on sequence |
-| x | Display best exons (all) found on sequence |
-| x | Display best exons (all) found on sequence |
-| x | Display best exons (all) found on sequence |
-| x | Display best exons (all) found on sequence |
-
-
-z -> Display Open Reading Frames found on sequence \[see -Z\]
-
-D -> Display genomic sequence in predicted genes
+| z | Display Open Reading Frames found on sequence \[see -Z\] |
+| D | Display genomic sequence in predicted genes |
 
   
 ## Selection of output format
 
-Flag
+| Flag | Action |
+| --- | --- |
+| - | Geneid Format |
+| G | Gff format |
+| X | Extended format (gff or geneid) |
+| M | XML output (see -m) |
+| m | See DTD for XML output |
 
-Action
 
-\-
+## Control prediction engine
 
-geneid format
+| Flag | Action |
+| --- | --- |
+| - | Predictions in both strands of sequence |
+| W | Predictions only in forward strand of sequence |
+| C | Predictions only in reverse strand of sequence |
+| o | Only signal and exon prediction (gene assembling disabled) |
+| F | Force prediction of a complete gene |
+| O | Only gene assembling (exons provided from file) |
+| Z | Switch ORF searching on |
+| o | Only signal and exon prediction (gene assembling disabled) |
+| F | Force prediction of a complete gene |
 
-G
 
-gff format
+## Re-annotation of sequences
 
-X
-
-Extended format (gff or geneid)
-
-M
-
-XML output (see -m)
-
-m
-
-See DTD for XML output
-
+| Flag | Action |
+| --- | --- |
+| R | Include annotations (evidences) provided from file |
+| S | Use homology to protein information (SR) provided from file |
   
 
-Control prediction engine
+## Statistical model
 
-Flag
+| Flag | Action |
+| --- | --- |
+| P | Provide a new parameter file |
+| E | Increase/decrease exon weight value |
 
-Action
 
-\-
+## Miscellanea
 
-Predictions in both strands of sequence
+| Flag | Action |
+| --- | --- |
+| v | Display information during geneid running |
+| B | Show memory requirements |
+| h | Show list of available options |
 
-W
-
-Predictions only in forward strand of sequence
-
-C
-
-Predictions only in reverse strand of sequence
-
-o
-
-Only signal and exon prediction (gene assembling disabled)
-
-F
-
-Force prediction of a complete gene
-
-O
-
-Only gene assembling (exons provided from file)
-
-Z
-
-Switch ORF searching on
-
-  
-
-Re-annotation of sequences
-
-Flag
-
-Action
-
-R
-
-Include annotations (evidences) provided from file
-
-S
-
-Use homology to protein information (SR) provided from file
-
-  
-
-Statistical model
-
-Flag
-
-Action
-
-P
-
-Provide a new parameter file
-
-E
-
-Increase/decrease exon weight value
-
-  
-
-Miscellanea
-
-Flag
-
-Action
-
-v
-
-Display information during geneid running
-
-B
-
-Show memory requirements
-
-h
-
-Show list of available options
-
-  
-
-  
 
 geneid output formats:
 
@@ -227,7 +152,9 @@ Click over every example to see the corresponding output:
 *   [Multi-fasta annotations](./sequence/tmp.evi)
 *   [Multi-fasta homology information](./sequence/tmp.hsp)
 
+[Next Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-5)  
 
+[Back to top](#top)
   
 
 Enrique Blanco Garcia © 2003
