@@ -3,10 +3,12 @@
 * * *
 
   
-[INDEX](./../index.html) · . [Extracting the distribution](#extract) · . [Geneid file listing](#list) · . [Compiling Geneid code](#compilation)  
+[INDEX](https://github.com/Victorg1999/geneid/wiki) · . [Extracting the distribution](#extract) · . [Geneid file listing](#list) · . [Compiling Geneid code](#compilation)  
   
+***
 
-Extracting the distribution:
+
+## Extracting the distribution
 
 Geneid distribution contains several directories and files. **Source code and documentation files are included in the distribution, as well as parameters file and other extra information.**  
 
@@ -21,7 +23,7 @@ Under Linux, try:
 
 After executing those commands, the directory geneid will have been created in your current working directory.
 
-Geneid file listing
+## Geneid file listing
 
 Geneid distribution contains the following things:
 
@@ -64,7 +66,7 @@ Geneid distribution contains the following things:
 *   **README**  
     This file contains information about how to install and run the program, and other more recent information.
 
-Compiling Geneid Code
+## Compiling Geneid Code
 
 Enter the geneid directory and then, to build the binary file use the make tool:
 
