@@ -12,7 +12,7 @@ ALINK="black">
 
 <br><p>
 
-[INDEX](./../index.html)
+[INDEX](https://github.com/Victorg1999/geneid/wiki/Chapter-4)
 
 <center>
 <table border=0 width=700 cellpadding=10>
