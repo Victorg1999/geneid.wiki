@@ -3,7 +3,7 @@
 * * *
 
   
-[INDEX](./../index.html) · . [Signals](#signals) · . [Frame and remainder](#frames) · . [Exons](#exons) · . [Genes](#genes)  
+[INDEX](https://github.com/Victorg1999/geneid/wiki) · . [Signals](#signals) · . [Frame and remainder](#frame) · . [Exons](#exons) · . [Genes](#genes)  
   
 ## Signals
 
