@@ -124,7 +124,7 @@ Click over every available format to see a detailed description:
 
 Click over every example to see the corresponding output:
 
-*   [Prediction of acceptor splice sites](./samples_html/acceptors.html)
+####   · [Prediction of acceptor splice sites](https://github.com/Victorg1999/geneid/wiki/Acceptor)
 *   [Prediction of exons](./samples_html/exons.html)
 *   [Gene prediction](./samples_html/genes.html)
 *   [External information 1: annotations](./samples_html/evidences.html)
