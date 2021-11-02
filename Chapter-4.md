@@ -112,7 +112,7 @@ geneid output formats:
 Click over every available format to see a detailed description:
 
 ####   · [geneid format](https://github.com/Victorg1999/geneid/wiki/Geneid-Format)
-*   [gff format](./formats_html/gff.html)
+####   · [gff format](https://github.com/Victorg1999/geneid/wiki/GFF-Format)
 *   [xml format](./formats_html/xml.html)
 *   [extended format (geneid and gff formats)](./formats_html/extended.html)
 
