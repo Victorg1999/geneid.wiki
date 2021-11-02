@@ -1,6 +1,6 @@
 # Chapter 1
 
-**What is Geneid?**
+## **What is Geneid?**
 
 * * *
 
