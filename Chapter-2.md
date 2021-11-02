@@ -3,7 +3,7 @@
 * * *
 
   
-[INDEX](https://github.com/Victorg1999/geneid/wiki) · . [Signals](#signals) · . [Frame and remainder](#frame) · . [Exons](#exons) · . [Genes](#genes)  
+[INDEX](https://github.com/Victorg1999/geneid/wiki) · . [Signals](#signals) · . [Frame and remainder``](#frame) · . [Exons](#exons) · . [Genes](#genes)  
   
 ## Signals
 
@@ -29,7 +29,7 @@ Geneid is able to detect the following signals:
 *   **Stop codons (translation)**: _Three possible codons TAA, TAG and TGA_.  
     End of transcription from mRNA into protein.
 
-## Frame and remainder
+## Frame and Remainder
 
 Geneid exons are Open Reading Frames delimitited by signals. Frame and remainder are 2 values assigned to exons which have to be understood in the following way:  
 
