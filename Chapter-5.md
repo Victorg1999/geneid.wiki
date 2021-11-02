@@ -106,7 +106,7 @@ satisfactory so this problem will be solved in next releases.
 
 <br><p>
 
-[Chapter 5](https://github.com/Victorg1999/geneid/wiki/Chapter-4)
+[Chapter 5](https://github.com/Victorg1999/geneid/wiki/Chapter-4) -
 [Chapter 6](https://github.com/Victorg1999/geneid/wiki/Chapter-6)
 
 
