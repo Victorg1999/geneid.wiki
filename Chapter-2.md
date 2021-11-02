@@ -1,4 +1,4 @@
-# ## **Signals Exons and Genes**
+# **Signals Exons and Genes**
 
 * * *
 
