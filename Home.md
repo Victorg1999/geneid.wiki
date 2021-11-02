@@ -20,8 +20,5 @@ Geneid Documentation v1.2
 9.  [Source code documentation](./chapter9/index.html)
 10.  [geneid history](./chapter10/index.html)
 
-var modifieddate = document.lastModified document.write("<font size=1 face = 'arial black' color='white'>" + "Last modified: " + modifieddate)
-
-  
 
 Enrique Blanco Garcia © 2003
