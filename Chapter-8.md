@@ -11,7 +11,7 @@ div.bulk { text-align: justify } geneid docs
 Table of contents:
 
 1.  [Description](#description)
-2.  [The GENE MODEL](#gm)
+2.  [Gene Model](#gene-model)
 3.  [Acceptor splice sites: Branch Points and Poly Pyrimidine Tracts](#acc)
 4.  [Full description](#full)
 5.  [INDEX](./../index.html)
@@ -20,7 +20,7 @@ Table of contents:
 
   
 
-Description:
+# Description:
 
 geneid relies on a parameter file to build the predictions. The parameter file contains mostly the description of the probabilistic model on which the predictions are based. It also contains the so-called gene model at the end, the set of rules describing how to chain gene elements (such as exons) into gene predictions. Through the usage of the gene model and the options O/R, geneid offers support for the integration of predictions from multiple sources.
 
@@ -28,7 +28,7 @@ geneid relies on a parameter file to build the predictions. The parameter file c
 
   
 
-The GENE MODEL
+# Gene Model
 
 The gene model is the list of rules describing the constrains under which, predicted gene elements must be joined together in the final output. This constrains refer to the succession of elements in the gene structure and to the range of allowed distances among them.  
 
@@ -371,5 +371,14 @@ AAAAAC 1 2 0.646909**
 First+:Internal+       Internal+:Terminal+      20:25000 block
 Terminal-:Internal-    First-:Internal-         20:25000 block** 
 
+  
+
+  
+
+  
+
+var modifieddate=document.lastModified document.write("<font size=1 face = 'arial black' color='white'>" + "Last modified: " + modifieddate)
+
+  
 
 Enrique Blanco Garcia © 2003
