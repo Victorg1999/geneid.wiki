@@ -1,8 +1,4 @@
-div.bulk { text-align: justify } geneid docs
-
-**geneid documentation:**
-
-4\. Running geneid
+**Running geneid**
 
   
 
@@ -12,8 +8,8 @@ Table of contents:
 
 1.  [FASTA format](#fasta-format)
 2.  [General considerations](#general-considerations)
-3.  [geneid command line options](#geneid-command-line-options)
-4.  [geneid output formats](#geneid-output-formats)
+3.  [Geneid command line options](#geneid-command-line-options)
+4.  [Geneid output formats](#geneid-output-formats)
 5.  [Samples](#samples)
 6.  [Multi-fasta files](#multi-fasta)
 7.  [INDEX](https://github.com/Victorg1999/geneid/wiki)
@@ -22,7 +18,7 @@ Table of contents:
 
   
 
-FASTA format:
+# FASTA format
 
 geneid input sequences must be in FASTA format:  
 
@@ -40,8 +36,7 @@ Usually Fasta lines are 60 chars long but this is not mandatory.
   
 
   
-
-General considerations:
+# General considerations
 
 To run geneid, type geneid \[options\] sequence\_file where sequence\_file is a FASTA formatted DNA sequence. Predictions are sent to the standard output. In addition, the program requires an organism specific parameters file (which can be broadly used within the phylogenetic group to which organism belongs. For instance, the human file may be used as well to predict genes in genomic sequences from vertebrates).The directory params contains several files for different organisms.  
 
@@ -55,7 +50,7 @@ The parameters file may be speficied in three different ways:
 
   
 
-geneid command line options:
+# Geneid command line options
 
 Selection of genomic elements to display
 
@@ -227,7 +222,7 @@ Show list of available options
 
   
 
-geneid output formats:
+# Geneid output formats
 
 Click over every available format to see a detailed description:
 
@@ -240,7 +235,7 @@ Click over every available format to see a detailed description:
 
   
 
-Samples:
+# Samples
 
 Click over every example to see the corresponding output:
 
@@ -256,7 +251,7 @@ This the sequence used to generate these outputs: [test.fa](./sequence/test.fa)
 
   
 
-Multi-fasta files:
+# Multi-fasta files
 
 geneid can process files containing more than one FASTA sequence. Moreover, external information as annotations and HSPs can be provided for every sequence. **Requirement**: records belonging to the same Locus must be sorted by first position.  
 
@@ -266,6 +261,8 @@ Click over every example to see the corresponding output:
 *   [Multi-fasta annotations](./sequence/tmp.evi)
 *   [Multi-fasta homology information](./sequence/tmp.hsp)
 
-  
+[Back to top](#top)
+
+[Previous Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-3) · . [Next Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-5)
 
 Enrique Blanco Garcia © 2003
