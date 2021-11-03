@@ -1,8 +1,11 @@
 <html>
 <head>
-
-[INDEX](https://github.com/Victorg1999/geneid/wiki)
-
+<style type="text/css">
+div.bulk { text-align: justify }
+</style>
+<title>
+geneid docs
+</title>
 </head>
 
 <BODY 
@@ -22,6 +25,7 @@ ALINK="blue">
 <font face="arial black" size=3>2. Signals, exons and genes</td>
 </table>
 
+<br><p><br><p>
 <table border=0 width=700 cellpadding=10>
 <tr>
 <td bgcolor="red"><font face="arial black" size=3>Table of contents:</font></td>
@@ -34,15 +38,14 @@ ALINK="blue">
 <li> <a href="#frames">Frame and remainder</a>
 <li> <a href="#exons">Exons</a>
 <li> <a href="#genes">Genes</a>
-<li> <a href="https://github.com/Victorg1999/geneid/wiki">INDEX</a>
+<li> <a href="./../index.html">INDEX</a>
 </ol>
 </font>
 </div>
 </td>
 </table>
 
-<br>
-
+<br><p><br><p>
 <table border=0 width=700 cellpadding=10>
 <tr>
 <td bgcolor=orange><font face="arial black" size=3>General context:</font>
@@ -64,7 +67,8 @@ sum of the scores of the assembled exons.
 </td>
 </table>
 
-<br>
+
+<br><p><br><p>
 <table border=0 width=700 cellpadding=10>
 <tr>
 <td bgcolor=orange><font face="arial black" size=3>Signals:</font>
@@ -97,7 +101,7 @@ End of transcription from mRNA into protein.
 </td>
 </table>
 
-<br>
+<br><p><br><p>
 <table border=0 width=700 cellpadding=10>
 <tr>
 <td bgcolor=orange><font face="arial black" size=3>Frame and remainder:</font>
@@ -114,7 +118,7 @@ The number of nucleotides (0,1,2) from the first nucleotide in the exon sequence
 to the the first nucleotide in the first COMPLETE codon translated from the
 genomic sequence.
 
-<br>
+<br><p>
 
 <b>REMAINDER:</b>
 The number of nucleotides left (0,1,2) after the last COMPLETE codon has
@@ -125,7 +129,7 @@ remainder is completely determined by the length of the exon and its frame.
 </td>
 </table>
 
-<br>
+<br><p><br><p>
 <table border=0 width=700 cellpadding=10>
 <tr>
 <td bgcolor=orange><font face="arial black" size=3>Exons:</font>
@@ -156,7 +160,7 @@ nucleotides, "N", within the codon sequence).</font>
 </table>
 
 
-<br>
+<br><p><br><p>
 <table border=0 width=700 cellpadding=10>
 <tr>
 <td bgcolor=orange><font face="arial black" size=3>Genes:</font>
@@ -175,11 +179,25 @@ respected properly.
 </td>
 </table>
 
-[Previous Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-1) · . [Next Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-3)  
-  
-[Back to top](#top)
+<br><p><br><p><br><p>
 
+<table border=0>
+<tr>
+<td align=left bgcolor=darkgreen>
+<script>
+var modifieddate=document.lastModified
+    document.write("<font size=1 face  = 'arial black'  color='white'>" + 
+                   "Last modified: " + modifieddate)
+</script>
+</td>
+</table>
+
+<br><p>
 Enrique Blanco Garcia &copy; 2003<br><p><br><p>
 </center>
 </body>
 </html>
+
+
+
+
