@@ -1,6 +1,6 @@
 <html>
 <head>
-
+[INDEX](https://github.com/Victorg1999/geneid/wiki)
 </head>
 
 <BODY 
