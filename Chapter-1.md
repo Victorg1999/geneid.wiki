@@ -1,6 +1,4 @@
-**geneid documentation:**
-
-1\. What is geneid ?
+**What is geneid?**
 
 Table of contents:
 
