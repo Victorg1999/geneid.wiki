@@ -7,7 +7,7 @@
 Table of contents:
 
 1.  [Extracting the distribution](#extracting-the-distribution)
-2.  [geneid file listing](#geneid-file-listing)
+2.  [Geneid file listing](#geneid-file-listing)
 3.  [Compiling geneid code](#compiling-geneid-code)
 4.  [INDEX](https://github.com/Victorg1999/geneid/wiki)
 
