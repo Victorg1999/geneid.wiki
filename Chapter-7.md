@@ -183,8 +183,8 @@ following formula makes both types of frame definitions compatible
 
 <br><p>
 
-[Chapter 6](https://github.com/Victorg1999/geneid/wiki/Chapter-6) -
-[Chapter 8](https://github.com/Victorg1999/geneid/wiki/Chapter-8)
+[Previous Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-6) -
+[Next Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-8)
 
 [Back to top](#top) 
 
