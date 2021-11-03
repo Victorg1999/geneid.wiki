@@ -96,7 +96,7 @@ the information coming from several aligments, a projection of HSPs over the
 sequence is performed, taking always the highest score among the HSPs 
 being in every position of the input sequence. Exon positions overlapping
 regions without homology support will be given a value <tt>NO_SCORE</tt> 
-(see <a href="../chapter8/index.html">chapter 8. <tt>geneid</tt> 
+(see <a href="https://github.com/Victorg1999/geneid/wiki/Chapter-8#description">chapter 8. <tt>geneid</tt> 
 parameter file</a>)
 <br><p>
 <center>
@@ -153,7 +153,7 @@ frame.
 In <tt>geneid</tt>, the frame is defined as the number of nucleotides (0,1,2)
 from the first nucleotide in the exon sequence to the the first nucleotide
 in the first COMPLETE codon translated from the genomic sequence
-(<a href="../chapter2/index.html#frames">see section Frame and Remainder (chapter 2)</a>).
+(<a href="https://github.com/Victorg1999/geneid/wiki/Chapter-2#frame-and-remainder">see section Frame and Remainder (chapter 2)</a>).
 <br><p>
 <hr>
 <br><p>
