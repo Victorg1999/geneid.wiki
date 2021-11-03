@@ -69,7 +69,7 @@ created in your current working directory.
 </td>
 </table>
 
-<br><p><br><p>
+<br>
 <table border=0 width=700 cellpadding=10>
 <tr>
 <td bgcolor=orange><font face="arial black" size=3><tt>geneid</tt> file listing:</font>
@@ -110,7 +110,7 @@ and other more recent information.
 </td>
 </table>
 
-<br><p><br><p>
+<br>
 <table border=0 width=700 cellpadding=10>
 <tr>
 <td bgcolor=orange><font face="arial black" size=3>Compiling <tt>geneid</tt> code:</font>
@@ -131,12 +131,6 @@ the file has been properly built.
 </font>
 </div>
 </td>
-</table>
-
-
-<table border=0>
-<tr>
-
 </table>
 
 [Back to top](#top)
