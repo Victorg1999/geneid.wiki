@@ -10,12 +10,11 @@ LINK="black"
 VLINK="black"
 ALINK="black">
 
-<br><p>
 <center>
 <font face=courier size=5 color=red><b> Gff output format (Description) </b></font>
 <br><p>
 
-[INDEX](https://github.com/Victorg1999/geneid/wiki/Chapter-4/)
+[Return](https://github.com/Victorg1999/geneid/wiki/Chapter-4/)
 
 <table border=0 cellpadding=15>
 <tr>
