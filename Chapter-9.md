@@ -55,7 +55,7 @@ ALINK="blue">
 <tr>
 <td width=250 bgcolor="lightgreen"><tt>beggar.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/Beggar"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
-<td><a href="../../src/beggar.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
+<td><a href="https://github.com/Victorg1999/geneid/blob/master/Code-Chapter9/beggar.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 
 <tr>
 <td width=250 bgcolor="lightgreen"><tt>BuildAcceptors.c</tt></td>
