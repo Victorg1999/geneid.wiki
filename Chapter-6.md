@@ -165,10 +165,8 @@ AE002566     external  First     30732    30775   -1.11 -  0
 
 </table>
 
-<br><p>
-
-[Chapter 5](https://github.com/Victorg1999/geneid/wiki/Chapter-5) -
-[Chapter 7](https://github.com/Victorg1999/geneid/wiki/Chapter-7)
+[Previous Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-5) -
+[Next Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-7)
 
 [Back to top](#top) 
 
