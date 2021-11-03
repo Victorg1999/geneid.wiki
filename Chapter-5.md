@@ -103,10 +103,8 @@ satisfactory so this problem will be solved in next releases.
 
 </table>
 
-<br><p>
-
-[Chapter 4](https://github.com/Victorg1999/geneid/wiki/Chapter-4) -
-[Chapter 6](https://github.com/Victorg1999/geneid/wiki/Chapter-6)
+[Previous Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-4) -
+[Next Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-6)
 
 [Back to top](#top) 
 
