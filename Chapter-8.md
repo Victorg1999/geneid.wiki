@@ -248,7 +248,7 @@ Acceptor\_profile
 
   
 
-# Full description:
+# Full description
 
   
 
