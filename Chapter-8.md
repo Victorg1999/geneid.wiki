@@ -37,7 +37,7 @@ ALINK="blue">
 Branch Points and  Poly Pyrimidine Tracts</a>
 <li> <a href="#full">Full description</a>
 
-<li> <a href="./../index.html">INDEX</a>
+<li> <a href="https://github.com/Victorg1999/geneid/wiki">INDEX</a>
 </ol>
 </font>
 </div>
