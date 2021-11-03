@@ -2,6 +2,8 @@
 
 * * *
 
+Quitar enlaces y poner que es geneid, dejando la img
+
 **Enrique Blanco García · Genís Parra · Roderic Guigó Serra**
 
 ![](https://github.com/Victorg1999/geneid/blob/master/geneid.jpg)        
