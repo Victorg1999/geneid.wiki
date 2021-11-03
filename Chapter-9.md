@@ -21,7 +21,8 @@ ALINK="blue">
 </td>
 </table>
 
-<br><p><br><p>
+[INDEX](https://github.com/Victorg1999/geneid/wiki)
+
 <table border=0 width=700 cellpadding=10>
 <tr>
 <td bgcolor=orange><font face="arial black" size=3>Source code documentation:</font>
@@ -216,6 +217,12 @@ ALINK="blue">
 <tr>
 
 </table>
+
+
+[Chapter 8](https://github.com/Victorg1999/geneid/wiki/Chapter-8) -
+[Chapter 10](https://github.com/Victorg1999/geneid/wiki/Chapter-10)
+
+[Back to top](#top) 
 
 Enrique Blanco Garcia &copy; 2003
 </center>
