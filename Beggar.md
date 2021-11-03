@@ -58,7 +58,7 @@ Estimate the memory needed to run geneid (current configuration)
 </table>
 
 <br><p>
-[Back to top](#top) 
+
 Enrique Blanco Garcia &copy; 2003<br><p><br><p>
 </center>
 </body>
