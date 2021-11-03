@@ -34,7 +34,7 @@ ALINK="blue">
 <li> <a href="#output"><tt>geneid</tt> output formats</a>
 <li> <a href="#samples">Samples</a>
 <li> <a href="#multi">Multi-fasta files</a>
-<li> <a href="./../index.html">INDEX</a>
+<li> <a href="https://github.com/Victorg1999/geneid/wiki">INDEX</a>
 </ol>
 </font>
 </div>
