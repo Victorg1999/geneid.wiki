@@ -43,7 +43,6 @@ The gene model is the list of rules describing the constrains under which, predi
 #Intragenic connections
 First+:Internal+     Internal+:Terminal+     40:11000 
 
-  
 
 For instance, the rule above indicates that elements (exons) of type Internal or Terminal, must be chained immediately after elements of type First or Internal in the forward strand. The third column indicates the range at which they can be chained. In this rule, the predicted elements must be at least 40 bp and at most 11000, apart. The equivalent rule for the reverse sense is:  
 
