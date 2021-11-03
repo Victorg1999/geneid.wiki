@@ -47,7 +47,7 @@ ALINK="blue">
 <tr>
 <td width=250 bgcolor="lightgreen"><tt>BackupGenes.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/BackupGenes"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
-<td><a href="../../src/BackupGenes.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
+<td><a href="https://github.com/Victorg1999/geneid/blob/master/Code-Chapter9/BackupGenes.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 <td width=250 bgcolor="lightgreen"><tt>PrintExons.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/PrintExons"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
 <td><a href="../../src/PrintExons.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
@@ -60,12 +60,12 @@ ALINK="blue">
 <tr>
 <td width=250 bgcolor="lightgreen"><tt>BuildAcceptors.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/BuildAcceptors"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
-<td><a href="../../src/BuildAcceptors.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
+<td><a href="https://github.com/Victorg1999/geneid/blob/master/Code-Chapter9/BuildAcceptors.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 
 <tr>
 <td width=250 bgcolor="lightgreen"><tt>BuildInitialExons.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/BuildInitialExons"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
-<td><a href="../../src/BuildInitialExons.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
+<td><a href="https://github.com/Victorg1999/geneid/blob/master/Code-Chapter9/BuildInitialExons.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 <td width=250 bgcolor="lightgreen"><tt>PrintSites.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/PrintSites"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
 <td><a href="../../src/PrintSites.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
@@ -73,7 +73,7 @@ ALINK="blue">
 <tr>
 <td width=250 bgcolor="lightgreen"><tt>BuildInternalExons.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/BuildInternalExons"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
-<td><a href="../../src/BuildInternalExons.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
+<td><a href="https://github.com/Victorg1999/geneid/blob/master/Code-Chapter9/BuildInternalExons.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 <td width=250 bgcolor="lightgreen"><tt>readargv.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/Readargv"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
 <td><a href="../../src/readargv.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
@@ -81,7 +81,7 @@ ALINK="blue">
 <tr>
 <td width=250 bgcolor="lightgreen"><tt>BuildORFs.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/BuildORFs"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
-<td><a href="../../src/BuildORFs.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
+<td><a href="https://github.com/Victorg1999/geneid/blob/master/Code-Chapter9/BuildORFs.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 <td width=250 bgcolor="lightgreen"><tt>ReadExonsGFF.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/ReadExonsGff"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
 <td><a href="../../src/ReadExonsGFF.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
@@ -89,7 +89,7 @@ ALINK="blue">
 <tr>
 <td width=250 bgcolor="lightgreen"><tt>BuildSingles.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/BuildSingles"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
-<td><a href="../../src/BuildSingles.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
+<td><a href="https://github.com/Victorg1999/geneid/blob/master/Code-Chapter9/BuildSingles.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 <td width=250 bgcolor="lightgreen"><tt>ReadGeneModel.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/ReadGeneModel"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
 <td><a href="../../src/ReadGeneModel.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
@@ -97,15 +97,15 @@ ALINK="blue">
 <tr>
 <td width=250 bgcolor="lightgreen"><tt>BuildSort.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/BuildSort"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
-<td><a href="../../src/BuildSort.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
+<td><a href="https://github.com/Victorg1999/geneid/blob/master/Code-Chapter9/BuildSort.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 <td width=250 bgcolor="lightgreen"><tt>readparam.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/ReadParam"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
 <td><a href="../../src/readparam.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 
 <tr>
-<td width=250 bgcolor="lightgreen"><tt>BuildTerminalExons.c</tt></td>
+<td width=250 bgcolor="lightgreen"><BuildTerminalExons.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/BuildTerminalExons"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
-<td><a href="../../src/BuildTerminalExons.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
+<td><a href="https://github.com/Victorg1999/geneid/blob/master/Code-Chapter9/BuildTerminalExons.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 <td width=250 bgcolor="lightgreen"><tt>ReadSequence.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/ReadSequence"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
 <td><a href="../../src/ReadSequence.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
@@ -113,14 +113,14 @@ ALINK="blue">
 <tr>
 <td width=250 bgcolor="lightgreen"><tt>CookingGenes.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/CookingGenes"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
-<td><a href="../../src/CookingGenes.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
+<td><a href="https://github.com/Victorg1999/geneid/blob/master/Code-Chapter9/CookingGenes.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 <td width=250 bgcolor="lightgreen"><tt>ReadHSP.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/ReadHSP"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
 <td><a href="../../src/ReadHSP.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 
 <tr>
 <td width=250 bgcolor="lightgreen"><tt>ComputeStopInfo.c</tt></td>
-<td><a href="https://github.com/Victorg1999/geneid/wiki/ComputeStopInfo"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td><td><a href="../../src/ComputeStopInfo.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
+<td><a href="https://github.com/Victorg1999/geneid/wiki/ComputeStopInfo"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td><td><a href="https://github.com/Victorg1999/geneid/blob/master/Code-Chapter9/ComputeStopInfo.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 <td width=250 bgcolor="lightgreen"><tt>RecomputePositions.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/RecomputePositions"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
 <td><a href="../../src/RecomputePositions.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
@@ -128,7 +128,7 @@ ALINK="blue">
 <tr>
 <td width=250 bgcolor="lightgreen"><tt>CorrectExon.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/CorrectExon"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
-<td><a href="../../src/CorrectExon.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
+<td><a href="https://github.com/Victorg1999/geneid/blob/master/Code-Chapter9/CorrectExon.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 <td width=250 bgcolor="lightgreen"><tt>RequestMemory.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/RequestMemory"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
 <td><a href="../../src/RequestMemory.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
@@ -136,7 +136,7 @@ ALINK="blue">
 <tr>
 <td width=250 bgcolor="lightgreen"><tt>Dictionary.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/Dictionary"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
-<td><a href="../../src/Dictionary.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
+<td><a href="https://github.com/Victorg1999/geneid/blob/master/Code-Chapter9/Dictionary.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 <td width=250 bgcolor="lightgreen"><tt>ScoreExons.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/ScoreExons"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
 <td><a href="../../src/ScoreExons.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
@@ -144,7 +144,7 @@ ALINK="blue">
 <tr>
 <td width=250 bgcolor="lightgreen"><tt>DumpHash.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/DumpHash"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
-<td><a href="../../src/DumpHash.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
+<td><a href="https://github.com/Victorg1999/geneid/blob/master/Code-Chapter9/DumpHash.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 <td width=250 bgcolor="lightgreen"><tt>SearchEvidenceExons.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/SearchEvidencesExons"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
 <td><a href="../../src/SearchEvidenceExons.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
@@ -152,7 +152,7 @@ ALINK="blue">
 <tr>
 <td width=250 bgcolor="lightgreen"><tt>FetchSequence.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/FetchSequence"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
-<td><a href="../../src/FetchSequence.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
+<td><a href="https://github.com/Victorg1999/geneid/blob/master/Code-Chapter9/FetchSequence.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 <td width=250 bgcolor="lightgreen"><tt>SetRatios.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/SetRadios"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
 <td><a href="../../src/SetRatios.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
