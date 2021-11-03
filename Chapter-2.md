@@ -1,18 +1,11 @@
-div.bulk { text-align: justify } geneid docs
+**Signals, exons and genes**
 
-**geneid documentation:**
-
-2\. Signals, exons and genes
-
-  
-
-  
 
 Table of contents:
 
 1.  [General context](#context)
 2.  [Signals](#signals)
-3.  [Frame and remainder](#frames-and-remainder)
+3.  [Frame and remainder](#frame-and-remainder)
 4.  [Exons](#exons)
 5.  [Genes](#genes)
 6.  [INDEX](https://github.com/Victorg1999/geneid/wiki)
