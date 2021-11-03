@@ -47,7 +47,7 @@ Branch Points and  Poly Pyrimidine Tracts</a>
 <table border=0 width=700 cellpadding=10>
 <tr>
 <td bgcolor=orange><font face="arial black" size=3>Description:</font>
-<a name ="description"></td>
+<a name ="#description"></td>
 <tr>
 <td>
 <div class="bulk"><font face="arial black" size=2>
