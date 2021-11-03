@@ -1,143 +1,76 @@
-<html>
-<head>
+**How to install geneid**
 
-</head>
+  
 
-<BODY 
-TEXT color ="blue"
-BGCOLOR="white"
-LINK="blue"
-VLINK="blue"
-ALINK="blue">
+  
 
-<center>
-<table border=0 width=700>
-<tr>
-<td align=left>
-<font face=courier size=5 color=red><b>geneid documentation:</b></font>
-</td>
-<td align=right>
-<font face="arial black" size=3>3. How to install <tt>geneid</tt>
-</td>
-</table>
+Table of contents:
 
-<table border=0 width=700 cellpadding=10>
-<tr>
-<td bgcolor="red"><font face="arial black" size=3>Table of contents:</font></td>
-<tr>
-<td>
-<div class="bulk"><font face="arial black" size=2>
-<ol>
-<li> <a href="#extract">Extracting the distribution</a>
-<li> <a href="#list"><tt>geneid</tt> file listing</a>
-<li> <a href="#compilation">Compiling geneid code</a>
-<li> <a href="https://github.com/Victorg1999/geneid/wiki">INDEX</a>
-</ol>
-</font>
-</div>
-</td>
-</table>
+1.  [Extracting the distribution](#extracting-the-distribution)
+2.  [geneid file listing](#geneid-file-listing)
+3.  [Compiling geneid code](#compiling-geneid-code)
+4.  [INDEX](https://github.com/Victorg1999/geneid/wiki)
 
-<br><p><br><p>
-<table border=0 width=700 cellpadding=10>
-<tr>
-<td bgcolor=orange><font face="arial black" size=3>Extracting the distribution:</font>
-<a name ="extract"></td>
-<tr>
-<td>
-<div class="bulk"><font face="arial black" size=2>
-<tt>geneid</tt> distribution contains several directories and files. Source
-code and documentation files are included in the distribution, as well as
-parameters file and other extra information.
-<br><p>
-The distribution os archived and compressed in a single file using the
-Linux command <tt><font color="red">tar -zcvf</font></tt>. The compressed
-filename is <tt>geneid.tar.gz</tt>. <tt>geneid</tt> files can be
-extracted following these instructions:
-<ol>
-<li>Type <tt><font color="red">gzip -d geneid.tar.gz</font></tt>
-<li>Type <tt><font color="red">tar -xvf geneid.tar</font></tt>
-</ol>
+  
+
+  
+
+# Extracting the distribution
+
+geneid distribution contains several directories and files. Source code and documentation files are included in the distribution, as well as parameters file and other extra information.  
+
+The distribution os archived and compressed in a single file using the Linux command tar -zcvf. The compressed filename is geneid.tar.gz. geneid files can be extracted following these instructions:
+
+1.  Type gzip -d geneid.tar.gz
+2.  Type tar -xvf geneid.tar
+
 Under Linux, try:
-<ol>
-<li>Type <tt><font color="red">tar -zxvf geneid.tar.gz</font></tt>
-</ol>
-After executing those commands, the directory <tt>geneid</tt> will have been
-created in your current working directory.
-</font>
-</div>
-</td>
-</table>
 
-<br>
-<table border=0 width=700 cellpadding=10>
-<tr>
-<td bgcolor=orange><font face="arial black" size=3><tt>geneid</tt> file listing:</font>
-<a name ="list"></td>
-<tr>
-<td>
-<font face="arial black" size=2>
-<tt>geneid</tt> distribution contains the following things:
-<ul>
-<li> <b><tt>bin/</tt></b><br>
-binaries will be stored over there.
-<li> <b><tt>docs/</tt></b><br>
-HTML documentation. Open the <tt>index.html</tt> page.
-<li> <b><tt>include/</tt></b><br>
-<tt>geneid</tt> header file called <tt>geneid.h</tt>.
-<li> <b><tt>objects/</tt></b><br>
-object files will be stored over there.
-<li> <b><tt>params/</tt></b><br>
-Different parameters files are provided. Select the proper one according to
-the organism to which the input sequence belongs.
-<li> <b><tt>samples/</tt></b><br>
-Some FASTA sequences as examples 
-(E. Blanco, G. Parra and R. Guig�. <i>Using geneid to Identify Genes.</i>
-In A. D. Baxevanis and D. B. Davison, chief editors: Current Protocols in 
-Bioinformatics. Volume 1, Unit 4.3. John Wiley & Sons Inc., New York, 
-2002. ISBN: 0-471-25093-7.)
-<li> <b><tt>src/</tt></b><br>
-<tt>geneid</tt> source code.
-<li> <b><tt>GNULicense</tt></b><br>
-This software has been registered under this license. Copy of the license.
-<li> <b><tt>Makefile</tt></b><br>
-Makefile to build <tt>geneid</tt> binary.
-<li> <b><tt>README</tt></b><br>
-This file contains information about how to install and run the program,
-and other more recent information.
-</ul>
-</font>
-</td>
-</table>
+1.  Type tar -zxvf geneid.tar.gz
 
-<br>
-<table border=0 width=700 cellpadding=10>
-<tr>
-<td bgcolor=orange><font face="arial black" size=3>Compiling <tt>geneid</tt> code:</font>
-<a name ="compilation"></td>
-<tr>
-<td>
-<div class="bulk"><font face="arial black" size=2>
-Enter the <tt>geneid</tt> directory and then, to build the binary file
-use the make tool:
-<ol>
-<li>Type <tt><font color="red">cd geneid</font></tt>
-<li>Type <tt><font color="red">make</font></tt>
-</ol>
+After executing those commands, the directory geneid will have been created in your current working directory.
 
-The binary <tt>geneid</tt> will have been created into the <tt>bin</tt>
-directory. Type <tt><font color="red">bin/geneid -h</font></tt> to test
-the file has been properly built.
-</font>
-</div>
-</td>
-</table>
+  
 
-[Back to top](#top)
+  
 
-[Previous Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-2) · . [Next Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-4)
+# Geneid file listing
 
-Enrique Blanco Garcia &copy; 2003
-</center>
-</body>
-</html>
+geneid distribution contains the following things:
+
+*   **bin/**  
+    binaries will be stored over there.
+*   **docs/**  
+    HTML documentation. Open the index.html page.
+*   **include/**  
+    geneid header file called geneid.h.
+*   **objects/**  
+    object files will be stored over there.
+*   **params/**  
+    Different parameters files are provided. Select the proper one according to the organism to which the input sequence belongs.
+*   **samples/**  
+    Some FASTA sequences as examples (E. Blanco, G. Parra and R. Guig�. _Using geneid to Identify Genes._ In A. D. Baxevanis and D. B. Davison, chief editors: Current Protocols in Bioinformatics. Volume 1, Unit 4.3. John Wiley & Sons Inc., New York, 2002. ISBN: 0-471-25093-7.)
+*   **src/**  
+    geneid source code.
+*   **GNULicense**  
+    This software has been registered under this license. Copy of the license.
+*   **Makefile**  
+    Makefile to build geneid binary.
+*   **README**  
+    This file contains information about how to install and run the program, and other more recent information.
+
+  
+
+  
+
+# Compiling geneid code
+
+Enter the geneid directory and then, to build the binary file use the make tool:
+
+1.  Type cd geneid
+2.  Type make
+
+The binary geneid will have been created into the bin directory. Type bin/geneid -h to test the file has been properly built.
+
+
+Enrique Blanco Garcia © 2003
