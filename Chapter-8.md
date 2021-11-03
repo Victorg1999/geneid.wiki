@@ -347,8 +347,8 @@ Exon\_weight\_values
 20 TTG -0.0335678
 20 TTT -0.172498
 
- # e.g. Given S=ATGAGC then
-# score(GAGC) = score(1,ATG) + score(2,TGA) + score(3,GAG) + score(4,AGC)** 
+  e.g. Given S=ATGAGC then
+ score(GAGC) = score(1,ATG) + score(2,TGA) + score(3,GAG) + score(4,AGC)** 
 
 **(5)** Model to measure the protein coding potential of genomic regions. A Markov model (chains of order 5) are usually used, having 2 types of matrices: initial (for scoring the first pentanucleotide of an exon) and transition (for scoring the exon by taking 5+1 nucleotides until reaching the end of the exon). Initial matrix has been computed by measuring the ratio between frequency of pentanucleotides found in real exons and contained in intronic regions. Transition matrix has been computed by measuring the ratio between the probability to find a pentanucleotide X in codon position CP (translation) before a given nucleotide, in a real exon or in a false one (intronic region).
 
