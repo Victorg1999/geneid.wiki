@@ -184,7 +184,7 @@ ALINK="blue">
 <tr>
 <td width=250 bgcolor="lightgreen"><tt>GetStopCodons.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/blob/master/Code-Chapter9/GetStopCodons.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
-<td><a href="../../src/GetStopCodons.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
+<td><a href="https://github.com/Victorg1999/geneid/blob/master/Code-Chapter9/GetStopCodons.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 <td width=250 bgcolor="lightgreen"><tt>SwitchPositions.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/SwitchPositions"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
 <td><a href="../../src/SwitchPositions.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
@@ -203,7 +203,7 @@ ALINK="blue">
 <tr>
 <td width=250 bgcolor="yellow"><tt>geneid.h</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/Geneid"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
-<td><a href="../../include/geneid.h"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
+<td><a href="https://github.com/Victorg1999/geneid/blob/master/Code-Chapter9/geneid.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 </table>
 </center>
 </font>
