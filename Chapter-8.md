@@ -18,7 +18,7 @@ Table of contents:
 
   
 
-# Description:
+# Description
 
 <div class="bulk"><font face="arial black" size=2>
 <tt>geneid</tt> relies on a parameter file to build the predictions. 
@@ -75,7 +75,7 @@ Rules above are defining which elements are allowed to start and finish the pred
 
   
 
-# Acceptor Splice sites:
+# Acceptor Splice sites
 
 geneid can predict both the putative branch point and the putative Poly Pyrimidine Tract for each predicted acceptor. In order to obtain such predictions, separate optional profiles for one of them or both additional signals must be provided in the parameter file. It is always mandatory to have a very basic acceptor profile to detect the core of the signal: AG.  
 
