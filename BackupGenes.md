@@ -22,7 +22,7 @@ ALINK="black">
 </td>
 </table>
 
-[INDEX](https://github.com/Victorg1999/geneid/wiki)
+[INDEX](https://github.com/Victorg1999/geneid/wiki/Chapter-9)
 
 <table border=0 width=700 cellpadding=10>
 <tr>
@@ -150,8 +150,6 @@ the next DNA sequence (reset counters and pointers).
 </div>
 </td>
 </table>
-
-<br><p><br><p><br><p>
 
 <table border=0>
 <tr>
