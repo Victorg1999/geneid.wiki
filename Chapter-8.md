@@ -46,10 +46,13 @@ Branch Points and  Poly Pyrimidine Tracts</a>
 <br><p><br><p>
 <table border=0 width=700 cellpadding=10>
 <tr>
-<td bgcolor=orange><font face="arial black" size=3>Description:</font></td>
+<td bgcolor=orange><font face="arial black" size=3>Description </font>
+<a name="description"></td>
+# description
 <tr>
 <td>
 <div class="bulk"><font face="arial black" size=2>
+
 <tt>geneid</tt> relies on a parameter file to build the predictions. 
 The parameter file contains
 mostly the description of the probabilistic model on which the predictions
