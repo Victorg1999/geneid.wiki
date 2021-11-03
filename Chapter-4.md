@@ -10,6 +10,7 @@ Table of contents:
 2.  [General considerations](#general-considerations)
 3.  [Geneid command line options](#geneid-command-line-options)
 4.  [Geneid output formats](#geneid-output-formats)
+    *   [geneid format](#geneid-format) (default)
 5.  [Samples](#samples)
 6.  [Multi-fasta files](#multi-fasta-files)
 7.  [INDEX](https://github.com/Victorg1999/geneid/wiki)
@@ -226,7 +227,6 @@ Show list of available options
 
 Click over every available format to see a detailed description:
 
-*   [geneid format](https://github.com/Victorg1999/geneid/wiki/Geneid-Format) (default)
 *   [gff format](./formats_html/gff.html)
 *   [xml format](./formats_html/xml.html)
 *   [extended format (geneid and gff formats)](./formats_html/extended.html)
@@ -260,6 +260,148 @@ Click over every example to see the corresponding output:
 *   [Multi-fasta file](./sequence/5seqs.fa)
 *   [Multi-fasta annotations](./sequence/tmp.evi)
 *   [Multi-fasta homology information](./sequence/tmp.hsp)
+
+# Geneid Format
+
+div.bulk { text-align: justify } geneid docs  
+
+geneid output format (Description)  
+
+Gene extracted from human Chromosome 22 predictions (geneid format)
+
+**
+
+\# Gene 10 (Forward). 5 exons. 787 aa. Score = 39.46
+   First 13358069 13358945 18.58 + 0 1  5.78  3.15 45.54  0.00 AA   1:293 gene\_10
+Internal 13359480 13359693  1.17 + 2 2 \-2.83  0.56 18.82  0.00 AA 293:364 gene\_10
+Internal 13359779 13360175  4.51 + 1 0  0.30 -1.47 26.77  0.00 AA 364:496 gene\_10
+Internal 13368380 13368662  8.38 + 0 1  3.02  2.87 25.87  0.00 AA 497:591 gene\_10
+Terminal 13370754 13371343  6.83 + 2 0  6.09  0.00 21.71  0.00 AA 591:787 gene\_10
+ \>chr22|geneid\_v1.2\_predicted\_protein\_10|787\_AA
+MALHSPQYIFGDFSPDEFNQFFVTPRSSVELPPCSGTVLCGTQAGDKLPDGQEYRRIEFG
+VNEVIEPSDTLLRTPSYSISSTLNPQAPEFILGCTASKTTPDGITKEASYGSIDQYPGCA
+LALDGSSSVEAEVLENDGVSGGLGQRERKKKKKQPPGYYSCLKDGGDDSISTEALVNGHA
+NSAVPNSVSAEDAEFMGDMPPSVTPRTFDSPQNSTDSVSDIVPDSPFPGALGSDTGTAGQ
+QEGGPGVDFGQSCFPAGAGRDTLSRTAGAQPCVGTDTTENLGVANGQILESSVNKSSLSE
+KDRQEDAEEYLGFILNGLHEEMLNLKKLLSPNNEKRAISNGPKNQSMKKSKKNKVKEARM
+NGNKSVVYQQSAKESATLQPFFTLQLDIQSDKIRTVQDALESLVARESVQGYTTKTEQEV
+EKSRRVTLEKLPPVLVLHLKRFVYEKTGGARSLLNILWTWKLVKNCFLQGLKIRILNATE
+PIGSLQWSTITATVRRRSVPWLASESPGLPQRPPRPPAAPALTTGPDVPAAAAGSACAMG
+LPTLEFSDYYLDSPDFRERLQCHQIELERTNKFIKELIKDGSLLTGALRTEQNSTTKSAF
+CQPREKSGGIPWIATQSSNGQKSLGLWTTNPESSSREDATKTDAESDCQSVASVTSPGDV
+SPPIDLVKKGPYGLSGLKRASASSLRSISAAEGNISYSGSIQSLTSVGSKETPKASNPDL
+PPKMCRRLRLDTTSSNGYQRPGSVVAAKAQLFENVGSPKPVSSGHQAKAMYSYKGEHSVS
+FPSHKE\*
+
+**
+
+  
+
+  
+
+Description of columns (geneid format)
+
+Type
+
+Type of predicted exon: First, Internal, Terminal or Single
+
+Positions
+
+Start and finish positions of current exon
+
+Score
+
+Score (reliability) of this exon
+
+Strand
+
+Reading sense: forward or reverse
+
+Frame
+
+Left uncomplete codon length in this exon
+
+Remainder
+
+Right uncomplete codon length in this exon
+
+Partial scores:
+
+Scores (log likelihood) from:
+
+*   Score for both signals defining exon
+*   Protein coding potential (exon content)
+*   Homology information score (blast HSPs): provided by user
+
+AA
+
+Amino acids corresponding to the exon translation
+
+Key
+
+Gene identifier
+
+  
+
+  
+
+var modifieddate=document.lastModified document.write("<font size=1 face = 'arial black' color='white'>" + "Last modified: " + modifieddate)
+
+  
+
+Enrique Blanco Garcia © 2003  
+
+  
+
+<<<<<<< HEAD
+
+Description of columns (Geneid Format)
+
+Type
+
+Type of predicted exon: First, Internal, Terminal or Single
+
+Positions
+
+Start and finish positions of current exon
+
+Score
+
+Score (reliability) of this exon
+
+Strand
+
+Reading sense: forward or reverse
+
+Frame
+
+Left uncomplete codon length in this exon
+
+Remainder
+
+Right uncomplete codon length in this exon
+
+Partial scores:
+
+Scores (log likelihood) from:
+
+*   Score for both signals defining exon
+*   Protein coding potential (exon content)
+*   Homology information score (blast HSPs): provided by user
+
+AA
+
+Amino acids corresponding to the exon translation
+
+Key
+
+Gene identifier
+
+  
+
+var modifieddate = document.lastModified document.write("<font size=1 face = 'arial black' color='white'>" + "Last modified: " + modifieddate)
+
+\======= >>>>>>> parent of fd21d1a7... Ok
 
 [Back to top](#top)
 
