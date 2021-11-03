@@ -1,10 +1,4 @@
-**geneid documentation:**
-
-8\. geneid parameter file
-
-  
-
-  
+**Geneid parameter file**
 
 Table of contents:
 
