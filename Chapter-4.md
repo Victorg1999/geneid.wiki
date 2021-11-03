@@ -290,7 +290,7 @@ running</td>
 <div class="bulk"><font face="arial black" size=2>
 Click over every available format to see a detailed description:
 <ul>
-<li><a href="./formats_html/geneid.html">geneid format</a> (default)
+<li><a href="https://github.com/Victorg1999/geneid/wiki/Geneid-Format">geneid format</a> (default)
 <li><a href="./formats_html/gff.html">gff format</a>
 <li><a href="./formats_html/xml.html">xml format</a>
 <li><a href="./formats_html/extended.html">extended format (geneid and gff formats)</a>
