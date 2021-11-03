@@ -146,7 +146,8 @@ Click over every example to see the corresponding output:
 *   [Multi-fasta annotations](./sequence/tmp.evi)
 *   [Multi-fasta homology information](./sequence/tmp.hsp)
 
-[Next Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-5)  
+
+[Previous Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-3) ·. [Next Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-5)  
 
 [Back to top](#top)
   
