@@ -1,6 +1,6 @@
 # Geneid output format (Description)  
 
-[INDEX](./../index.html)
+[Return](https://github.com/Victorg1999/geneid/wiki/Chapter-4)
 
 <table border=0 cellpadding=15>
 <tr>
