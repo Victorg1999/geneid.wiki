@@ -160,7 +160,7 @@ ALINK="blue">
 <tr>
 <td width=250 bgcolor="red"><tt>genamic.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/Genamic"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
-<td><a href="../../src/genamic.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
+<td><a href="https://github.com/Victorg1999/geneid/blob/master/Code-Chapter9/genamic.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 <td width=250 bgcolor="lightgreen"><tt>SortExons.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/SortExons"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
 <td><a href="../../src/SortExons.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
@@ -168,22 +168,22 @@ ALINK="blue">
 <tr>
 <td width=250 bgcolor="red"><tt>geneid.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/Geneidh"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
-<td><a href="../../src/geneid.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
+<td><a href="https://github.com/Victorg1999/geneid/blob/master/Code-Chapter9/geneid.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 <td width=250 bgcolor="lightgreen"><tt>SortHSPs.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/SortHSP"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
-<td><a href="../../src/SortHSPs.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
+<td><a href="https://github.com/Victorg1999/include/geneid.h"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 
 <tr>
 <td width=250 bgcolor="lightgreen"><tt>GetSitesWithProfile.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/GetSitesWithProfile"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
-<td><a href="../../src/GetSitesWithProfile.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
+<td><a href="https://github.com/Victorg1999/geneid/blob/master/Code-Chapter9/GetSitesWithProfile.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 <td width=250 bgcolor="lightgreen"><tt>SwitchFrames.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/SwitchFrames"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
 <td><a href="../../src/SwitchFrames.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 
 <tr>
 <td width=250 bgcolor="lightgreen"><tt>GetStopCodons.c</tt></td>
-<td><a href="https://github.com/Victorg1999/geneid/wiki/GetStopCodons"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
+<td><a href="https://github.com/Victorg1999/geneid/blob/master/Code-Chapter9/GetStopCodons.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
 <td><a href="../../src/GetStopCodons.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 <td width=250 bgcolor="lightgreen"><tt>SwitchPositions.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/SwitchPositions"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
@@ -192,7 +192,7 @@ ALINK="blue">
 <tr>
 <td width=250 bgcolor="lightgreen"><tt>manager.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/Manager"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
-<td><a href="../../src/manager.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
+<td><a href="https://github.com/Victorg1999/geneid/blob/master/Code-Chapter9/manager.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 <td width=250 bgcolor="lightgreen"><tt>Translate.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/Translate"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
 <td><a href="../../src/Translate.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
