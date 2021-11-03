@@ -378,5 +378,9 @@ AAAAAC 1 2 0.646909**
 First+:Internal+       Internal+:Terminal+      20:25000 block
 Terminal-:Internal-    First-:Internal-         20:25000 block** 
 
+[Back to top](#top)
+
+[Previous Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-7) · . [Next Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-9)
+
 
 Enrique Blanco Garcia © 2003
