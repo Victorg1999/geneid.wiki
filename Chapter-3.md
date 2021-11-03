@@ -72,5 +72,8 @@ Enter the geneid directory and then, to build the binary file use the make tool:
 
 The binary geneid will have been created into the bin directory. Type bin/geneid -h to test the file has been properly built.
 
+[Back to top](#top)
+
+[Previous Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-2) · . [Next Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-4)
 
 Enrique Blanco Garcia © 2003
