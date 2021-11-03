@@ -34,7 +34,6 @@ ALINK="blue">
 <li> <a href="#version"><tt>geneid</tt> versions and names</a>
 <li> <a href="#ack">Acknowledgements</a>
 <li> <a href="#biblio">Bibliography</a>
-<li> <a href="./../index.html">INDEX</a>
 </ol>
 </font>
 </div>
