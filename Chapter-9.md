@@ -159,7 +159,7 @@ ALINK="blue">
 
 <tr>
 <td width=250 bgcolor="red"><tt>genamic.c</tt></td>
-<td><a href="./code_html/genamic.html"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
+<td><a href="https://github.com/Victorg1999/geneid/wiki/Genamic"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
 <td><a href="../../src/genamic.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 <td width=250 bgcolor="lightgreen"><tt>SortExons.c</tt></td>
 <td><a href="./code_html/SortExons.html"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
