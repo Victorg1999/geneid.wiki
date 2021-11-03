@@ -22,8 +22,18 @@ Table of contents:
 
 # Description:
 
-geneid relies on a parameter file to build the predictions. The parameter file contains mostly the description of the probabilistic model on which the predictions are based. It also contains the so-called gene model at the end, the set of rules describing how to chain gene elements (such as exons) into gene predictions. Through the usage of the gene model and the options O/R, geneid offers support for the integration of predictions from multiple sources.
-
+<div class="bulk"><font face="arial black" size=2>
+<tt>geneid</tt> relies on a parameter file to build the predictions. 
+The parameter file contains
+mostly the description of the probabilistic model on which the predictions
+are based. It also contains the so-called gene model at the end, the set of 
+rules describing how to chain gene elements (such as exons) into gene 
+predictions. Through the usage of the gene model
+and the options <tt>O/R</tt>, <tt>geneid</tt> offers support for the
+integration of predictions from multiple sources.
+</font>
+</div>
+</td>
   
 
   
