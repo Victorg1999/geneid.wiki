@@ -219,8 +219,8 @@ ALINK="blue">
 </table>
 
 
-[Chapter 8](https://github.com/Victorg1999/geneid/wiki/Chapter-8) -
-[Chapter 10](https://github.com/Victorg1999/geneid/wiki/Chapter-10)
+[Previous Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-8) -
+[Next Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-10)
 
 [Back to top](#top) 
 
