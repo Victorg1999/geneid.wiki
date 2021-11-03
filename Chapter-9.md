@@ -39,7 +39,7 @@ ALINK="blue">
 <tr>
 <td width=250 bgcolor="lightgreen"><tt>account.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/Account"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
-<td><a href="../../src/account.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
+<td><a href="https://github.com/Victorg1999/geneid/blob/master/Code-Chapter9/account.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
 <td width=250 bgcolor="lightgreen"><tt>Output.c</tt></td>
 <td><a href="https://github.com/Victorg1999/geneid/wiki/Output"><img src="https://github.com/Victorg1999/geneid/blob/master/V_orange.gif" border=0></a></td>
 <td><a href="../../src/Output.c"><img src="https://github.com/Victorg1999/geneid/blob/master/V_silver.gif" border=0></a></td>
