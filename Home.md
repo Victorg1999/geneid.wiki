@@ -2,7 +2,7 @@
 
 * * *
 
-Quitar enlaces y poner que es geneid, dejando la img
+Quitar enlaces y poner que es geneid (del readme.md), dejando la img
 
 **Enrique Blanco García · Genís Parra · Roderic Guigó Serra**
 
