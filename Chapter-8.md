@@ -47,7 +47,7 @@ Branch Points and  Poly Pyrimidine Tracts</a>
 <table border=0 width=700 cellpadding=10>
 <tr>
 <td bgcolor=orange><font face="arial black" size=3>Description:</font>
-<a name ="#description"></td>
+# description</td>
 <tr>
 <td>
 <div class="bulk"><font face="arial black" size=2>
@@ -200,7 +200,7 @@ of the parameter file in that section would be:
 <b>
 Branch_point_profile
 20 0 0 1
-# Transition probabilities at every position
+ - Transition probabilities at every position -
 1 AA -0.128982
 1 AC 0.401934
 1 AG -0.580466
