@@ -1,5 +1,3 @@
-div.bulk { text-align: justify } geneid docs
-
 **geneid documentation:**
 
 8\. geneid parameter file
@@ -12,9 +10,9 @@ Table of contents:
 
 1.  [Description](#description)
 2.  [Gene Model](#gene-model)
-3.  [Acceptor splice sites: Branch Points and Poly Pyrimidine Tracts](#acc)
-4.  [Full description](#full)
-5.  [INDEX](./../index.html)
+3.  [Acceptor splice sites: Branch Points and Poly Pyrimidine Tracts](#acceptor-splice-sites)
+4.  [Full description](#full-description)
+5.  [INDEX](https://github.com/Victorg1999/geneid/wiki)
 
   
 
@@ -78,7 +76,7 @@ Rules above are defining which elements are allowed to start and finish the pred
 
   
 
-Acceptor Splice sites:
+# Acceptor Splice sites:
 
 geneid can predict both the putative branch point and the putative Poly Pyrimidine Tract for each predicted acceptor. In order to obtain such predictions, separate optional profiles for one of them or both additional signals must be provided in the parameter file. It is always mandatory to have a very basic acceptor profile to detect the core of the signal: AG.  
 
@@ -86,7 +84,7 @@ Then, the structure of the parameter file in that section would be:
 
  **Branch\_point\_profile
 20 0 0 1
-# Transition probabilities at every position
+ <b> Transition probabilities at every position </b>
 1 AA -0.128982
 1 AC 0.401934
 1 AG -0.580466
@@ -104,7 +102,7 @@ Then, the structure of the parameter file in that section would be:
 
 Poly\_Pyrimidine\_Tract\_profile
 20 0 0 1
-# Transition probabilities at every position
+ <b> Transition probabilities at every position </b>
 1 AA -0.128982
 1 AC 0.401934
 1 AG -0.580466
@@ -134,7 +132,7 @@ Poly\_Pyrimidine\_Tract\_profile
 
 Acceptor\_profile
 7 4 -7 1
-# Transition probabilities at every position
+<b> Transition probabilities at every position </b>
 
 1 AA 0.489398
 1 AC 0.559547
@@ -251,7 +249,7 @@ Acceptor\_profile
 
   
 
-Full description:
+# Full description:
 
   
 
@@ -267,15 +265,15 @@ NO\_SCORE
 number\_of\_isochores
 3
 
-# SET OF PARAMETERS FOR ISOCHORE 1
+ SET OF PARAMETERS FOR ISOCHORE 1
 boundaries\_of\_isochore
 0  40
 ...
-# SET OF PARAMETERS FOR ISOCHORE 2
+ SET OF PARAMETERS FOR ISOCHORE 2
 boundaries\_of\_isochore
 40  70
 ...
-# SET OF PARAMETERS FOR ISOCHORE 3
+ SET OF PARAMETERS FOR ISOCHORE 3
 boundaries\_of\_isochore
 70  100
 ...
@@ -381,14 +379,5 @@ AAAAAC 1 2 0.646909**
 First+:Internal+       Internal+:Terminal+      20:25000 block
 Terminal-:Internal-    First-:Internal-         20:25000 block** 
 
-  
-
-  
-
-  
-
-var modifieddate=document.lastModified document.write("<font size=1 face = 'arial black' color='white'>" + "Last modified: " + modifieddate)
-
-  
 
 Enrique Blanco Garcia © 2003
