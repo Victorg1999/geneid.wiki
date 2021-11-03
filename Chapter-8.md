@@ -48,10 +48,11 @@ Branch Points and  Poly Pyrimidine Tracts</a>
 <tr>
 <td bgcolor=orange><font face="arial black" size=3>Description </font>
 <a name="description"></td>
-# description
 <tr>
 <td>
 <div class="bulk"><font face="arial black" size=2>
+<pre>
+# Description
 
 <tt>geneid</tt> relies on a parameter file to build the predictions. 
 The parameter file contains
@@ -61,6 +62,7 @@ rules describing how to chain gene elements (such as exons) into gene
 predictions. Through the usage of the gene model
 and the options <tt>O/R</tt>, <tt>geneid</tt> offers support for the
 integration of predictions from multiple sources.
+</pre>
 </font>
 </div>
 </td>
