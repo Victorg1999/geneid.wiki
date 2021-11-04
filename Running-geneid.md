@@ -2261,6 +2261,6 @@ Click over every example to see the corresponding output:
 
 [Back to top](#top)
 
-[Previous Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-3) · . [Next Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-5)
+[Previous Chapter](https://github.com/Victorg1999/geneid/wiki/How-to-install-geneid) · . [Next Chapter](https://github.com/Victorg1999/geneid/wiki/Assembling-predicted-exons-into-gene-structures)
 
 Enrique Blanco Garcia © 2003
