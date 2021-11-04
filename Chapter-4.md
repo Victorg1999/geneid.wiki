@@ -231,36 +231,6 @@ Click over every available format to see a detailed description:
 *   [xml format](./formats_html/xml.html)
 *   [extended format (geneid and gff formats)](./formats_html/extended.html)
 
-  
-
-  
-
-# Samples
-
-Click over every example to see the corresponding output:
-
-*   [Prediction of acceptor splice sites](./samples_html/acceptors.html)
-*   [Prediction of exons](./samples_html/exons.html)
-*   [Gene prediction](./samples_html/genes.html)
-*   [External information 1: annotations](./samples_html/evidences.html)
-*   [External information 2: sequence homology](./samples_html/sr.html)
-
-This the sequence used to generate these outputs: [test.fa](./sequence/test.fa)
-
-  
-
-  
-
-# Multi-fasta files
-
-geneid can process files containing more than one FASTA sequence. Moreover, external information as annotations and HSPs can be provided for every sequence. **Requirement**: records belonging to the same Locus must be sorted by first position.  
-
-Click over every example to see the corresponding output:
-
-*   [Multi-fasta file](./sequence/5seqs.fa)
-*   [Multi-fasta annotations](./sequence/tmp.evi)
-*   [Multi-fasta homology information](./sequence/tmp.hsp)
-
 # Geneid Format
 
 div.bulk { text-align: justify } geneid docs  
@@ -341,15 +311,6 @@ Key
 
 Gene identifier
 
-  
-
-  
-
-var modifieddate=document.lastModified document.write("<font size=1 face = 'arial black' color='white'>" + "Last modified: " + modifieddate)
-
-  
-
-Enrique Blanco Garcia © 2003  
 
   
 
@@ -402,6 +363,37 @@ Gene identifier
 var modifieddate = document.lastModified document.write("<font size=1 face = 'arial black' color='white'>" + "Last modified: " + modifieddate)
 
 \======= >>>>>>> parent of fd21d1a7... Ok
+  
+
+  
+
+# Samples
+
+Click over every example to see the corresponding output:
+
+*   [Prediction of acceptor splice sites](./samples_html/acceptors.html)
+*   [Prediction of exons](./samples_html/exons.html)
+*   [Gene prediction](./samples_html/genes.html)
+*   [External information 1: annotations](./samples_html/evidences.html)
+*   [External information 2: sequence homology](./samples_html/sr.html)
+
+This the sequence used to generate these outputs: [test.fa](./sequence/test.fa)
+
+  
+
+  
+
+# Multi-fasta files
+
+geneid can process files containing more than one FASTA sequence. Moreover, external information as annotations and HSPs can be provided for every sequence. **Requirement**: records belonging to the same Locus must be sorted by first position.  
+
+Click over every example to see the corresponding output:
+
+*   [Multi-fasta file](./sequence/5seqs.fa)
+*   [Multi-fasta annotations](./sequence/tmp.evi)
+*   [Multi-fasta homology information](./sequence/tmp.hsp)
+
+
 
 [Back to top](#top)
 
