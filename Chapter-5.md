@@ -6,7 +6,7 @@
 Table of contents:
 
 1.  [Assembling exons](#assembling-exons)
-2.  [Working with promoters](#working-with-promoters
+2.  [Working with promoters](#working-with-promoters)
 3.  [INDEX](https://github.com/Victorg1999/geneid/wiki)
 
 
