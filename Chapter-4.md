@@ -775,7 +775,7 @@ NTREPVMLACYVWGFYPAEVTITWRKNGKLVMPHSSAHKTAQPNGDWTYQTLSHLALTPS
 YGDTYTCVVEHIGAPEPILRDWRKAVPFQADAGSKKKPGSMGAIQCHAGQHLRQTPGAEV
 LRVGPEGQMEDRKYIHNKKEKRQCCGVEREVQNLGFFWPWTMTSA*
 
-# Gene 2 (Forward). 2 exons. 181 aa. Score = 10.263193 
+ Gene 2 (Forward). 2 exons. 181 aa. Score = 10.263193 
    First    74617    74854	 6.35	+ 0 1	 5.56	-0.98	22.75	 0.00	AA   1: 80 gene_2
 Terminal    74929    75233	 3.91	+ 2 0	-6.70	 0.00	33.58	 0.00	AA  80:181 gene_2
 
@@ -785,7 +785,7 @@ KDYGLMKIDEPSTPYHSTMAAAEGLEPKYQVQEQESSGEEDSDLSPEEREKKRQFEMRRT
 LHYNEGLNIKLARQLISKDLHDDDKVEEMLETAHGESMNTEESNQGSTASDQQQNKSRSS
 *
 
-# Gene 3 (Reverse). 5 exons. 203 aa. Score = 5.699872 
+ Gene 3 (Reverse). 5 exons. 203 aa. Score = 5.699872 
 Terminal    86249    86417	 1.51	- 1 0	 0.00	 4.28	 9.84	 0.00	AA 147:203 gene_3
 Internal    94859    94977	-1.65	- 0 2	 2.22	 2.55	 2.46	 0.00	AA 108:147 gene_3
 Internal    96314    96443	 3.31	- 1 0	 5.34	 4.11	 7.85	 0.00	AA  64:107 gene_3
@@ -798,14 +798,14 @@ ELHGIELEEPPLVLAAANVVRNISYKYREDLSAHLMVAGWDQREGGQLPVWTIESSWAMN
 CQNSMMSEPSPDFSFLFCNKLSRAKTWAKPRSKIFFKMNVLTVTMPDLEYEQEHPFTLTE
 TYVVTKTYINNIFNLDKINLEN*
 
-# Gene 4 (Reverse). 1 exons. 104 aa. Score = 4.755478 
+ Gene 4 (Reverse). 1 exons. 104 aa. Score = 4.755478 
   Single   100629   100940	 4.76	- 0 0	 0.00	 0.42	25.01	 0.00	AA   1:104 gene_4
 
 >test|geneid_v1.2_predicted_protein_4|104_AA
 MRGSAVRSSTQSARSSSTVPSHAREAPGRQRHPRGAGHLELAIGTRTPSRSRPGLGLSAP
 RWGLKLRVPPSPPLLAAGGGNEGGALGKSQEQADPALARSSAI*
 
-# Gene 5 (Forward). 15 exons. 766 aa. Score = 46.549015 
+ Gene 5 (Forward). 15 exons. 766 aa. Score = 46.549015 
    First   101952   102061	-1.42	+ 0 2	 1.16	 0.34	 6.71	 0.00	AA   1: 37 gene_5
 Internal   102210   102340	-0.15	+ 1 1	 4.04	-1.92	 8.94	 0.00	AA  37: 81 gene_5
 Internal   103300   103505	 3.34	+ 2 0	 4.52	 4.14	 7.86	 0.00	AA  81:149 gene_5
@@ -837,7 +837,7 @@ YLLGTMSGCAADCQYWERLLAKECRLYYLRNGERISVSAASKLLSNMMCQYRGMGLSMGS
 MICGWDKKGPGLYYVDEHGTRLSGNMFSTGSGNTYAYGVMDSGYRPNLSPEEAYDLGRRA
 IAYATHRDSYSGGVVNMYHMKEDGWVKVESTDVSDLLHQYREANQ*
 
-# Gene 6 (Forward). 15 exons. 1040 aa. Score = 51.141949 
+ Gene 6 (Forward). 15 exons. 1040 aa. Score = 51.141949 
    First   116217   116709	 1.18	+ 0 1	 4.46	 2.44	 5.09	 0.00	AA   1:165 gene_6
 Internal   116799   116913	 4.26	+ 2 2	 5.85	 4.63	 7.42	 0.00	AA 165:203 gene_6
 Internal   117437   117484	 0.05	+ 1 2	 6.31	 3.70	-1.13	 0.00	AA 203:219 gene_6
@@ -874,7 +874,7 @@ SFMLKTLDKLVIEGTYVKIVRAIYDKPAANIILNGQNLEAFPLKTGRRQECPLSLLLFNI
 VLEVLARAIRQEKRIKSSQIGKEEVKVFLFADDMIIYLENPIVSAQKLLKLINNFSKVSG
 YKINVQKLLIFLYTNNSQA*
 
-# Gene 7 (Forward). 6 exons. 314 aa. Score = 20.532181 
+ Gene 7 (Forward). 6 exons. 314 aa. Score = 20.532181 
    First   159435   159556	 0.89	+ 0 2	 1.25	 6.11	 4.94	 0.00	AA   1: 41 gene_7
 Internal   177915   177947	 0.49	+ 1 2	 5.67	 4.44	-0.19	 0.00	AA  41: 52 gene_7
 Internal   190046   190173	-1.22	+ 1 1	 2.30	 0.25	 6.88	 0.00	AA  52: 95 gene_7
@@ -914,7 +914,7 @@ FLGLGLIIRHRGQKag
 ## source-version: geneid v 1.2 -- geneid@imim.es
 ## Sequence test - Length = 198285 bps
 # Optimal Gene Structure. 7 genes. Score = 164.188676
-# Gene 1 (Forward). 8 exons. 525 aa. Score = 25.246988
+ Gene 1 (Forward). 8 exons. 525 aa. Score = 25.246988
 test    geneid_v1.2     Internal          3698    3982   8.69   +       2       gene_1
 test    geneid_v1.2     Internal          4612    4890   5.95   +       2       gene_1
 test    geneid_v1.2     Internal          5102    5230   1.03   +       2       gene_1
@@ -923,18 +923,18 @@ test    geneid_v1.2     Internal         15525    1580   4.26   +       2       
 test    geneid_v1.2     Internal         17034    1731   3.80   +       2       gene_1
 test    geneid_v1.2     Internal         21599   21618   0.64   +       2       gene_1
 test    geneid_v1.2     Terminal         23145   23375   0.61   +       0       gene_1
-# Gene 2 (Forward). 2 exons. 181 aa. Score = 10.263193
+ Gene 2 (Forward). 2 exons. 181 aa. Score = 10.263193
 test    geneid_v1.2        First         74617   74854   6.35   +       0       gene_2
 test    geneid_v1.2     Terminal         74929   75233   3.91   +       2       gene_2
-# Gene 3 (Reverse). 5 exons. 203 aa. Score = 5.699872
+ Gene 3 (Reverse). 5 exons. 203 aa. Score = 5.699872
 test    geneid_v1.2     Terminal         86249   86417   1.51   -       1       gene_3
 test    geneid_v1.2     Internal         94859   94977  -1.65   -       0       gene_3
 test    geneid_v1.2     Internal         96314   96443   3.31   -       1       gene_3
 test    geneid_v1.2     Internal         97054   97185   2.74   -       1       gene_3
 test    geneid_v1.2        First         98244   98302  -0.20   -       0       gene_3   
-# Gene 4 (Reverse). 1 exons. 104 aa. Score = 4.755478
+ Gene 4 (Reverse). 1 exons. 104 aa. Score = 4.755478
 test    geneid_v1.2       Single        100629  100940   4.76   -       0       gene_4
-# Gene 5 (Forward). 15 exons. 766 aa. Score = 46.549015
+ Gene 5 (Forward). 15 exons. 766 aa. Score = 46.549015
 test    geneid_v1.2        First        101952  102061  -1.42   +       0       gene_5
 test    geneid_v1.2     Internal        102210  102340  -0.15   +       1       gene_5
 test    geneid_v1.2     Internal        103300  103505   3.34   +       2       gene_5
@@ -950,7 +950,7 @@ test    geneid_v1.2     Internal        111666  111777   4.83   +       2       
 test    geneid_v1.2     Internal        112186  112315   4.80   +       1       gene_5
 test    geneid_v1.2     Internal        112714  112918   6.00   +       0       gene_5
 test    geneid_v1.2     Terminal        113402  113490   3.02   +       2       gene_5
-# Gene 6 (Forward). 15 exons. 1040 aa. Score = 51.141949
+ Gene 6 (Forward). 15 exons. 1040 aa. Score = 51.141949
 test    geneid_v1.2        First        116217  116709   1.18   +       0       gene_6
 test    geneid_v1.2     Internal        116799  116913   4.26   +       2       gene_6
 test    geneid_v1.2     Internal        117437  117484   0.05   +       1       gene_6
@@ -966,7 +966,7 @@ test    geneid_v1.2     Internal        137494  137585   1.72   +       1       
 test    geneid_v1.2     Internal        139123  139392   4.46   +       2       gene_6
 test    geneid_v1.2     Internal        139835  140116   3.25   +       2       gene_6
 test    geneid_v1.2     Terminal        150538  150989   1.80   +       2       gene_6
-# Gene 7 (Forward). 6 exons. 314 aa. Score = 20.532181
+ Gene 7 (Forward). 6 exons. 314 aa. Score = 20.532181
 test    geneid_v1.2        First        159435  159556   0.89   +       0       gene_7
 test    geneid_v1.2     Internal        177915  177947   0.49   +       1       gene_7
 test    geneid_v1.2     Internal        190046  190173  -1.22   +       1       gene_7
