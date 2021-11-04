@@ -51,7 +51,7 @@ IMPORTANT: HSPs might appear in the negative (reverse) strand of the input seque
 
   
 
-In geneid, the frame is defined as the number of nucleotides (0,1,2) from the first nucleotide in the exon sequence to the the first nucleotide in the first COMPLETE codon translated from the genomic sequence ([see section Frame and Remainder (chapter 2)](https://github.com/Victorg1999/geneid/wiki/Chapter-2#frame-and-remainder)).  
+In geneid, the frame is defined as the number of nucleotides (0,1,2) from the first nucleotide in the exon sequence to the the first nucleotide in the first COMPLETE codon translated from the genomic sequence ([see section Frame and Remainder (chapter 2)](https://github.com/Victorg1999/geneid/wiki/Signals,-exons-and-genes#frame-and-remainder)).  
 
 * * *
 
