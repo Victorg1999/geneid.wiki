@@ -1,7 +1,7 @@
 
 | Primer encabezado | Segundo encabezado |
 | ------ | ------ |
-| account.c[![account](https://github.com/Victorg1999/geneid/blob/master/docs/chapter9/images/V_orange.gif)](#account) | Contenido de la celda |
+| account.c[![account](https://github.com/Victorg1999/geneid/blob/master/docs/chapter9/images/V_orange.gif)](#account) [![account](https://github.com/Victorg1999/geneid/blob/master/docs/chapter9/images/V_silver.gif)](https://github.com/Victorg1999/geneid/blob/master/src/account.c)| Contenido de la celda |
 | BackupGenes.c [![BackupGenes](https://github.com/Victorg1999/geneid/blob/master/docs/chapter9/images/V_orange.gif)](#backupgenes) | Contenido de la celda |
 | beggar.c [![beggar](https://github.com/Victorg1999/geneid/blob/master/docs/chapter9/images/V_orange.gif)](#beggar) | Contenido de la celda |
 
