@@ -229,7 +229,7 @@ Estimate the memory needed to run geneid (current configuration)
 
 <br></p>
 
-# Build Acceptor.c
+# BuildAcceptor.c
 
 <p>
 <table width="700" cellpadding="10" border="0">
@@ -290,7 +290,7 @@ AG core.
 
 <br></p>
 
-# Build Initial Exons.c
+# BuildInitialExons.c
 
 <p>
 <table width="700" cellpadding="10" border="0">
@@ -337,7 +337,7 @@ assembling with other exons.
 
 <br></p>
 
-# Build Internal Exons.c
+# BuildInternalExons.c
 
 <p>
 <table width="700" cellpadding="10" border="0">
@@ -474,7 +474,7 @@ gene. The output list of exons is sorted by Start codon position.
 
 <br></p>
 
-# Build Sort.c
+# BuildSort.c
 
 <p>
 <table width="700" cellpadding="10" border="0">
@@ -530,7 +530,7 @@ of shifting in the d-arrays (linear time cost)).</font>
 
 <br></p>
 
-# Build Terminal Exons.c
+# BuildTerminalExons.c
 
 <p>
 <table width="700" cellpadding="10" border="0">
@@ -573,7 +573,7 @@ sorted by Acceptor site position.
 
 <br></p>
 
-# Cooking Genes.c
+# CookingGenes.c
 
 <p>
 <table width="700" cellpadding="10" border="0">
@@ -616,7 +616,7 @@ sorted by Acceptor site position.
 
 <br></p>
 
-# Compute Stop Info.c
+# ComputeStopInfo.c
 
 <p>
 <table width="700" cellpadding="10" border="0">
@@ -653,7 +653,7 @@ during the assembly, a connection will be allowed or not.
 
 <br></p>
 
-# Correct Exon.c
+# CorrectExon.c
 
 <p>
 <table width="700" cellpadding="10" border="0">
@@ -952,7 +952,7 @@ Free all of lists of sinonimous nodes in the hash table.
 
 <br></p>
 
-# Fetch Sequence.c
+# FetchSequence.c
 
 <p>
 <table width="700" cellpadding="10" border="0">
@@ -1144,7 +1144,7 @@ and running assembling algorithm (genamic) to display the best gene predicted
 
 <br></p>
 
-# Get Sites With Profile.c
+# GetSitesWithProfile.c
 
 <p>
 <table width="700" cellpadding="10" border="0">
@@ -1196,7 +1196,7 @@ of final predicted signals.
 
 <br></p>
 
-# Get stop codons.c
+# GetStopCodons.c
 
 <p>
 <table width="700" cellpadding="10" border="0">
@@ -1489,7 +1489,7 @@ Display the total time used to process the input sequence (CPU and user time).
 
 <br></p>
 
-# Print Exons.c
+# PrintExons.c
 
 <p>
 <table width="700" cellpadding="10" border="0">
@@ -1584,7 +1584,7 @@ Print an exon which is part of a gene by using the XML format.
 
 <br></p>
 
-# Print Sites.c
+# PrintSites.c
 
 <p>
 <table width="700" cellpadding="10" border="0">
@@ -1717,7 +1717,7 @@ protein regions.
 
 <br></p>
 
-# Read Exons GFF.c
+# ReadExonsGFF.c
 
 <p>
 <table width="700" cellpadding="10" border="0">
@@ -1797,7 +1797,7 @@ to current Locus name (using a hash table - dictionary of locus).
 
 <br></p>
 
-# Read Gene Model.c
+# ReadGeneModel.c
 
 <p>
 <table width="700" cellpadding="10" border="0">
@@ -1884,7 +1884,7 @@ are introduced to force one complete gene prediction.
 
 <br></p>
 
-# Read param.c
+# ReadParam.c
 
 <p>
 <table width="700" cellpadding="10" border="0">
@@ -1997,7 +1997,7 @@ Main routine for the management of reading parameter file:
 
 <br></p>
 
-# Read Sequence.c
+# ReadSequence.c
 
 <p>
 <table width="700" cellpadding="10" border="0">
@@ -2126,7 +2126,7 @@ To place every HSP into the correct array according to their blast frame (1,2,3)
 
 <br></p>
 
-# Recompute Positions
+# RecomputePositions.c
 
 <p>
 <table width="700" cellpadding="10" border="0">
@@ -2636,7 +2636,7 @@ Main exon scoring routine. control the data flow.
 
 <br></p>
 
-# SearchEvidenceExons
+# SearchEvidenceExons.c
 
 <p>
 <table width="700" cellpadding="10" border="0">
@@ -2852,7 +2852,7 @@ array in the exons coming from first and last sequence fragments.
 
 <br></p>
 
-# SortHSPs
+# SortHSPs.c
 
 <p>
 <table width="600" cellpadding="10" border="0">
