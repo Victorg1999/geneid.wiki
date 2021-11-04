@@ -3751,6 +3751,6 @@ String to represent (ab initio) exons without group (field 9 in gff).
 
 [Back to top](#top)
 
-[Previous Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-8) · . [Next Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-10)
+[Previous Chapter](https://github.com/Victorg1999/geneid/wiki/Geneid-parameter-file) · . [Next Chapter](https://github.com/Victorg1999/geneid/wiki/Geneid-History)
 
 Enrique Blanco Garcia © 2003
