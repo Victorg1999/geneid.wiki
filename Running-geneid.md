@@ -2253,9 +2253,9 @@ geneid can process files containing more than one FASTA sequence. Moreover, exte
 
 Click over every example to see the corresponding output:
 
-*   [Multi-fasta file](./sequence/5seqs.fa)
-*   [Multi-fasta annotations](./sequence/tmp.evi)
-*   [Multi-fasta homology information](./sequence/tmp.hsp)
+*   [Multi-fasta file](https://github.com/Victorg1999/geneid/blob/master/docs/chapter4/sequence/5seqs.fa)
+*   [Multi-fasta annotations](https://github.com/Victorg1999/geneid/blob/master/docs/chapter4/sequence/tmp.evi)
+*   [Multi-fasta homology information](https://github.com/Victorg1999/geneid/blob/master/docs/chapter4/sequence/tmp.hsp)
 
 
 
