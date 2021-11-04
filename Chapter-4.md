@@ -580,12 +580,12 @@ This the sequence used to generate these outputs: [test.fa](./sequence/test.fa)
 
 # Prediction of acceptor splice sites
 
-1\. geneid (default) format
+_**1\. geneid (default) format**_
 
 \## date Thu Sep 27 15:21:50 2003
-## source-version: geneid v 1.2 -- geneid@imim.es
-## Sequence test - Length = 198285 bps
-# Acceptors(+) predicted in sequence test: \[0,99999\]
+ source-version: geneid v 1.2 -- geneid@imim.es
+ Sequence test - Length = 198285 bps
+ Acceptors(+) predicted in sequence test: \[0,99999\]
 Acceptor        1        2       0.40   +       \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*GATC
 Acceptor        6        7      -0.01   +       \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*GATCAGGCT
 Acceptor       60       61       2.21   +       GCATTCTTTTCTGCTTCAATTCAGTCC
@@ -615,13 +615,13 @@ Acceptor      481      482      -0.48   +       AAGCTCCTCCTTGTGGCGTAGCAGGGC
 
   
 
-2\. gff format
+_**2\. gff format**_
 
-\## gff-version 2
-## date Thu Sep 27 15:24:22 2003
-## source-version: geneid v 1.2 -- geneid@imim.es
-## Sequence test - Length = 198285 bps
-# Acceptors(+) predicted in sequence test: \[0,99999\]
+** gff-version 2**
+ date Thu Sep 27 15:24:22 2003
+ source-version: geneid v 1.2 -- geneid@imim.es
+ Sequence test - Length = 198285 bps
+ Acceptors(+) predicted in sequence test: \[0,99999\]
 test    geneid\_v1.2   Acceptor    1     2   0.40   +   .    # \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*GATC
 test    geneid\_v1.2   Acceptor    6     7  -0.01   +   .    # \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*GATCAGGCT
 test    geneid\_v1.2   Acceptor   60    61   2.21   +   .    # GCATTCTTTTCTGCTTCAATTCAGTCC
