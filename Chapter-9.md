@@ -21,7 +21,7 @@
 | geneid.c [![geneid](https://github.com/Victorg1999/geneid/blob/master/docs/chapter9/images/V_orange.gif)](#geneid) [![geneid](https://github.com/Victorg1999/geneid/blob/master/docs/chapter9/images/V_silver.gif)](https://github.com/Victorg1999/geneid/blob/master/src/geneid.c) | SwitchPositions.c [![SwitchPositions](https://github.com/Victorg1999/geneid/blob/master/docs/chapter9/images/V_orange.gif)](#switchpositions) [![SwitchPositions](https://github.com/Victorg1999/geneid/blob/master/docs/chapter9/images/V_silver.gif)](https://github.com/Victorg1999/geneid/blob/master/src/SwitchPositions.c) |
 | GetSitesWithProfile.c [![GetSitesWithProfile](https://github.com/Victorg1999/geneid/blob/master/docs/chapter9/images/V_orange.gif)](#getsiteswithprofile) [![GetSitesWithProfile](https://github.com/Victorg1999/geneid/blob/master/docs/chapter9/images/V_silver.gif)](https://github.com/Victorg1999/geneid/blob/master/src/GetSitesWithProfile.c) | Translate.c [![Translate](https://github.com/Victorg1999/geneid/blob/master/docs/chapter9/images/V_orange.gif)](#translate) [![Translate](https://github.com/Victorg1999/geneid/blob/master/docs/chapter9/images/V_silver.gif)](https://github.com/Victorg1999/geneid/blob/master/src/Translate.c) |
 | GetStopCodons.c [![GetStopCodons](https://github.com/Victorg1999/geneid/blob/master/docs/chapter9/images/V_orange.gif)](#getstopcodons) [![GetStopCodons](https://github.com/Victorg1999/geneid/blob/master/docs/chapter9/images/V_silver.gif)](https://github.com/Victorg1999/geneid/blob/master/src/GetStopCodons.c) | geneid.c [![geneid](https://github.com/Victorg1999/geneid/blob/master/docs/chapter9/images/V_orange.gif)](#geneid) [![geneid](https://github.com/Victorg1999/geneid/blob/master/docs/chapter9/images/V_silver.gif)](https://github.com/Victorg1999/geneid/blob/master/src/geneid.c) |
-| manager.c [![manager](https://github.com/Victorg1999/geneid/blob/master/docs/chapter9/images/V_orange.gif)](#manager) [![GetStopCodons](https://github.com/Victorg1999/geneid/blob/master/docs/chapter9/images/V_silver.gif)](https://github.com/Victorg1999/geneid/blob/master/src/manager.c) | Contenido de la celda |
+| manager.c [![manager](https://github.com/Victorg1999/geneid/blob/master/docs/chapter9/images/V_orange.gif)](#manager) [![GetStopCodons](https://github.com/Victorg1999/geneid/blob/master/docs/chapter9/images/V_silver.gif)](https://github.com/Victorg1999/geneid/blob/master/src/manager.c) | geneidh.c [![geneidh](https://github.com/Victorg1999/geneid/blob/master/docs/chapter9/images/V_orange.gif)](#geneidh) [![geneidh](https://github.com/Victorg1999/geneid/blob/master/docs/chapter9/images/V_silver.gif)](https://github.com/Victorg1999/geneid/blob/master/src/geneidh.c) |
 
 
 
@@ -3154,7 +3154,303 @@ them building the exonic sequence.
 
 <br></p>
 
-# geneid
+# geneidh
+
+<p>
+<table width="600" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+Definitions of constants, data types and headers of functions used outside
+the module which contains the implementation.
+</font>
+</div>
+</td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td bgcolor="skyblue">
+
+<table cellpadding="15">
+<tbody><tr><td><div class="bulk"><font size="2" face="arial black">
+LENGTHSi
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Input sequence is divided into fragments having this length.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+OVERLAP
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Nucleotides shared between 2 consecutive fragments.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+RSITES
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Given a DNA sequence, one signal per RSITES nucleotides is
+estimated to be predicted on (computing NUMSITES).
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+REXONS
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Given a DNA sequence, one exon per REXONS nucleotides is estimated
+to be predicted on (computing NUMEXONS).
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+RBSITES
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Given a DNA sequence, one signal per RBSITES nucleotides is the estimated
+ratio of sites which must be copied between 2 fragments
+(computing BACKUPSITES).
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+RBEXONS
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Given a DNA sequence, one exon per RBEXONS nucleotides is the estimated
+ratio of exons which must be copied between 2 fragments
+(computing BACKUPEXONS).
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+RFIRST
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+NUMEXONS / RFIRST initial exons are supposed to be predicted in LENGTHSi bases.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+RINTER
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+NUMEXONS / RINTER internal exons are supposed to be predicted in LENGTHSi bases.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+RTERMI
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+NUMEXONS / RTERMI terminal exons are supposed to be predicted in LENGTHSi bases.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+RSINGL
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+NUMEXONS / RSINGL single genes are supposed to be predicted in LENGTHSi bases.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+RORF
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+NUMEXONS / RSINGL ORFs are supposed to be predicted in LENGTHSi bases.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+FSORT
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+FSORT * NUMEXONS is the maximum number of predicted exons (both strands)
+in LENGTHSi bases.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+NUMEVIDENCES
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Maximum number of annotations per locus 
+read from optional file.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+MAXHSP
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Maximum number of HSPs (protein homology) read
+from optional file (per locus, strand and frame).
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+MAXNSEQUENCES
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Maximum number of locus in multi-fasta files.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+MAXGENE
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Maximum number if predicted genes.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+MAXEXONGENE
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Maximum amount of exons in every gene.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+MAXAA
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Maximum length of predicted proteins (in amino acids).
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+MAXCDNA
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Maximum length of exonic sequence for a gene (cDNA).
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+MAXISOCHORES
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Maximum number of isochores in the parameters file.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+EXONLENGTH, SINGLEGENELENGTH, ORFLENGTH
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Minimum allowed size for internal exons, single genes and ORFs.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+MINEXONLENGTH, MINSCORELENGTH
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Minimum size for exons to compute protein coding potential (score if not).
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+ISOCONTEXT
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Size of region around an exon when its G+C content is computed.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+NULL_OLIGO_SCORE
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Penalty for N's in scoring exons.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+LOCUSLENGTH
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Maximum number of chars for the name of the input sequence.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+OLIGOLENGTH
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Maximum length for the oligonucleotides used in Markov chains
+(scoring sites and exons).
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+VERSION
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Current geneid version.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+SITES, EXONS, EVIDENCE
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Field feature in gff standard.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+FRAMES, STRANDS, FORWARD, REVERSE, ACC, DON, STA, STO, FIRST,
+INTERNAL, TERMINAL, SINGLE, ORF, LENGTHCODON, PERCENT, MEGABYTE,
+MAXTIMES, PROT, DNA, MINUTE
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Numerical constants.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+sFORWARD, sREVERSE, sACC, sDON, sSTA, sSTO, sFIRST, sINTERNAL,
+sTERMINAL, sSINGLE, sORF, sEXON, xmlFORWARD, xmlREVERSE
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+String constants.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+BLOCK, NONBLOCK
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Mark gene model rules as blocking or not blocking. To preserve or not
+the group structure in gene annotations (evidences).
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+COFFSET
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Correction because of arrays in C starts from 0 to N -1.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+MAXLINE
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Maximum number of characters read from input line.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+MAXSTRING
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Maximum allowed length of geneid messages and strings.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+MAXENTRY, MAXTYPE, MAXINFO, NOTFOUND
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Dictionary (hash table) definitions.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+HASHFACTOR
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Computing size of hash table to save best genes (sites, exons).
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+PARAMETERFILE
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Default parameters file: filename.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+FILENAMELENGTH
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Maximum size for filenames.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+INFI, sINFI, INF
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Representing the infinity value.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+MAXSCORE
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Default value for annotations forced to appear in the final prediction.
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+FASTALINE
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Lenght (maximum) for fasta lines
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+MESSAGE_FREQ
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+Display message with amount of sequence read (frequency).
+</font></div></td>
+</tr><tr><td><div class="bulk"><font size="2" face="arial black">
+NOGROUP
+</font></div></td>
+<td><div class="bulk"><font size="2" face="arial black">
+String to represent (ab initio) exons without group (field 9 in gff).
+</font></div></td>
+</tr></tbody></table>
+</td>
+</tr></tbody></table>
+
+<br></p>
 
 <p>
 <table width="600" cellpadding="10" border="0">
