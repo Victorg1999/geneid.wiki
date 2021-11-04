@@ -74,6 +74,6 @@ The binary geneid will have been created into the bin directory. Type bin/geneid
 
 [Back to top](#top)
 
-[Previous Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-2) · . [Next Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-4)
+[Previous Chapter](https://github.com/Victorg1999/geneid/wiki/Signals,-exons-and-genes) · . [Next Chapter](https://github.com/Victorg1999/geneid/wiki/Running-geneid)
 
 Enrique Blanco Garcia © 2003
