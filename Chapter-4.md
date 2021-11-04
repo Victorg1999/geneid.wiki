@@ -32,12 +32,21 @@ geneid input sequences must be in FASTA format:
 
 FASTA sequence files show this structure:  
 
-\>NAME OR IDENTIFIER OF SEQUENCE
+<table border=2 cellpadding=10>
+<tr><td bgcolor="skyblue">
+<pre>
+>NAME OR IDENTIFIER OF SEQUENCE
 ATCGTACAGCTAGCTAGCTACGTACG
 TCGTACGATCGATCGTAGCATCACGA
 GGTCAGCATCTAGCACATCACACAGC
 CTATCAGCTAGCATCGATCGCATCGA
-... 
+...
+</pre>
+</td>
+</table>
+
+
+
 
 Usually Fasta lines are 60 chars long but this is not mandatory.
 
@@ -60,173 +69,173 @@ The parameters file may be speficied in three different ways:
 
 # Geneid command line options
 
-Selection of genomic elements to display
-
-Flag
-
-Action
-
-b
-
-Display best Start codons found on sequence
-
-d
-
-Display best Donor sites found on sequence
-
-a
-
-Display best Acceptor sites found on sequence
-
-e
-
-Display best Stop codons found on sequence
-
-f
-
-Display best First exons found on sequence
-
-i
-
-Display best Internal exons found on sequence
-
-t
-
-Display best Terminal exons found on sequence
-
-s
-
-Display best Single genes found on sequence
-
-x
-
-Display best exons (all) found on sequence
-
-z
-
-Display Open Reading Frames found on sequence \[see -Z\]
-
-D
-
-Display genomic sequence in predicted genes
-
-  
-
-Selection of output format
-
-Flag
-
-Action
-
-\-
-
-geneid format
-
-G
-
-gff format
-
-X
-
-Extended format (gff or geneid)
-
-M
-
-XML output (see -m)
-
-m
-
-See DTD for XML output
-
-  
-
-Control prediction engine
-
-Flag
-
-Action
-
-\-
-
-Predictions in both strands of sequence
-
-W
-
-Predictions only in forward strand of sequence
-
-C
-
-Predictions only in reverse strand of sequence
-
-o
-
-Only signal and exon prediction (gene assembling disabled)
-
-F
-
-Force prediction of a complete gene
-
-O
-
-Only gene assembling (exons provided from file)
-
-Z
-
-Switch ORF searching on
-
-  
-
+<table border=0 width=600 cellpadding=10>
+<tr>
+<td></td>
+<tr>
+<td bgcolor="lightblue">
+<table border=0 width=600>
+<tr>
+<td width=700 align=right colspan=2><font face="arial" size=4>Selection of genomic
+elements to display</td>
+<tr>
+<td width=50 bgcolor="yellow"><font face="arial" size=4>Flag</td>
+<td width=650 bgcolor="yellow"><font face="arial" size=4>Action</td>
+<tr>
+<td width=50><font face="arial" size=3>b</td>
+<td width=650><font face="arial" size=3>Display best Start codons
+found on sequence</td>
+<tr>
+<td width=50><font face="arial" size=3>d</td>
+<td width=650><font face="arial" size=3>Display best Donor sites
+found on sequence</td>
+<tr>
+<td width=50><font face="arial" size=3>a</td>
+<td width=650><font face="arial" size=3>Display best Acceptor sites
+found on sequence</td>
+<tr>
+<td width=50><font face="arial" size=3>e</td>
+<td width=650><font face="arial" size=3>Display best Stop codons
+found on sequence</td>
+<tr>
+<td width=50><font face="arial" size=3>f</td>
+<td width=650><font face="arial" size=3>Display best First exons
+found on sequence</td>
+<tr>
+<td width=50><font face="arial" size=3>i</td>
+<td width=650><font face="arial" size=3>Display best Internal exons
+found on sequence</td>
+<tr>
+<td width=50><font face="arial" size=3>t</td>
+<td width=650><font face="arial" size=3>Display best Terminal exons
+found on sequence</td>
+<tr>
+<td width=50><font face="arial" size=3>s</td>
+<td width=650><font face="arial" size=3>Display best Single genes
+found on sequence</td>
+<tr>
+<td width=50><font face="arial" size=3>x</td>
+<td width=650><font face="arial" size=3>Display best exons (all)
+found on sequence</td>
+<tr>
+<td width=50><font face="arial" size=3>z</td>
+<td width=650><font face="arial" size=3>Display Open Reading Frames
+found on sequence [see -Z]</td>
+<tr>
+<td width=50><font face="arial" size=3>D</td>
+<td width=650><font face="arial" size=3>Display genomic sequence in
+predicted genes</td>
+<tr>
+<td><br><p></td>
+<tr>
+<td width=700 align=right colspan=2><font face="arial" size=4>Selection of
+output format</td>
+<tr>
+<td width=50 bgcolor="yellow"><font face="arial" size=4>Flag</td>
+<td width=650 bgcolor="yellow"><font face="arial" size=4>Action</td>
+<tr>
+<td width=50><font face="arial" size=3>-</td>
+<td width=650><font face="arial" size=3>geneid format</td>
+<tr>
+<td width=50><font face="arial" size=3>G</td>
+<td width=650><font face="arial" size=3>gff format</td>
+<tr>
+<td width=50><font face="arial" size=3>X</td>
+<td width=650><font face="arial" size=3>Extended format (gff or geneid)</td>
+<tr>
+<td width=50><font face="arial" size=3>M</td>
+<td width=650><font face="arial" size=3>XML output (see -m)</td>
+<tr>
+<td width=50><font face="arial" size=3>m</td>
+<td width=650><font face="arial" size=3>See DTD for XML output</td>
+<tr>
+<td><br><p></td>
+<tr>
+<td width=700 align=right colspan=2><font face="arial" size=4>
+Control prediction engine</td>
+<tr>
+<td width=50 bgcolor="yellow"><font face="arial" size=4>Flag</td>
+<td width=650 bgcolor="yellow"><font face="arial" size=4>Action</td>
+<tr>
+<td width=50><font face="arial" size=3>-</td>
+<td width=650><font face="arial" size=3>Predictions in both strands
+of sequence</td>
+<tr>
+<td width=50><font face="arial" size=3>W</td>
+<td width=650><font face="arial" size=3>Predictions only in forward strand
+of sequence</td>
+<tr>
+<td width=50><font face="arial" size=3>C</td>
+<td width=650><font face="arial" size=3>Predictions only in reverse strand
+of sequence</td>
+<tr>
+<td width=50><font face="arial" size=3>o</td>
+<td width=650><font face="arial" size=3>Only signal and exon prediction (gene
+assembling disabled)</td>
+<tr>
+<td width=50><font face="arial" size=3>F</td>
+<td width=650><font face="arial" size=3>Force prediction of a complete gene</td>
+<tr>
+<td width=50><font face="arial" size=3>O</td>
+<td width=650><font face="arial" size=3>Only gene assembling (exons provided
+from file)</td>
+<tr>
+<td width=50><font face="arial" size=3>Z</td>
+<td width=650><font face="arial" size=3>Switch ORF searching on</td>
+<tr>
+<td><br><p></td>
+<tr>
+<td width=700 align=right colspan=2><font face="arial" size=4>
 Re-annotation of sequences
-
-Flag
-
-Action
-
-R
-
-Include annotations (evidences) provided from file
-
-S
-
-Use homology to protein information (SR) provided from file
-
-  
-
+</td>
+<tr>
+<td width=50 bgcolor="yellow"><font face="arial" size=4>Flag</td>
+<td width=650 bgcolor="yellow"><font face="arial" size=4>Action</td>
+<tr>
+<td width=50><font face="arial" size=3>R</td>
+<td width=650><font face="arial" size=3>Include annotations (evidences) provided
+from file</td>
+<tr>
+<td width=50><font face="arial" size=3>S</td>
+<td width=650><font face="arial" size=3>Use homology to protein information
+ (SR) provided from file</td>
+<tr>
+<td><br><p></td>
+<tr>
+<td width=700 align=right colspan=2><font face="arial" size=4>
 Statistical model
-
-Flag
-
-Action
-
-P
-
-Provide a new parameter file
-
-E
-
-Increase/decrease exon weight value
-
-  
-
+</td>
+<tr>
+<td width=50 bgcolor="yellow"><font face="arial" size=4>Flag</td>
+<td width=650 bgcolor="yellow"><font face="arial" size=4>Action</td>
+<tr>
+<td width=50><font face="arial" size=3>P</td>
+<td width=650><font face="arial" size=3>Provide a new parameter file</td>
+<tr>
+<td width=50><font face="arial" size=3>E</td>
+<td width=650><font face="arial" size=3>Increase/decrease exon weight
+value</td>
+<tr>
+<td><br><p></td>
+<tr>
+<td width=700 align=right colspan=2><font face="arial" size=4>
 Miscellanea
-
-Flag
-
-Action
-
-v
-
-Display information during geneid running
-
-B
-
-Show memory requirements
-
-h
-
-Show list of available options
-
-  
+</td>
+<tr>
+<td width=50 bgcolor="yellow"><font face="arial" size=4>Flag</td>
+<td width=650 bgcolor="yellow"><font face="arial" size=4>Action</td>
+<tr>
+<td width=50><font face="arial" size=3>v</td>
+<td width=650><font face="arial" size=3>Display information during geneid
+running</td>
+<tr>
+<td width=50><font face="arial" size=3>B</td>
+<td width=650><font face="arial" size=3>Show memory requirements</td>
+<tr>
+<td width=50><font face="arial" size=3>h</td>
+<td width=650><font face="arial" size=3>Show list of available options</td>
+</table>
+</table>
 
   
 
@@ -240,21 +249,24 @@ Click over every available format to see a detailed description:
 
 # Geneid Format
 
-div.bulk { text-align: justify } geneid docs  
-
-geneid output format (Description)  
-
-Gene extracted from human Chromosome 22 predictions (geneid format)
-
-**
-
-\# Gene 10 (Forward). 5 exons. 787 aa. Score = 39.46
-   First 13358069 13358945 18.58 + 0 1  5.78  3.15 45.54  0.00 AA   1:293 gene\_10
-Internal 13359480 13359693  1.17 + 2 2 \-2.83  0.56 18.82  0.00 AA 293:364 gene\_10
-Internal 13359779 13360175  4.51 + 1 0  0.30 -1.47 26.77  0.00 AA 364:496 gene\_10
-Internal 13368380 13368662  8.38 + 0 1  3.02  2.87 25.87  0.00 AA 497:591 gene\_10
-Terminal 13370754 13371343  6.83 + 2 0  6.09  0.00 21.71  0.00 AA 591:787 gene\_10
- \>chr22|geneid\_v1.2\_predicted\_protein\_10|787\_AA
+<table border=0 cellpadding=15>
+<tr>
+<td align=center>
+<font color="red">Gene extracted from human Chromosome 22 predictions (geneid format)
+</td>
+<tr>
+<td bgcolor=black>
+<font size=3 color="white">
+<b>
+<pre>
+<font color="#A0A0A0"># Gene 10 (Forward). 5 exons. 787 aa. Score = 39.46</font>
+   <font color="orange">First</font> <font color="lightblue">13358069 13358945</font> <font color="red">18.58</font> <font color="yellow">+</font> <font color="blue">0 1</font>  <font color="#A000F0">5.78  3.15 45.54  0.00</font> <font color="lightgreen">AA   1:293</font> <font color="magenta">gene_10</font>
+<font color="orange">Internal</font> <font color="lightblue">13359480 13359693</font>  <font color="red">1.17</font> <font color="yellow">+</font> <font color="blue">2 2</font> <font color="#A000F0">-2.83  0.56 18.82  0.00</font> <font color="lightgreen">AA 293:364</font> <font color="magenta">gene_10</font>
+<font color="orange">Internal</font> <font color="lightblue">13359779 13360175</font>  <font color="red">4.51</font> <font color="yellow">+</font> <font color="blue">1 0</font>  <font color="#A000F0">0.30 -1.47 26.77  0.00</font> <font color="lightgreen">AA 364:496</font> <font color="magenta">gene_10</font>
+<font color="orange">Internal</font> <font color="lightblue">13368380 13368662</font>  <font color="red">8.38</font> <font color="yellow">+</font> <font color="blue">0 1</font>  <font color="#A000F0">3.02  2.87 25.87  0.00</font> <font color="lightgreen">AA 497:591</font> <font color="magenta">gene_10</font>
+<font color="orange">Terminal</font> <font color="lightblue">13370754 13371343</font>  <font color="red">6.83</font> <font color="yellow">+</font> <font color="blue">2 0</font>  <font color="#A000F0">6.09  0.00 21.71  0.00</font> <font color="lightgreen">AA 591:787</font> <font color="magenta">gene_10</font>
+<font color="lightgreen">
+<font color="#A0A0A0">>chr22|geneid_v1.2_predicted_protein_10|787_AA</font>
 MALHSPQYIFGDFSPDEFNQFFVTPRSSVELPPCSGTVLCGTQAGDKLPDGQEYRRIEFG
 VNEVIEPSDTLLRTPSYSISSTLNPQAPEFILGCTASKTTPDGITKEASYGSIDQYPGCA
 LALDGSSSVEAEVLENDGVSGGLGQRERKKKKKQPPGYYSCLKDGGDDSISTEALVNGHA
@@ -268,246 +280,207 @@ LPTLEFSDYYLDSPDFRERLQCHQIELERTNKFIKELIKDGSLLTGALRTEQNSTTKSAF
 CQPREKSGGIPWIATQSSNGQKSLGLWTTNPESSSREDATKTDAESDCQSVASVTSPGDV
 SPPIDLVKKGPYGLSGLKRASASSLRSISAAEGNISYSGSIQSLTSVGSKETPKASNPDL
 PPKMCRRLRLDTTSSNGYQRPGSVVAAKAQLFENVGSPKPVSSGHQAKAMYSYKGEHSVS
-FPSHKE\*
+FPSHKE*</font></pre></b></font></td>
+</table>
 
-**
-
-  
-
-  
-
-Description of columns (geneid format)
-
-Type
-
-Type of predicted exon: First, Internal, Terminal or Single
-
-Positions
-
-Start and finish positions of current exon
-
-Score
-
-Score (reliability) of this exon
-
-Strand
-
-Reading sense: forward or reverse
-
-Frame
-
-Left uncomplete codon length in this exon
-
-Remainder
-
-Right uncomplete codon length in this exon
-
-Partial scores:
-
+<table border=0 cellpadding=10>
+<tr>
+<td align=center colspan=2><font color="red">Description of columns (geneid format)</td>
+<tr>
+<td bgcolor="orange">Type</td>
+<td>Type of predicted exon: First, Internal, Terminal or Single </td>
+<tr>
+<td bgcolor="lightblue">Positions</td>
+<td>Start and finish positions of current exon</td>
+<tr>
+<td bgcolor="red">Score</td>
+<td>Score (reliability) of this exon</td>
+<tr>
+<td bgcolor="yellow">Strand</td>
+<td>Reading sense: forward or reverse</td>
+<tr>
+<td bgcolor="blue">Frame</td>
+<td>Left uncomplete codon length in this exon</td>
+<tr>
+<td bgcolor="blue">Remainder</td>
+<td>Right uncomplete codon length in this exon</td>
+<tr>
+<td bgcolor="#A000F0">Partial scores:</td>
+<td>
 Scores (log likelihood) from:
-
-*   Score for both signals defining exon
-*   Protein coding potential (exon content)
-*   Homology information score (blast HSPs): provided by user
-
-AA
-
-Amino acids corresponding to the exon translation
-
-Key
-
-Gene identifier
-
-
-  
-
-<<<<<<< HEAD
-
-Description of columns (Geneid Format)
-
-Type
-
-Type of predicted exon: First, Internal, Terminal or Single
-
-Positions
-
-Start and finish positions of current exon
-
-Score
-
-Score (reliability) of this exon
-
-Strand
-
-Reading sense: forward or reverse
-
-Frame
-
-Left uncomplete codon length in this exon
-
-Remainder
-
-Right uncomplete codon length in this exon
-
-Partial scores:
-
-Scores (log likelihood) from:
-
-*   Score for both signals defining exon
-*   Protein coding potential (exon content)
-*   Homology information score (blast HSPs): provided by user
-
-AA
-
-Amino acids corresponding to the exon translation
-
-Key
-
-Gene identifier
-
-
-
-\======= >>>>>>> parent of fd21d1a7... Ok
-
-div.bulk { text-align: justify } geneid docs  
+<ul>
+<li> Score for both signals defining exon 
+<li> Protein coding potential (exon content)
+<li> Homology information score (blast HSPs): provided by user
+</ul>
+</td>
+<tr>
+<td bgcolor="lightgreen">AA</td>
+<td>Amino acids corresponding to the exon translation</td>
+<tr>
+<td bgcolor="magenta">Key</td>
+<td>Gene identifier</td>
+</table>
 
 # Gff output format  
 
-Gene extracted from a human prediction (gff format)
+<table border=0 cellpadding=15>
+<tr>
+<td align=center>
+<font color="red">Gene extracted from a human prediction (gff format)
+</td>
+<tr>
+<td bgcolor=black>
+<font size=4 color="white">
+<b>
+<pre>
+<font color="#A0A0A0"># Gene 2 (Reverse). 3 exons. 493 aa. Score = 25.25</font>
+<font color="#A000F0">cons.x8bisXs.970911</font>  <font color="lightgreen">geneid_v1.2</font> <font color="orange">Terminal</font> <font color="lightblue">21839 22922</font>  <font color="red">18.37</font> <font color="yellow">-</font>  <font color="blue">1</font>  <font color="magenta">gene_2</font>
+<font color="#A000F0">cons.x8bisXs.970911</font>  <font color="lightgreen">geneid_v1.2</font> <font color="orange">Internal</font> <font color="lightblue">23679 24029</font>   <font color="red">7.99</font> <font color="yellow">-</font>  <font color="blue">1</font>  <font color="magenta">gene_2</font>
+<font color="#A000F0">cons.x8bisXs.970911</font>  <font color="lightgreen">geneid_v1.2</font> <font color="orange">First</font>    <font color="lightblue">30732 30775</font>  <font color="red">-1.11</font> <font color="yellow">-</font>  <font color="blue">0</font>  <font color="magenta">gene_2</font>
+</pre></b></font>
+</td></table>
+<br><p><br><p>
 
-**\# Gene 2 (Reverse). 3 exons. 493 aa. Score = 25.25
-cons.x8bisXs.970911  geneid\_v1.2 Terminal 21839 22922  18.37 \-  1  gene\_2
-cons.x8bisXs.970911  geneid\_v1.2 Internal 23679 24029   7.99 \-  1  gene\_2
-cons.x8bisXs.970911  geneid\_v1.2 First    30732 30775  \-1.11 \-  0  gene\_2** 
- 
-
-Description of columns (gff format)
-
-Locus
-
+<table border=0 cellpadding=10>
+<tr>
+<td align=center colspan=2><font color="red">Description of columns (gff format)</td>
+<tr>
+<td bgcolor="#A000F0">Locus</td>
+<td>
 DNA Sequence locusname
-
-Source
-
-Prediction program which produced this file
-
-Type
-
-Type of predicted exon: First, Internal, Terminal or Single
-
-Positions
-
-Start and finish positions of current exon
-
-Score
-
-Score (reliability) of this exon
-
-Strand
-
-Reading sense: forward or reverse
-
-Frame
-
-Left uncomplete codon length in this exon
-
-Key
-
-Gene identifier
-
-To see more details about gff format, [click here](http://www.sanger.ac.uk/Software/formats/GFF/GFF_Spec.shtml)
-
-div.bulk { text-align: justify } geneid docs  
+</td>
+<tr>
+<td bgcolor="lightgreen">Source</td>
+<td>Prediction program which produced this file</td>
+<tr>
+<td bgcolor="orange">Type</td>
+<td>Type of predicted exon: First, Internal, Terminal or Single </td>
+<tr>
+<td bgcolor="lightblue">Positions</td>
+<td>Start and finish positions of current exon</td>
+<tr>
+<td bgcolor="red">Score</td>
+<td>Score (reliability) of this exon</td>
+<tr>
+<td bgcolor="yellow">Strand</td>
+<td>Reading sense: forward or reverse</td>
+<tr>
+<td bgcolor="blue">Frame</td>
+<td>Left uncomplete codon length in this exon</td>
+<tr>
+<td bgcolor="magenta">Key</td>
+<td>Gene identifier</td>
+</table> 
 
 # XML output format 
 
-Gene extracted from a human prediction (XML format)
-
-**<?xml version="1.0" ?>
-<!DOCTYPE prediction SYSTEM "geneid.dtd">
- <prediction locus="AF100956\_AF027865" length="140000" source="geneid\_v1.2" 
-    date="Thu Sep 27 12:52:58 2001" genes="10" score ="204.19">
+<table border=0 cellpadding=15>
+<tr>
+<td align=center>
+<font color="red">Gene extracted from a human prediction (XML format)
+</td>
+<tr>
+<td bgcolor=black>
+<font size=3 color="white">
+<b>
+<pre>
+<font color="yellow">&lt;?xml version="1.0" ?&gt;
+&lt;!DOCTYPE prediction SYSTEM "geneid.dtd"&gt;</font>
+<font color="lightgreen">
+&lt;prediction locus="AF100956_AF027865" length="140000" source="geneid_v1.2" 
+    date="Thu Sep 27 12:52:58 2001" genes="10" score ="204.19"&gt;</font>
 ...
-   <gene idGene="AF100956\_AF027865.G5" strand ="fwd" exons="6" score="12.35">
-      <exon idExon="AF100956\_AF027865.G5E1" type="First" frame="0" score="5.38">
-         <site idSite="AF100956\_AF027865.G5E1S1" type="Start" position="65038" score="3.06" />
-         <site idSite="AF100956\_AF027865.G5E1S2" type="Donor" position="65220" score="2.89" />
-      </exon>
-      <exon idExon="AF100956\_AF027865.G5E2" type="Internal" frame="0" score="-0.93">
-         <site idSite="AF100956\_AF027865.G5E2S1" type="Acceptor" position="65872" score="2.58" />
-         <site idSite="AF100956\_AF027865.G5E2S2" type="Donor" position="66019" score="0.44" />
-      </exon>
-      <exon idExon="AF100956\_AF027865.G5E3" type="Internal" frame="2" score="-0.44">
-         <site idSite="AF100956\_AF027865.G5E3S1" type="Acceptor" position="66210" score="2.20" />
-         <site idSite="AF100956\_AF027865.G5E3S2" type="Donor" position="66321" score="3.78" />
-      </exon>
-      <exon idExon="AF100956\_AF027865.G5E4" type="Internal" frame="1" score="2.57">
-         <site idSite="AF100956\_AF027865.G5E4S1" type="Acceptor" position="66774" score="2.22" />
-         <site idSite="AF100956\_AF027865.G5E4S2" type="Donor" position="66903" score="3.50" />
-      </exon>
-      <exon idExon="AF100956\_AF027865.G5E5" type="Internal" frame="0" score="4.80">
-         <site idSite="AF100956\_AF027865.G5E5S1" type="Acceptor" position="67344" score="2.54" />
-         <site idSite="AF100956\_AF027865.G5E5S2" type="Donor" position="67548" score="1.45" />
-      </exon>
-      <exon idExon="AF100956\_AF027865.G5E6" type="Terminal" frame="2" score="0.97">
-         <site idSite="AF100956\_AF027865.G5E6S1" type="Acceptor" position="67811" score="4.31" />
-         <site idSite="AF100956\_AF027865.G5E6S2" type="Stop" position="67899" score="0.00" />
-      </exon>
-      <protein length="289">
+   <font color="#A000F0">&lt;gene idGene="AF100956_AF027865.G5" strand ="fwd" exons="6" score="12.35"&gt;</font>
+      <font color="orange">&lt;exon idExon="AF100956_AF027865.G5E1" type="First" frame="0" score="5.38"&gt;</font>
+         <font color="red">&lt;site idSite="AF100956_AF027865.G5E1S1" type="Start" position="65038" score="3.06" /&gt;
+         &lt;site idSite="AF100956_AF027865.G5E1S2" type="Donor" position="65220" score="2.89" /&gt;</font>
+      <font color="orange">&lt;/exon&gt;
+      &lt;exon idExon="AF100956_AF027865.G5E2" type="Internal" frame="0" score="-0.93"&gt;</font>
+         <font color="red">&lt;site idSite="AF100956_AF027865.G5E2S1" type="Acceptor" position="65872" score="2.58" /&gt;
+         &lt;site idSite="AF100956_AF027865.G5E2S2" type="Donor" position="66019" score="0.44" /&gt;</font>
+      <font color="orange">&lt;/exon&gt;
+      &lt;exon idExon="AF100956_AF027865.G5E3" type="Internal" frame="2" score="-0.44"&gt;</font>
+         <font color="red">&lt;site idSite="AF100956_AF027865.G5E3S1" type="Acceptor" position="66210" score="2.20" /&gt;
+         &lt;site idSite="AF100956_AF027865.G5E3S2" type="Donor" position="66321" score="3.78" /&gt;</font>
+      <font color="orange">&lt;/exon&gt;
+      &lt;exon idExon="AF100956_AF027865.G5E4" type="Internal" frame="1" score="2.57"&gt;</font>
+         <font color="red">&lt;site idSite="AF100956_AF027865.G5E4S1" type="Acceptor" position="66774" score="2.22" /&gt;
+         &lt;site idSite="AF100956_AF027865.G5E4S2" type="Donor" position="66903" score="3.50" /&gt;</font>
+      <font color="orange">&lt;/exon&gt;
+      &lt;exon idExon="AF100956_AF027865.G5E5" type="Internal" frame="0" score="4.80"&gt;</font>
+         <font color="red">&lt;site idSite="AF100956_AF027865.G5E5S1" type="Acceptor" position="67344" score="2.54" /&gt;
+         &lt;site idSite="AF100956_AF027865.G5E5S2" type="Donor" position="67548" score="1.45" /&gt;</font>
+      <font color="orange">&lt;/exon&gt;
+      &lt;exon idExon="AF100956_AF027865.G5E6" type="Terminal" frame="2" score="0.97"&gt;</font>
+         <font color="red">&lt;site idSite="AF100956_AF027865.G5E6S1" type="Acceptor" position="67811" score="4.31" /&gt;
+         &lt;site idSite="AF100956_AF027865.G5E6S2" type="Stop" position="67899" score="0.00" /&gt;</font>
+      <font color="orange">&lt;/exon&gt;</font>
+      <font color="magenta">&lt;protein length="289"&gt;
         MALLDLCGAARGQRPEWAALDAGSGGRSDPGHYSFSAQAPELALPRGMQVRTVGRSGEMQ
         EPTAFLRSFGGDQERNVQIEMAHGTTTLAFKFQHGVIVAVDSRATAGSYISSLRMNKVIE
         INPYLLGTMSGCAADCQYWERLLAKECRLYYLRNGERISVSAASKLLSNMMLQYRGMGLS
         MGSMICGWDKKGPGLYYVDDNGTRLSGQMFSTGSGNTYAYGVMDSGYRQDLSPEEAYDLG
-        RRAIAYATHRDNYSGGVVNMYHMKEDGWVKVESSDVSDLLYKYGEAAL\*
-      </protein>
-   </gene>
+        RRAIAYATHRDNYSGGVVNMYHMKEDGWVKVESSDVSDLLYKYGEAAL*
+      &lt;/protein&gt;</font>
+   <font color="#A000F0">&lt;/gene&gt;</font>
 ...
-</prediction>** 
+<font color="lightgreen">&lt;/prediction&gt;</font>
+</pre></b></font>
+</td></table>
+<br><p><br><p>
 
-
-Description of columns (gff format)
-
-XML headers
-
-XML Version and DTD used
-
-Prediction
-
-Prediction as a collection of genes
-
-Gene
-
-Gene as a collection of exons
-
-Exon
-
-Gene as a couple of sites
-
-Site
-
-Splice site or transcription signal description
-
-Key
-
-Predicted protein
-
-To see more details about XML format, [click here](http://www.w3.org/XML/)
+<table border=0 cellpadding=10>
+<tr>
+<td align=center colspan=2><font color="red">Description of columns (gff format)</td>
+<tr>
+<td bgcolor="yellow">XML headers</td>
+<td>XML Version and DTD used</td>
+<tr>
+<td bgcolor="lightgreen">Prediction</td>
+<td>Prediction as a collection of genes</td>
+<tr>
+<td bgcolor="#A000F0">Gene</td>
+<td>Gene as a collection of exons</td>
+<tr>
+<td bgcolor="orange">Exon</td>
+<td>Gene as a couple of sites</td>
+<tr>
+<td bgcolor="red">Site</td>
+<td>Splice site or transcription signal description</td>
+<tr>
+<td bgcolor="magenta">Key</td>
+<td>Predicted protein</td>
+</table>
+<br><p><br><p>
+<center>
+To see more details about XML format, <a href="http://www.w3.org/XML/">click here</a>
+</center>
 
 # Geneid extended output format  
 
-Gene extracted from a human prediction (geneid eXtended format)
-
-**\# Gene 7 (Reverse). 3 exons. 476 aa. Score = 47.50
-    Stop    91832    91834       0.00   \-       ATAA
-Terminal    91832    92551      30.56   \- 0 0   0.00  3.93   84.26  0.00   AA 237:476 gene\_7
-Acceptor    92551    92552       3.93   \-       GCGGTGGTGCGGCTGTCCCCGCAGGTG
-   Donor    93982    93983       1.23   \-       AAGGTATCT
-Internal    93983    94263       9.83   - 2 0   1.23  2.79   32.30  0.00   AA 143:236 gene\_7
-Acceptor    94263    94264       2.79   \-       AGCTGTGAACTGTTTGTTTGCTAGGGT
-   Donor    95208    95209       2.52   \-       AAGGTAACC
-   First    95209    95635       7.11   - 0 1   2.52  -1.55  30.08  0.00   AA   1:143 gene\_7
-   Start    95633    95635      \-1.55   \-       TTTAGAAAGCTGAGATGATG
- \>L1084|geneid\_v1.1\_predicted\_protein\_7|476\_AA
+<table border=0 cellpadding=15>
+<tr>
+<td align=center>
+<font color="red">Gene extracted from a human prediction (geneid eXtended format)
+</td>
+<tr>
+<td bgcolor=black>
+<font size=3 color="white">
+<b>
+<pre>
+<font color="#A0A0A0"># Gene 7 (Reverse). 3 exons. 476 aa. Score = 47.50</font>
+    <font color="brown">Stop</font>    <font color="lightblue">91832    91834</font>       <font color="red">0.00</font>   <font color="yellow">-</font>       A<font size=+2>TAA</font>
+<font color="orange">Terminal</font>    <font color="lightblue">91832    92551</font>      <font color="red">30.56</font>   <font color="yellow">-</font> <font color="blue">0 0</font>   <font color="#A000F0">0.00  3.93   84.26  0.00</font>   <font color="lightgreen">AA 237:476</font> <font color="magenta">gene_7</font>
+Acceptor    <font color="lightblue">92551    92552</font>       <font color="red">3.93</font>   <font color="yellow">-</font>       GCGGTGGTGCGGCTGTCCCCGC<font size=+2>AG</font>GTG
+   <font color="brown">Donor</font>    <font color="lightblue">93982    93983</font>       <font color="red">1.23</font>   <font color="yellow">-</font>       AAG<font size=+2>GT</font>ATCT
+<font color="orange">Internal</font>    <font color="lightblue">93983    94263</font>       <font color="red">9.83</font>  <font color="yellow"> -</font> <font color="blue">2 0</font>   <font color="#A000F0">1.23  2.79   32.30  0.00</font>   <font color="lightgreen">AA 143:236</font> <font color="magenta">gene_7</font>
+<font color="brown">Acceptor</font>    <font color="lightblue">94263    94264</font>       <font color="red">2.79 </font>  <font color="yellow">-</font>       AGCTGTGAACTGTTTGTTTGCT<font size=+2>AG</font>GGT
+   <font color="brown">Donor</font>    <font color="lightblue">95208    95209</font>       <font color="red">2.52</font>   <font color="yellow">-</font>       AAG<font size=+2>GT</font>AACC
+   <font color="orange">First</font>    <font color="lightblue">95209    95635</font>       <font color="red">7.11</font>  <font color="yellow"> -</font> <font color="blue">0 1</font>   <font color="#A000F0">2.52  -1.55  30.08  0.00</font>   <font color="lightgreen">AA   1:143</font> <font color="magenta">gene_7</font>
+   <font color="brown">Start</font>    <font color="lightblue">95633    95635</font>      <font color="red">-1.55</font>   <font color="yellow">-</font>       TTTAGAAAGCTGAG<font size=+2>ATG</font>ATG
+<font color="lightgreen">
+<font color="#A0A0A0">>L1084|geneid_v1.1_predicted_protein_7|476_AA</font>
 MMERIRKEMILMERGLHSPTAGKRFSSLSDSAGGAVLEALENSQHPARLSPRLPSAPLHG
 ALGDLPAKGKFEIDTLFNLQHPSSESTVSSEIASATESRKKPSHYSEAAAEADMSSDVEV
 GCSALRSPSGLGAAPLKENNAKGYTESGSVAGTTTSASGSGLGSLHGGGGGGNSGAAALG
@@ -515,57 +488,53 @@ GSGSGSGADQVRRYRTAFTREQIARLEKEFYRENYVSRPRRCELAAALNLPETTIKVWFQ
 NRRMKDKRQRLAMSWPHPADPSFYTYMMTHAAATGSLPYPFHSHVPLHYYPHVGVTAAAA
 AAAASGAAAAASSPFATSIRPLDTFRALSHPYSRPELLCSFRHPGLYQAPAAAAGLNSAA
 SAAAAAAAAAAAASSAAAAGAPPSGSSAPCSCLSCHSSQSAAAAAAAAAAALGSRGGGGS
-GGGGGGGAGTAGGSDFGCSAAAPRSESGFLPYSAAVLSKTAVSPPDQRDEAPLTR\*** 
+GGGGGGGAGTAGGSDFGCSAAAPRSESGFLPYSAAVLSKTAVSPPDQRDEAPLTR*</font>
+</pre></b></font></td>
+</table>
+<br><p><br><p>
 
-  
-
-  
-
-Description of columns (geneid eXtended format)
-
-Exon type
-
-Type of predicted exon: First, Internal, Terminal or Single
-
-Signal type
-
-Type of predicted signal: Acceptor, Donor, Start or Stop codon
-
-Positions
-
-Start and finish positions of current exon and signals
-
-Score
-
-Score (reliability) of exon and signals
-
-Strand
-
-Reading sense: forward or reverse
-
-Frame
-
-Left uncomplete codon length in this exon
-
-Remainder
-
-Right uncomplete codon length in this exon
-
-Partial scores (exons):
-
+<table border=0 cellpadding=10>
+<tr>
+<td align=center colspan=2><font color="red">Description of columns (geneid eXtended format)</td>
+<tr>
+<td bgcolor="orange">Exon type</td>
+<td>Type of predicted exon: First, Internal, Terminal or Single </td>
+<tr>
+<td bgcolor="brown">Signal type</td>
+<td>Type of predicted signal: Acceptor, Donor, Start or Stop codon </td>
+<tr>
+<td bgcolor="lightblue">Positions</td>
+<td>Start and finish positions of current exon and signals</td>
+<tr>
+<td bgcolor="red">Score</td>
+<td>Score (reliability) of exon and signals</td>
+<tr>
+<td bgcolor="yellow">Strand</td>
+<td>Reading sense: forward or reverse</td>
+<tr>
+<td bgcolor="blue">Frame</td>
+<td>Left uncomplete codon length in this exon</td>
+<tr>
+<td bgcolor="blue">Remainder</td>
+<td>Right uncomplete codon length in this exon</td>
+<tr>
+<td bgcolor="#A000F0">Partial scores (exons):</td>
+<td>
 Scores (log likelihood) from:
+<ul>
+<li> Score for both signals defining exon 
+<li> Protein coding potential (exon content)
+<li> Homology information score (SR regions): provided by user
+</ul>
+</td>
+<tr>
+<td bgcolor="lightgreen">AA</td>
+<td>Amino acids corresponding to the exon translation</td>
+<tr>
+<td bgcolor="magenta">Key</td>
+<td>Gene identifier</td>
+</table>
 
-*   Score for both signals defining exon
-*   Protein coding potential (exon content)
-*   Homology information score (SR regions): provided by user
-
-AA
-
-Amino acids corresponding to the exon translation
-
-Key
-
-Gene identifier
 
 
 
