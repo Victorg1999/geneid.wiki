@@ -1,40 +1,12 @@
-<center>
-<table width="700" border="0">
-<tbody><tr>
-<td align="left">
-<font size="5" face="courier" color="red"><b>geneid documentation:</b></font>
-</td>
-<td align="right">
-<font size="3" face="arial black">10. <tt>geneid</tt> history.
-</font></td>
-</tr></tbody></table>
+Table of contents:
 
-<br><p><br></p><p>
-<table width="700" cellpadding="10" border="0">
-<tbody><tr>
-<td bgcolor="red"><font size="3" face="arial black">Table of contents:</font></td>
-</tr><tr>
-<td>
-<div class="bulk"><font size="2" face="arial black">
-<ol>
-<li> <a href="#authors">About the authors</a>
-</li><li> <a href="#version"><tt>geneid</tt> versions and names</a>
-</li><li> <a href="#ack">Acknowledgements</a>
-</li><li> <a href="#biblio">Bibliography</a>
-</li><li> <a href="./../index.html">INDEX</a>
-</li></ol>
-</font>
-</div>
-</td>
-</tr></tbody></table>
+1. [About the authors](#about-the-authors)
+2. [Geneid versions and names](#geneid-versions-and-names)
+3. [Acknowledgements](#Acknowledgements)
+4. [Bibliography](#Bibliography)
 
-<br></p><p><br></p><p>
-<table width="700" cellpadding="10" border="0">
-<tbody><tr>
-<td bgcolor="orange"><font size="3" face="arial black">About the authors:</font>
-<a name="authors"></a></td>
-</tr><tr>
-<td>
+# About the authors
+
 <div class="bulk"><font size="2" face="arial black">
 Roderic Guigo, Steen Knudsen, Neil Drake and Temple F. Smith contributed to the first 
 implementation of <tt>geneid</tt> developed at the Molecular Biology Computer Research Resource 
@@ -57,16 +29,9 @@ processing of multi-fasta files as well as forcing the prediction of a complete 
 sequence. New parameter files for more species have been simultaneously delivered with this release.
 </font>
 </p></div>
-</td>
-</tr></tbody></table>
 
-<br></p><p><br></p><p>
-<table width="700" cellpadding="10" border="0">
-<tbody><tr>
-<td bgcolor="orange"><font size="3" face="arial black"><tt>geneid</tt> versions and names:</font>
-<a name="version"></a></td>
-</tr><tr>
-<td>
+# Geneid versions and names
+
 <div class="bulk"><font size="2" face="arial black">
 During many years, <tt>geneid</tt> has been referred to as GeneID, GeneId, geneID or Geneid. Before
 release the 1.0 version, we decided for the simplest, most sensible with UNIX commands 
@@ -74,31 +39,15 @@ nomenclature, name: <tt>geneid</tt>. After that, new releases are enhanced versi
 so that we selected the numeration 1.1 and 1.2.
 </font>
 </div>
-</td>
-</tr></tbody></table>
 
-<br></p><p><br></p><p>
-<table width="700" cellpadding="10" border="0">
-<tbody><tr>
-<td bgcolor="orange"><font size="3" face="arial black">Acknowledgments:</font>
-<a name="ack"></a></td>
-</tr><tr>
-<td>
+# Acknowledgments
+
 <div class="bulk"><font size="2" face="arial black">
 This work was partially supported by a grant from "Plan nacional de I+D", BIO98-0443-C02-01,
 and from the "Ministerio de Educacion y Ciencia" (Spain).
 </font>
 </div>
-</td>
-</tr></tbody></table>
 
-<br></p><p><br></p><p>
-<table width="700" cellpadding="10" border="0">
-<tbody><tr>
-<td bgcolor="orange"><font size="3" face="arial black">Bibliography:</font>
-<a name="biblio"></a></td>
-</tr><tr>
-<td>
 <div class="bulk"><font size="2" face="arial black">
 <ol>
 <li>
@@ -120,22 +69,9 @@ ISBN: 0-471-25093-7, 2003.
 </li></ol>
 </font>
 </div>
-</td>
-</tr></tbody></table>
 
-<br></p><p><br></p><p><br></p><p>
+[Back to top](#top)
 
-<table border="0">
-<tbody><tr>
-<td bgcolor="darkgreen" align="left">
-<script>
-var modifieddate=document.lastModified
-    document.write("<font size=1 face  = 'arial black'  color='white'>" + 
-                   "Last modified: " + modifieddate)
-</script><font size="1" face="arial black" color="white">Last modified: 07/09/2019 18:58:38
-</font></td>
-</tr></tbody></table>
+[Previous Chapter](https://github.com/Victorg1999/geneid/wiki/Source-Code-Documentation)
 
-<br></p><p>
-Enrique Blanco Garcia © 2003<br></p><p><br></p><p>
-</p></center>
+Enrique Blanco Garcia © 2003
