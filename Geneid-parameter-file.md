@@ -449,7 +449,7 @@ Terminal-:Internal-    First-:Internal-         20:25000 block
 
 [Back to top](#top)
 
-[Previous Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-7) · . [Next Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-9)
+[Previous Chapter](https://github.com/Victorg1999/geneid/wiki/Using-sequence-homology-information) · . [Next Chapter](https://github.com/Victorg1999/geneid/wiki/Source-Code-Documentation)
 
 
 Enrique Blanco Garcia © 2003
