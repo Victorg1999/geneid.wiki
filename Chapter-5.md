@@ -1,6 +1,5 @@
-**geneid documentation:**
 
-5\. Assembling predicted exons into gene structures
+**Assembling predicted exons into gene structures**
 
 
 Table of contents:
