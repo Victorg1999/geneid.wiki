@@ -11,7 +11,7 @@ Table of contents:
 3.  [Geneid command line options](#geneid-command-line-options)
 4.  [Geneid output formats](#geneid-output-formats)
     *   [geneid format](#geneid-format) (default)
-    *   [gff format](#gff-format)
+    *   [gff output format](#gff-output-format)
 5.  [Samples](#samples)
 6.  [Multi-fasta files](#multi-fasta-files)
 7.  [INDEX](https://github.com/Victorg1999/geneid/wiki)
@@ -228,7 +228,7 @@ Show list of available options
 
 Click over every available format to see a detailed description:
 *   [geneid format](#geneid-format) (default)
-*   [gff format](#gff-format)
+*   [gff output format](#gff-output-format)
 *   [xml format](./formats_html/xml.html)
 *   [extended format (geneid and gff formats)](./formats_html/extended.html)
 
@@ -365,7 +365,7 @@ Gene identifier
 
 div.bulk { text-align: justify } geneid docs  
 
-# Gff output format (Description)  
+# Gff output format  
 
 Gene extracted from a human prediction (gff format)
 
