@@ -28,7 +28,7 @@ Another solution to avoid this geneid limitation would be introducing elements w
 
 [Back to top](#top)
 
-[Previous Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-4) · . [Next Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-6)
+[Previous Chapter](https://github.com/Victorg1999/geneid/wiki/Running-geneid) · . [Next Chapter](https://github.com/Victorg1999/geneid/wiki/Introducing-external-information:-annotations)
 
 
 Enrique Blanco Garcia © 2003
