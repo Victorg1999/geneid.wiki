@@ -72,7 +72,7 @@ notice: blastFrame = \[1,2,3\] and geneidFrame = \[0,1,2\].
 
 [Back to top](#top)
 
-[Previous Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-6) · . [Next Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-8)
+[Previous Chapter](https://github.com/Victorg1999/geneid/wiki/Introducing-external-information:-annotations) · . [Next Chapter](https://github.com/Victorg1999/geneid/wiki/Geneid-parameter-file)
 
 
 Enrique Blanco Garcia © 2003
