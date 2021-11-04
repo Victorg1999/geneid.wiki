@@ -26,7 +26,7 @@ Given an blast aligment, a set of High-score Segment Pairs (HSPs) are produced t
 
 geneid will increase proportionally the score of predicted exons which overlap the HSPs obtained by previous pairwise aligments. To sum up the information coming from several aligments, a projection of HSPs over the sequence is performed, taking always the highest score among the HSPs being in every position of the input sequence. Exon positions overlapping regions without homology support will be given a value NO\_SCORE (see [chapter 8. geneid parameter file](https://github.com/Victorg1999/geneid/wiki/Chapter-8))  
 
-![](../images/SR.jpg)
+![](https://github.com/Victorg1999/geneid/blob/master/docs/images/SR.jpg)
 
 
 # Frame definition in blast and geneid
