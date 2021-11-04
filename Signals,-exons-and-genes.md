@@ -77,6 +77,6 @@ Gene structures are series of frame compatible exons that are assembled followin
 
 [Back to top](#top)
 
-[Previous Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-1) · . [Next Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-3)
+[Previous Chapter](https://github.com/Victorg1999/geneid/wiki/What-is-geneid%3F) · . [Next Chapter](https://github.com/Victorg1999/geneid/wiki/How-to-install-geneid)
 
 Enrique Blanco Garcia © 2003
