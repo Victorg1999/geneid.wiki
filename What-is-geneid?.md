@@ -51,6 +51,6 @@ If you need help about geneid, send a message to:
 
 [Back to top](#top)
 
-[Next Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-2)
+[Next Chapter](https://github.com/Victorg1999/geneid/wiki/Signals,-exons-and-genes)
 
 Enrique Blanco Garcia © 2003
