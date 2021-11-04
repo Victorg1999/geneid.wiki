@@ -18,6 +18,7 @@ Table of contents:
     *   [Prediction of acceptor splice sites](#prediction-of-acceptor-splice-sites)
     *   [Prediction of exons](#prediction-of-exons)
     *   [Gene prediction](#gene-prediction)
+    *   [Geneid samples homology information](#geneid-samples-homology-information)
 6.  [Multi-fasta files](#multi-fasta-files)
 7.  [INDEX](https://github.com/Victorg1999/geneid/wiki)
 
@@ -575,8 +576,8 @@ Click over every example to see the corresponding output:
 *   [Prediction of acceptor splice sites](#prediction-of-acceptor-splice-sites)
 *   [Prediction of exons](#prediction-of-exons)
 *   [Gene prediction](#gene-prediction)
-*   [External information 1: annotations](./samples_html/evidences.html)
-*   [External information 2: sequence homology](./samples_html/sr.html)
+*   [Geneid samples re annotation](#geneid-samples-re-annotation)
+*   [Geneid samples homology information](#geneid-samples-homology-information)
 
 This the sequence used to generate these outputs: [test.fa](./sequence/test.fa)
 
@@ -1659,7 +1660,389 @@ date="Thu Sep 27 17:44:50 2003" genes="7" score ="164.19">
 
 **% bin/geneid -MP param/human3iso.param test.fa**
 
+# Geneid samples re annotation
+
+1\. Prediction ab initio
+
+** gff-version 2**
+** date Thu Jul  5 11:05:29 2003**
+** source-version: geneid v 1.1 -- geneid@imim.es**
+** Sequence cons.x8bisXs.970911 - Length = 151676 bps**
+** Optimal Gene Structure. 7 genes. Score = 106.865317 **
+** Gene 1 (Reverse). 11 exons. 618 aa. Score = 35.850634**
+cons.x8bisXs.970911  geneid\_v1.2 Internal   4001     4150    0.31 -  2  gene\_1
+cons.x8bisXs.970911  geneid\_v1.2 Internal   4515     4905    2.36 -  0  gene\_1
+cons.x8bisXs.970911  geneid\_v1.2 Internal   5514     5750    1.36 -  0  gene\_1
+cons.x8bisXs.970911  geneid\_v1.2 Internal   7504     7569    1.77 -  0  gene\_1
+cons.x8bisXs.970911  geneid\_v1.2 Internal   7909     8116    7.21 -  1  gene\_1
+cons.x8bisXs.970911  geneid\_v1.2 Internal   8421     8506    1.30 -  0  gene\_1
+cons.x8bisXs.970911  geneid\_v1.2 Internal   9478     9592    5.78 -  1  gene\_1
+cons.x8bisXs.970911  geneid\_v1.2 Internal   9763     9955    0.18 -  2  gene\_1
+cons.x8bisXs.970911  geneid\_v1.2 Internal  10669    10770    1.74 -  2  gene\_1
+cons.x8bisXs.970911  geneid\_v1.2 Internal  10903    11070    7.45 -  2  gene\_1
+cons.x8bisXs.970911  geneid\_v1.2 First     11149    11284    6.41 -  0  gene\_1
+** Gene 2 (Reverse). 3 exons. 493 aa. Score = 25.252512**
+cons.x8bisXs.970911  geneid\_v1.2 Terminal  21839    22922   18.37 -  1  gene\_2
+cons.x8bisXs.970911  geneid\_v1.2 Internal  23679    24029    7.99 -  1  gene\_2
+cons.x8bisXs.970911  geneid\_v1.2 First     30732    30775   -1.11 -  0  gene\_2
+** Gene 3 (Forward). 1 exons. 77 aa. Score = 1.009624 **
+cons.x8bisXs.970911  geneid\_v1.2 Single    31465    31695    1.01 +  0  gene\_3
+** Gene 4 (Reverse). 1 exons. 64 aa. Score = 0.612301 **
+cons.x8bisXs.970911  geneid\_v1.2 Single    48468    48659    0.61 -  0  gene\_4
+** Gene 5 (Forward). 6 exons. 220 aa. Score = 0.610088**
+cons.x8bisXs.970911  geneid\_v1.2 First     53124    53261    0.33 +  0  gene\_5
+cons.x8bisXs.970911  geneid\_v1.2 Internal  87535    87599   -0.78 +  0  gene\_5
+cons.x8bisXs.970911  geneid\_v1.2 Internal  97769    97942    0.66 +  1  gene\_5
+cons.x8bisXs.970911  geneid\_v1.2 Internal 100189   100281    0.85 +  1  gene\_5
+cons.x8bisXs.970911  geneid\_v1.2 Internal 109098   109228   -1.00 +  1  gene\_5
+cons.x8bisXs.970911  geneid\_v1.2 Terminal 112987   113045    0.55 +  2  gene\_5
+** Gene 6 (Reverse). 2 exons. 84 aa. Score = 1.237887 **
+cons.x8bisXs.970911  geneid\_v1.2 Terminal 113700   113816   -0.15 -  0  gene\_6
+cons.x8bisXs.970911  geneid\_v1.2 First    114104   114238    1.38 -  0  gene\_6
+** Gene 7 (Forward). 6 exons. 365 aa. Score = 42.292270 **
+cons.x8bisXs.970911  geneid\_v1.2 First    135780   135891    2.76 +  0  gene\_7
+cons.x8bisXs.970911  geneid\_v1.2 Internal 142150   142446   14.69 +  2  gene\_7
+cons.x8bisXs.970911  geneid\_v1.2 Internal 144435   144603    5.04 +  2  gene\_7
+cons.x8bisXs.970911  geneid\_v1.2 Internal 146071   146236    5.28 +  1  gene\_7
+cons.x8bisXs.970911  geneid\_v1.2 Internal 147791   148030   12.98 +  0  gene\_7
+cons.x8bisXs.970911  geneid\_v1.2 Terminal 150313   150423    1.53 +  0  gene\_7** 
+
+**% geneid -G test.fasta**
+
   
+
+  
+
+**2\. Introducing evidences (without group)**
+
+** Annotated gene**
+cons.x8bisXs.970911  annotation Terminal 11190 11300 .  -  .
+cons.x8bisXs.970911  annotation Internal 21842 22922 .  -  .
+cons.x8bisXs.970911  annotation Internal 23679 24029 .  -  .
+cons.x8bisXs.970911  annotation Internal 30732 30772 .  -  .
+cons.x8bisXs.970911  annotation Internal 48471 48659 .  -  .
+cons.x8bisXs.970911  annotation First    52780 52800 .  -  .** 
+
+* * *
+
+ **gff-version 2**
+** date Thu Jul  5 11:27:58 2003**
+** source-version: geneid v 1.1 -- geneid@imim.es**
+** Sequence cons.x8bisXs.970911 - Length = 151676 bps**
+** Optimal Gene Structure. 5 genes. Score = 65.815047 **
+** Gene 1 (Reverse). 9 exons. 453 aa. Score = 20.329739 **
+cons.x8bisXs.970911  geneid\_v1.2 Internal   4001     4150    0.31 -  2  gene\_1
+cons.x8bisXs.970911  geneid\_v1.2 Internal   4515     4905    2.36 -  0  gene\_1
+cons.x8bisXs.970911  geneid\_v1.2 Internal   5514     5750    1.36 -  0  gene\_1
+cons.x8bisXs.970911  geneid\_v1.2 Internal   7504     7569    1.77 -  0  gene\_1
+cons.x8bisXs.970911  geneid\_v1.2 Internal   7909     8116    7.21 -  1  gene\_1
+cons.x8bisXs.970911  geneid\_v1.2 Internal   8421     8506    1.30 -  0  gene\_1
+cons.x8bisXs.970911  geneid\_v1.2 Internal   9478     9592    5.78 -  1  gene\_1
+cons.x8bisXs.970911  geneid\_v1.2 Internal   9763     9827   -0.77 -  0  gene\_1
+cons.x8bisXs.970911  geneid\_v1.2 First     10071    10109    1.03 -  0  gene\_1
+** Gene 2 (Reverse). 2 exons. 60 aa. Score = 1.938525 **
+cons.x8bisXs.970911  evidence    Terminal  11190    11300    0.00 -  0  gene\_2
+cons.x8bisXs.970911  geneid\_v1.2 First     11377    11445    1.94 -  0  gene\_2
+** Gene 3 (Reverse). 6 exons. 599 aa. Score = 0.016626 **
+cons.x8bisXs.970911  geneid\_v1.2 Terminal  13926    14039    0.02 -  0  gene\_3
+cons.x8bisXs.970911  evidence    Internal  21842    22922    0.00 -  1  gene\_3
+cons.x8bisXs.970911  evidence    Internal  23679    24029    0.00 -  1  gene\_3
+cons.x8bisXs.970911  evidence    Internal  30732    30772    0.00 -  0  gene\_3
+cons.x8bisXs.970911  evidence    Internal  48471    48659    0.00 -  0  gene\_3
+cons.x8bisXs.970911  evidence    First     52780    52800    0.00 -  0  gene\_3
+** Gene 4 (Reverse). 2 exons. 84 aa. Score = 1.237887 **
+cons.x8bisXs.970911  geneid\_v1.2 Terminal 113700   113816   -0.15 -  0  gene\_4
+cons.x8bisXs.970911  geneid\_v1.2 First    114104   114238    1.38 -  0  gene\_4
+** Gene 5 (Forward). 6 exons. 365 aa. Score = 42.292270 **
+cons.x8bisXs.970911  geneid\_v1.2 First    135780   135891    2.76 +  0  gene\_5
+cons.x8bisXs.970911  geneid\_v1.2 Internal 142150   142446   14.69 +  2  gene\_5
+cons.x8bisXs.970911  geneid\_v1.2 Internal 144435   144603    5.04 +  2  gene\_5
+cons.x8bisXs.970911  geneid\_v1.2 Internal 146071   146236    5.28 +  1  gene\_5
+cons.x8bisXs.970911  geneid\_v1.2 Internal 147791   148030   12.98 +  0  gene\_5
+cons.x8bisXs.970911  geneid\_v1.2 Terminal 150313   150423    1.53 +  0  gene\_5** 
+
+**% geneid -GR evi.gff test.fasta**
+
+
+**3\. Introducing evidences (with group)**
+
+** Annotated gene**
+cons.x8bisXs.970911 annotation  Terminal 11190 11300 .  -  .  id\_x
+cons.x8bisXs.970911 annotation  Internal 21842 22922 .  -  .  id\_x
+cons.x8bisXs.970911 annotation  Internal 23679 24029 .  -  .  id\_x
+cons.x8bisXs.970911 annotation  Internal 30732 30772 .  -  .  id\_x
+cons.x8bisXs.970911 annotation  Internal 48471 48659 .  -  .  id\_x
+cons.x8bisXs.970911 annotation  First    52780 52800 .  -  .  id\_x** 
+
+* * *
+
+** gff-version 2**
+** date Thu Jul  5 11:28:29 2003**
+** source-version: geneid v 1.1 -- geneid@imim.es**
+** Sequence cons.x8bisXs.970911 - Length = 151676 bps**
+** Optimal Gene Structure. 4 genes. Score = 63.859896 **
+** Gene 1 (Reverse). 9 exons. 453 aa. Score = 20.329739 **
+cons.x8bisXs.970911  geneid\_v1.2 Internal   4001     4150    0.31 -  2  gene\_1
+cons.x8bisXs.970911  geneid\_v1.2 Internal   4515     4905    2.36 -  0  gene\_1
+cons.x8bisXs.970911  geneid\_v1.2 Internal   5514     5750    1.36 -  0  gene\_1
+cons.x8bisXs.970911  geneid\_v1.2 Internal   7504     7569    1.77 -  0  gene\_1
+cons.x8bisXs.970911  geneid\_v1.2 Internal   7909     8116    7.21 -  1  gene\_1
+cons.x8bisXs.970911  geneid\_v1.2 Internal   8421     8506    1.30 -  0  gene\_1
+cons.x8bisXs.970911  geneid\_v1.2 Internal   9478     9592    5.78 -  1  gene\_1
+cons.x8bisXs.970911  geneid\_v1.2 Internal   9763     9827   -0.77 -  0  gene\_1
+cons.x8bisXs.970911  geneid\_v1.2 First     10071    10109    1.03 -  0  gene\_1
+** Gene 2 (Reverse). 6 exons. 598 aa. Score = 0.000000 **
+cons.x8bisXs.970911  evidence    Terminal  11190    11300    0.00 -  0  gene\_2
+cons.x8bisXs.970911  evidence    Internal  21842    22922    0.00 -  1  gene\_2
+cons.x8bisXs.970911  evidence    Internal  23679    24029    0.00 -  1  gene\_2
+cons.x8bisXs.970911  evidence    Internal  30732    30772    0.00 -  0  gene\_2
+cons.x8bisXs.970911  evidence    Internal  48471    48659    0.00 -  0  gene\_2
+cons.x8bisXs.970911  evidence    First     52780    52800    0.00 -  0  gene\_2
+** Gene 3 (Reverse). 2 exons. 84 aa. Score = 1.237887 **
+cons.x8bisXs.970911  geneid\_v1.2 Terminal 113700   113816   -0.15 -  0  gene\_3
+cons.x8bisXs.970911  geneid\_v1.2 First    114104   114238    1.38 -  0  gene\_3
+** Gene 4 (Forward). 6 exons. 365 aa. Score = 42.292270 **
+cons.x8bisXs.970911  geneid\_v1.2 First    135780   135891    2.76 +  0  gene\_4
+cons.x8bisXs.970911  geneid\_v1.2 Internal 142150   142446   14.69 +  2  gene\_4
+cons.x8bisXs.970911  geneid\_v1.2 Internal 144435   144603    5.04 +  2  gene\_4
+cons.x8bisXs.970911  geneid\_v1.2 Internal 146071   146236    5.28 +  1  gene\_4
+cons.x8bisXs.970911  geneid\_v1.2 Internal 147791   148030   12.98 +  0  gene\_4
+cons.x8bisXs.970911  geneid\_v1.2 Terminal 150313   150423    1.53 +  0  gene\_4** 
+
+**% geneid -GR evi.gff test.fasta**
+
+# Geneid samples homology information
+
+1\. Prediction ab initio
+
+** gff-version 2**
+** date Mon Oct  8 09:48:32 2003**
+** source-version: geneid v 1.2 -- geneid@imim.es**
+** Sequence test - Length = 198285 bps**
+** Optimal Gene Structure. 6 genes. Score = 161.724069 **
+** Gene 1 (Forward). 8 exons. 525 aa. Score = 25.246988 **
+test	geneid\_v1.2	Internal	3698	3982	 8.69	+	2	gene\_1
+test	geneid\_v1.2	Internal	4612	4890	 5.95	+	2	gene\_1
+test	geneid\_v1.2	Internal	5102	5230	 1.03	+	2	gene\_1
+test	geneid\_v1.2	Internal	13675	13737	 0.26	+	2	gene\_1
+test	geneid\_v1.2	Internal	15525	15806	 4.26	+	2	gene\_1
+test	geneid\_v1.2	Internal	17034	17318	 3.80	+	2	gene\_1
+test	geneid\_v1.2	Internal	21599	21618	 0.64	+	2	gene\_1
+test	geneid\_v1.2	Terminal	23145	23375	 0.61	+	0	gene\_1
+** Gene 2 (Forward). 2 exons. 181 aa. Score = 10.263193 **
+test	geneid\_v1.2	   First	74617	74854	 6.35	+	0	gene\_2
+test	geneid\_v1.2	Terminal	74929	75233	 3.91	+	2	gene\_2
+** Gene 3 (Reverse). 5 exons. 197 aa. Score = 7.990742 **
+test	geneid\_v1.2	Terminal	94916	95043	-0.44	-	2	gene\_3
+test	geneid\_v1.2	Internal	95943	96084	 1.53	-	0	gene\_3
+test	geneid\_v1.2	Internal	96314	96443	 2.43	-	1	gene\_3
+test	geneid\_v1.2	Internal	97054	97185	 4.67	-	1	gene\_3
+test	geneid\_v1.2	   First	98244	98302	-0.20	-	0	gene\_3
+** Gene 4 (Forward). 15 exons. 766 aa. Score = 46.549015 **
+test	geneid\_v1.2	   First	101952	102061	-1.42	+	0	gene\_4
+test	geneid\_v1.2	Internal	102210	102340	-0.15	+	1	gene\_4
+test	geneid\_v1.2	Internal	103300	103505	 3.34	+	2	gene\_4
+test	geneid\_v1.2	Internal	103932	104129	 4.76	+	0	gene\_4
+test	geneid\_v1.2	Internal	105331	105459	 4.56	+	0	gene\_4
+test	geneid\_v1.2	Internal	105609	105797	 3.81	+	0	gene\_4
+test	geneid\_v1.2	Internal	106357	106530	 5.45	+	0	gene\_4
+test	geneid\_v1.2	Internal	106774	106936	 1.28	+	0	gene\_4
+test	geneid\_v1.2	Internal	107245	107381	 2.61	+	2	gene\_4
+test	geneid\_v1.2	Internal	108664	108840	 2.52	+	0	gene\_4
+test	geneid\_v1.2	Internal	111360	111507	 1.14	+	0	gene\_4
+test	geneid\_v1.2	Internal	111666	111777	 4.83	+	2	gene\_4
+test	geneid\_v1.2	Internal	112186	112315	 4.80	+	1	gene\_4
+test	geneid\_v1.2	Internal	112714	112918	 6.00	+	0	gene\_4
+test	geneid\_v1.2	Terminal	113402	113490	 3.02	+	2	gene\_4
+** Gene 5 (Forward). 15 exons. 1040 aa. Score = 51.141949 **
+test	geneid\_v1.2	   First	116217	116709	 1.18	+	0	gene\_5
+test	geneid\_v1.2	Internal	116799	116913	 4.26	+	2	gene\_5
+test	geneid\_v1.2	Internal	117437	117484	 0.05	+	1	gene\_5
+test	geneid\_v1.2	Internal	118677	118807	 3.22	+	1	gene\_5
+test	geneid\_v1.2	Internal	119091	119296	 7.73	+	2	gene\_5
+test	geneid\_v1.2	Internal	121626	121823	 6.17	+	0	gene\_5
+test	geneid\_v1.2	Internal	121989	122117	 2.09	+	0	gene\_5
+test	geneid\_v1.2	Internal	123644	123832	 2.08	+	0	gene\_5
+test	geneid\_v1.2	Internal	124010	124183	 7.03	+	0	gene\_5
+test	geneid\_v1.2	Internal	124361	124520	 3.46	+	0	gene\_5
+test	geneid\_v1.2	Internal	132128	132308	 2.65	+	2	gene\_5
+test	geneid\_v1.2	Internal	137494	137585	 1.72	+	1	gene\_5
+test	geneid\_v1.2	Internal	139123	139392	 4.46	+	2	gene\_5
+test	geneid\_v1.2	Internal	139835	140116	 3.25	+	2	gene\_5
+test	geneid\_v1.2	Terminal	150538	150989	 1.80	+	2	gene\_5
+** Gene 6 (Forward). 6 exons. 314 aa. Score = 20.532181 **
+test	geneid\_v1.2	   First	159435	159556	 0.89	+	0	gene\_6
+test	geneid\_v1.2	Internal	177915	177947	 0.49	+	1	gene\_6
+test	geneid\_v1.2	Internal	190046	190173	-1.22	+	1	gene\_6
+test	geneid\_v1.2	Internal	192477	192743	17.00	+	2	gene\_6
+test	geneid\_v1.2	Internal	195269	195550	 1.81	+	2	gene\_6
+test	geneid\_v1.2	Internal	196514	196624	 1.56	+	2	gene\_6** 
+
+**% geneid -G test.fasta**
+
+  
+
+  
+
+**2\. Introducing sequence homology information**
+
+** Homology information: HSP**
+test	BLASTN	HSP	74000	75500	 50.000	-	.
+test	BLASTN	HSP	76000	76500	100.000	-	.
+test	BLASTN	HSP	78000	79500	 50.000	-	.** 
+
+* * *
+
+ ** date Mon Oct  8 10:21:06 2003**
+** source-version: geneid v 1.2 -- geneid@imim.es**
+** Sequence test - Length = 198285 bps**
+** Optimal Gene Structure. 6 genes. Score = 209.270570 **
+** Gene 1 (Forward). 8 exons. 525 aa. Score = 25.246988 **
+Internal     3698     3982	 8.69	+ 2 1	 5.39	 1.69	23.61	 0.00	AA   1: 96 gene\_1
+Internal     4612     4890	 5.95	+ 2 1	 3.01	 2.36	19.33	 0.00	AA  96:189 gene\_1
+Internal     5102     5230	 1.03	+ 2 1	 0.20	 2.06	11.69	 0.00	AA 189:232 gene\_1
+Internal    13675    13737	 0.26	+ 2 1	 2.23	 5.66	 1.33	 0.00	AA 232:253 gene\_1
+Internal    15525    15806	 4.26	+ 2 1	 5.61	 2.81	11.79	 0.00	AA 253:347 gene\_1
+Internal    17034    17318	 3.80	+ 2 1	 5.76	 1.67	12.10	 0.00	AA 347:442 gene\_1
+Internal    21599    21618	 0.64	+ 2 0	 4.61	 5.66	-0.07	 0.00	AA 442:448 gene\_1
+Terminal    23145    23375	 0.61	+ 0 0	 5.33	 0.00	 7.28	 0.00	AA 449:525 gene\_1
+
+>test|geneid\_v1.2\_predicted\_protein\_1|525\_AA
+ctPTPMWPDDLQNHTFLHTVYCQDGSPSVGLSEAYDEDQLFFFDFSQNTRVPRLPEFADW
+AQEQGDAPAILFDKEFCEWMIQQIGPKLDGKIPVSRGFPIAEVFTLKPLEFGKPNTLVCF
+VSNLFPPMLTVNWQHHSVPVEGFGPTFVSAVDGLSFQAFSYLNFTPEPSDIFSCIVTHEI
+DRYTAIAYWVPRNALPSDLLENVLCGVAFGLGVLGIIVGIVLIIYFRKPCSGEQSMITFL
+PLLLGLSLGCTGAGGFVAHVESTCLLDDAGTPKDFTYCISFNKDLLTCWDPEENKMAPCE
+FGVLNSLANVLSQHLNQKDTLMQRLRNGLQNCATHTQPFWGSLTNRTRPPSVQVAKTTPF
+NTREPVMLACYVWGFYPAEVTITWRKNGKLVMPHSSAHKTAQPNGDWTYQTLSHLALTPS
+YGDTYTCVVEHIGAPEPILRDWRKAVPFQADAGSKKKPGSMGAIQCHAGQHLRQTPGAEV
+LRVGPEGQMEDRKYIHNKKEKRQCCGVEREVQNLGFFWPWTMTSA\*
+
+ ** Gene 2 (Reverse). 11 exons. 537 aa. Score = 51.309784 **
+Terminal    26805    26994	 0.68	- 1 0	 0.00	 0.27	15.05	 0.00	AA 474:537 gene\_2
+Internal    47107    47188	-0.31	- 2 2	 4.09	 1.96	 3.90	 0.00	AA 447:474 gene\_2
+Internal    70660    70831	 0.57	- 0 1	 2.22	 0.79	10.66	 0.00	AA 390:447 gene\_2
+Internal    73992    74191	 1.63	- 2 0	 2.48	-3.18	 2.88	 6.40	AA 323:389 gene\_2
+Internal    74475    74801	11.88	- 2 1	-1.55	 0.73	17.45	10.89	AA 214:323 gene\_2
+Internal    74925    75006	-0.62	- 0 1	-5.56	 6.63	 3.77	 2.73	AA 187:214 gene\_2
+Internal    76083    76212	18.65	- 1 0	-0.38	-6.11	 5.24	25.95	AA 143:186 gene\_2
+Internal    76337    76368	-0.07	- 0 2	-0.89	-0.67	-0.06	 6.39	AA 133:143 gene\_2
+Internal    76398    76516	18.53	- 2 0	-0.67	 2.24	 6.31	20.56	AA  93:132 gene\_2
+Internal    77306    77382	-2.88	- 1 1	 4.14	-2.09	 3.47	 0.00	AA  67: 93 gene\_2
+   First    78038    78237	 3.25	- 0 2	 2.39	-3.03	 6.19	 6.66	AA   1: 67 gene\_2 
+
+>test|geneid\_v1.2\_predicted\_protein\_2|537\_AA
+MQDLQAKNYVMLVNDIKEDLFSLYLCGEKYCSWIGRFNIVNMSILPKPIYKFNTIPIKIF
+ARFVNYRRVCGYFLRTQKRENQNQRVHEYMCTVLLLLNHFLHVLEELIGIDGQNKNFNIA
+ANDRRVSERVPNVKDCMHVCGKEADIGASLTCEKKASFDEKKFSLFLVNTKKCNRNFKGS
+RPENVTVRGHYPPLHCFLVPEPDTLAPSLQQQLIFVCWTICRQDVHFIPLLGFFAQLLVD
+TPTGMFGRRHHRGSRRGVVLQDPLEGPLRGRGGRHCRVLRLSAQGRCLAWGPRTEGSALA
+ETSRQTRSPLKAKAAAPAASEREVQKEVSGRKIAFFTNSELNNGEMEQLGIHRQDNKIKM
+KLDLSLTPYAKFNSNWIGLLESRSSRPAWECKNKTVVKVLTKLYEGLGKIEKEKTIENSS
+ILITDITDVRDHRLQSSKGSPTRNRPGKTLGFKNDFLEDNEITEIITGITEDS\*HRKNIN
+GAGTIEHSRAIGGEKDNKEEEKEEQQFNLRLIPSAKIDSIWITNFYAKCKTIKLLE\*
+ ** Gene 3 (Reverse). 7 exons. 298 aa. Score = 14.490652 **
+Terminal    78787    79006	 6.99	- 1 0	 0.00	 3.23	 8.30	 7.23	AA 225:298 gene\_3
+Internal    79267    79446	 0.97	- 1 2	-3.15	-3.00	10.41	 6.00	AA 165:225 gene\_3
+Internal    87121    87151	-1.90	- 2 2	-0.33	 5.16	 1.76	 0.00	AA 155:165 gene\_3
+Internal    95943    96084	 1.53	- 0 1	 1.04	 1.08	13.14	 0.00	AA 108:155 gene\_3
+Internal    96314    96443	 2.43	- 1 0	 5.34	 4.11	 4.41	 0.00	AA  64:107 gene\_3
+Internal    97054    97185	 4.67	- 1 2	 0.34	 2.74	19.56	 0.00	AA  20: 64 gene\_3
+   First    98244    98302	-0.20	- 0 2	 3.60	 1.52	 5.57	 0.00	AA   1: 20 gene\_3 
+>test|geneid\_v1.2\_predicted\_protein\_3|298\_AA
+MAVEFDGGVVMGSDSRVSAGEAVVNRVFDKLSPLHERIYCALSGSAADAQAVADMAAYQL
+ELHGIELEEPPLVLAAANVVRNISYKYREDLSAHLMVAGWDQREGGQVYGTLGGMLTRQP
+FAIGGSGSTFIYGYVDAAYKPGMSPEECRRFTTDVKFLKQKWFRRKYLGTNSFNEEFYQR
+FKEELTPINLFQKIEAEEAFPSLFYKARITSIPKPNNDNGKKRKLNIGVEEIFLYLIKIV
+YKNPMVNILDSERLNSFYLKSGTRQECPLSPLLFTVLEVLDSAIGMKKEIKGIQIVK\*
+
+** Gene 4 (Forward). 15 exons. 766 aa. Score = 46.549015 **
+   First   101952   102061	-1.42	+ 0 2	 1.16	 0.34	 6.71	 0.00	AA   1: 37 gene\_4
+Internal   102210   102340	-0.15	+ 1 1	 4.04	-1.92	 8.94	 0.00	AA  37: 81 gene\_4
+Internal   103300   103505	 3.34	+ 2 0	 4.52	 4.14	 7.86	 0.00	AA  81:149 gene\_4
+Internal   103932   104129	 4.76	+ 0 0	 3.85	-0.04	18.67	 0.00	AA 150:215 gene\_4
+Internal   105331   105459	 4.56	+ 0 0	 5.35	 3.92	10.00	 0.00	AA 216:258 gene\_4
+Internal   105609   105797	 3.81	+ 0 0	 5.64	 0.78	12.40	 0.00	AA 259:321 gene\_4
+Internal   106357   106530	 5.45	+ 0 0	 3.90	 3.52	15.00	 0.00	AA 322:379 gene\_4
+Internal   106774   106936	 1.28	+ 0 1	 3.56	 0.52	 9.56	 0.00	AA 380:434 gene\_4
+Internal   107245   107381	 2.61	+ 2 0	 3.85	 4.71	 6.19	 0.00	AA 434:479 gene\_4
+Internal   108664   108840	 2.52	+ 0 0	 4.41	-1.36	14.21	 0.00	AA 480:538 gene\_4
+Internal   111360   111507	 1.14	+ 0 1	 4.01	 0.44	 8.68	 0.00	AA 539:588 gene\_4
+Internal   111666   111777	 4.83	+ 2 2	 4.40	 5.44	 9.82	 0.00	AA 588:625 gene\_4
+Internal   112186   112315	 4.80	+ 1 0	 3.55	 3.50	13.92	 0.00	AA 625:668 gene\_4
+Internal   112714   112918	 6.00	+ 0 1	 2.72	 1.65	20.97	 0.00	AA 669:737 gene\_4
+Terminal   113402   113490	 3.02	+ 2 0	 5.19	 0.00	12.26	 0.00	AA 737:766 gene\_4
+
+>test|geneid\_v1.2\_predicted\_protein\_4|766\_AA
+MAIPFFTGRLTDWILQDGSADTFTRNLTLMSILTIASAVLEFVGDGIYNNTMGHVHSHLQ
+GEVFGAVLRQETEFFQQNQTGNIMSRVTEDTSTLSDSLSENLSLFLWYLVRGLCLLGIML
+WGSVSLTMVTLITLPLLFLLPKKVGKWYQLLEVQVRESLAKSSQVAIEALSAMPTVRSFA
+NEEGEAQKFREKLQEIKTLNQKEAVAYAVNSWTTSISGMLLKVGILYIGGQLVTSGAVSS
+GNLVTFVLYQMQFTQAVEVLLSIYPRVQKAVGSSEKIFEYLDRTPRCPPSGLLTPLHLEG
+LVQFQDVSFAYPNRPDVLVLQGLTFTLRPGEVTALVGPNGSGKSTVAALLQNLYQPTGGQ
+LLLDGKPLPQYEHRYLHRQVAAVGQEPQVFGRSLQENIAYGLTQKPTMEEITAAAVKSGA
+HSFISGLPQGYDTEVDEAGSQLSGGQRQAVALARALIRKPCVLILDDATSALDANSQLQV
+EQLLYESPERYSRSVLLITQHLSLVEQADHILFLEGGAIREGGTHQQLMEKKGCYWAMPT
+EFFQSLGGDGERNVQIEMAHGTTTLAFKFQHGVIAAVDSRASAGSYISALRVNKVIEINP
+YLLGTMSGCAADCQYWERLLAKECRLYYLRNGERISVSAASKLLSNMMCQYRGMGLSMGS
+MICGWDKKGPGLYYVDEHGTRLSGNMFSTGSGNTYAYGVMDSGYRPNLSPEEAYDLGRRA
+IAYATHRDSYSGGVVNMYHMKEDGWVKVESTDVSDLLHQYREANQ\*
+
+** Gene 5 (Forward). 15 exons. 1040 aa. Score = 51.141949 **
+   First   116217   116709	 1.18	+ 0 1	 4.46	 2.44	 5.09	 0.00	AA   1:165 gene\_5
+Internal   116799   116913	 4.26	+ 2 2	 5.85	 4.63	 7.42	 0.00	AA 165:203 gene\_5
+Internal   117437   117484	 0.05	+ 1 2	 6.31	 3.70	-1.13	 0.00	AA 203:219 gene\_5
+Internal   118677   118807	 3.22	+ 1 1	 5.18	 3.05	 8.20	 0.00	AA 219:263 gene\_5
+Internal   119091   119296	 7.73	+ 2 0	 5.08	 4.49	17.47	 0.00	AA 263:331 gene\_5
+Internal   121626   121823	 6.17	+ 0 0	 4.30	 3.64	17.26	 0.00	AA 332:397 gene\_5
+Internal   121989   122117	 2.09	+ 0 0	 7.47	 4.49	 1.03	 0.00	AA 398:440 gene\_5
+Internal   123644   123832	 2.08	+ 0 0	 4.08	 0.30	11.14	 0.00	AA 441:503 gene\_5
+Internal   124010   124183	 7.03	+ 0 0	 5.53	 3.68	16.25	 0.00	AA 504:561 gene\_5
+Internal   124361   124520	 3.46	+ 0 1	 4.54	 1.41	12.22	 0.00	AA 562:615 gene\_5
+Internal   132128   132308	 2.65	+ 2 2	 6.44	 3.78	 5.05	 0.00	AA 615:675 gene\_5
+Internal   137494   137585	 1.72	+ 1 1	 5.36	 5.38	 1.95	 0.00	AA 675:706 gene\_5
+Internal   139123   139392	 4.46	+ 2 1	 2.30	 4.31	14.99	 0.00	AA 706:796 gene\_5
+Internal   139835   140116	 3.25	+ 2 1	 5.08	-0.18	13.27	 0.00	AA 796:890 gene\_5
+Terminal   150538   150989	 1.80	+ 2 0	 1.12	 0.00	16.56	 0.00	AA 890:1040 gene\_5
+
+>test|geneid\_v1.2\_predicted\_protein\_5|1040\_AA
+MRLPDLRPWTSLLLVDAALLWLLQGPLGTLLPQGLPGLWLEGTLRLGGLWGLLKLRGLLG
+FVGTLLLPLCLATPLTVSLRALVAGASRAPPARVASAPWSWLLVGYGAAGLSWSLWAVLS
+PPGAQEKEQDQVNNKVLMWRLLKLSRPDLPLLVAAFFFLVLAVLGETLIPHYSGRVIDIL
+GGDFDPHAFASAIFFMCLFSFGRHTQTNKLFDKAGTGMSSLSAGCRGGCFTYTMSRINLR
+IREQLFSSLLRQDLGFFQETKTGELNSRLSSDTTLMSNWLPLNANVLLRSLVKVVGLYGF
+MLSISPRLTLLSLLHMPFTIAAEKVYNTRHQEVLREIQDAVARAGQVVREAVGGLQTVRS
+FGAEEHEVCRYKEALEQCRQLYWRRDLERALYLLVRRVLHLGVQMLMLSCGLQQMQDGEL
+TQGSLLSFMIYQESVGSYVQTLVYIYGDMLSNVGAAEKVFSYMDRQPNLPSPGTLAPTTL
+QGVVKFQDVSFAYPNRPDRPVLKGLTFTLRPGEVTALVGPNGSGKSTVAALLQNLYQPTG
+GQVLLDEKPISQYEHCYLHSQVVSVGQEPVLFSGSVRNNIAYGLQSCEDDKVMAAAQAAH
+ADDFIQEMEHGIYTENPLEVHDILNFSGYFLGIMSSNERICGTKHHQHLFFQDEVMDKTI
+TGKLRQIVHVKQYFGMGSGWVPWVVALLVNLTRLDSSMTQGTDSPEDFVIQAKADCYFTN
+GTEKVQFVVRFIFNLEEYVRFDSDVGMFVALTKLGQPDAEQWNSRLDLLERSRQAVDGVC
+RHNYRLGAPFTVGRKVQPEVTVYPERTPLLHQHNLLHCSVTGFYPGDIKIKWFLNGQEER
+AGVMSTGPIRNGDWTFQTVVMLEMTPELGHVYTCLVDHSSLLSPVSVEWNAEKSSDKIQH
+SFMLKTLDKLVIEGTYVKIVRAIYDKPAANIILNGQNLEAFPLKTGRRQECPLSLLLFNI
+VLEVLARAIRQEKRIKSSQIGKEEVKVFLFADDMIIYLENPIVSAQKLLKLINNFSKVSG
+YKINVQKLLIFLYTNNSQA\*
+
+** Gene 6 (Forward). 6 exons. 314 aa. Score = 20.532181 **
+   First   159435   159556	 0.89	+ 0 2	 1.25	 6.11	 4.94	 0.00	AA   1: 41 gene\_6
+Internal   177915   177947	 0.49	+ 1 2	 5.67	 4.44	-0.19	 0.00	AA  41: 52 gene\_6
+Internal   190046   190173	-1.22	+ 1 1	 2.30	 0.25	 6.88	 0.00	AA  52: 95 gene\_6
+Internal   192477   192743	17.00	+ 2 1	 4.16	 4.31	42.30	 0.00	AA  95:184 gene\_6
+Internal   195269   195550	 1.81	+ 2 1	 3.07	 1.41	11.56	 0.00	AA 184:278 gene\_6
+Internal   196514   196624	 1.56	+ 2 1	 2.68	 4.53	 5.59	 0.00	AA 278:314 gene\_6
+
+>test|geneid\_v1.2\_predicted\_protein\_6|314\_AA
+MRDKSSAWPHHQQSCYYNEDEGTEKRGRDGIHQTTVLIHTRDSMTFIHLVPRCTCFMVQG
+GFKQLKNLQEKSQQILSLEEHECNTFLHNKESLAKDFLVQFKGMCYFTNGTERVRGVARY
+IYNREEYGRFDSDVGEFQAVTELGRSIEDWNNYKDFLEQERAAVDKVCRHNYEAELRTTL
+QRQVEPTVTISPSRTEALNHHNLLVCSVTDFYPAQIKVRWFRNDQEETAGVVSTSLIRNG
+DWTFQILVMLEITPQRGDIYTCQVEHPSLQSPITVEWRAQSESAQSKMLSGIGGFVLGLI
+FLGLGLIIRHRGQKag** 
+
+**% geneid -GS sr.gff test.fasta**
+
 
 # Multi-fasta files
 
