@@ -226,7 +226,7 @@ Show list of available options
 # Geneid output formats
 
 Click over every available format to see a detailed description:
-
+*   [geneid format](#geneid-format) (default)
 *   [gff format](./formats_html/gff.html)
 *   [xml format](./formats_html/xml.html)
 *   [extended format (geneid and gff formats)](./formats_html/extended.html)
