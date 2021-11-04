@@ -548,7 +548,7 @@ Click over every example to see the corresponding output:
 *   [Geneid samples re annotation](#geneid-samples-re-annotation)
 *   [Geneid samples homology information](#geneid-samples-homology-information)
 
-This the sequence used to generate these outputs: [test.fa](./sequence/test.fa)
+This the sequence used to generate these outputs: [test.fa](https://github.com/Victorg1999/geneid/blob/master/docs/chapter4/sequence/test.fa)
 
 # Prediction of acceptor splice sites
 
