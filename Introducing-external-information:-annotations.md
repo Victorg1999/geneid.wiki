@@ -76,7 +76,7 @@ AE002566     external  First     30732    30775   -1.11 -  0
 
 [Back to top](#top)
 
-[Previous Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-5) · . [Next Chapter](https://github.com/Victorg1999/geneid/wiki/Chapter-7)
+[Previous Chapter](https://github.com/Victorg1999/geneid/wiki/Assembling-predicted-exons-into-gene-structures) · . [Next Chapter](https://github.com/Victorg1999/geneid/wiki/Using-sequence-homology-information)
 
 
 Enrique Blanco Garcia © 2003
