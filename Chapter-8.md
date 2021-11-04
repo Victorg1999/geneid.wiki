@@ -115,7 +115,7 @@ Then, the structure of the parameter file in that section would be:
 <b>
 Branch_point_profile
 20 0 0 1
-# Transition probabilities at every position
+ Transition probabilities at every position
 1 AA -0.128982
 1 AC 0.401934
 1 AG -0.580466
@@ -133,7 +133,7 @@ Branch_point_profile
 
 Poly_Pyrimidine_Tract_profile
 20 0 0 1
-# Transition probabilities at every position
+ Transition probabilities at every position
 1 AA -0.128982
 1 AC 0.401934
 1 AG -0.580466
@@ -163,7 +163,7 @@ Poly_Pyrimidine_Tract_profile
 
 Acceptor_profile
 7 4 -7 1
-# Transition probabilities at every position
+ Transition probabilities at every position
 
 1 AA 0.489398
 1 AC 0.559547
