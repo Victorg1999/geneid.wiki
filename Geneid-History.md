@@ -4,6 +4,7 @@ Table of contents:
 2. [Geneid versions and names](#geneid-versions-and-names)
 3. [Acknowledgements](#Acknowledgements)
 4. [Bibliography](#Bibliography)
+5. [INDEX](https://github.com/Victorg1999/geneid/wiki)
 
 # About the authors
 
