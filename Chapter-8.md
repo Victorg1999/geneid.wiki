@@ -34,22 +34,49 @@ integration of predictions from multiple sources.
 
 The gene model is the list of rules describing the constrains under which, predicted gene elements must be joined together in the final output. This constrains refer to the succession of elements in the gene structure and to the range of allowed distances among them.  
 
+<table border=1 cellpadding=10 width=600>
+<tr>
+<td align=center bgcolor="skyblue">
+<font size=2>
+<pre>
 #Intragenic connections
-First+:Internal+     Internal+:Terminal+     40:11000 
+First+:Internal+     Internal+:Terminal+     40:11000
+</pre>
+</font>
+</td>
+</table>
 
 
 For instance, the rule above indicates that elements (exons) of type Internal or Terminal, must be chained immediately after elements of type First or Internal in the forward strand. The third column indicates the range at which they can be chained. In this rule, the predicted elements must be at least 40 bp and at most 11000, apart. The equivalent rule for the reverse sense is:  
 
+<table border=1 cellpadding=10 width=600>
+<tr>
+<td align=center bgcolor="skyblue">
+<font size=2>
+<pre>
 #Intragenic connections (reverse)
-Terminal-:Internal-     Internal-:First-    40:11000 
+Terminal-:Internal-     Internal-:First-    40:11000
+</pre>
+</font>
+</td>
+</table> 
 
   
 
 The following rule specifies the constrains governing connections between genes:  
 
+<table border=1 cellpadding=10 width=600>
+<tr>
+<td align=left bgcolor="skyblue">
+<font size=2>
+<pre>
 #Intergenic connections
 Terminal+       First+:Terminal-        500:Infinity
-First-          First+:Terminal-        500:Infinity 
+First-          First+:Terminal-        500:Infinity
+</pre>
+</font>
+</td>
+</table>
 
   
 
@@ -57,17 +84,23 @@ First line describes the relationship between the end of a gene in the forward s
 
 The present version of geneid predicts elements with types First, Internal, Terminal and Single. Gene termination is coded within the program with the features First+/Terminal- (start) and First-/Terminal+ (end) while Single+/Single- are both start and end from genes. Other elements in the additional files provided externally (O/R options) are ignored when they are not defined in any rule of the gene model.  
 
-\# BEGINNING and END of prediction
+<table border=1 cellpadding=10 width=600>
+<tr>
+<td align=left bgcolor="skyblue">
+<font size=2>
+<pre>
+# BEGINNING and END of prediction
 Begin+        First+:Internal+:Terminal+:Single+  0:Infinity
 Begin-        First-:Internal-:Terminal-:Single-  0:Infinity
 First+:Internal+:Terminal+:Single+   End+         0:Infinity
-First-:Internal-:Terminal-:Single-   End-         0:Infinity 
+First-:Internal-:Terminal-:Single-   End-         0:Infinity
+</pre>
+</font>
+</td>
+</table>
 
 Rules above are defining which elements are allowed to start and finish the prediction output. Option -F forces geneid to predict a complete gene structure in the input sequence. That is, either First-(Internal)\*-Terminal, Terminal-(Internal)\*-First or a single-exon gene.
 
-  
-
-  
 
 # Acceptor Splice sites
 
@@ -75,9 +108,14 @@ geneid can predict both the putative branch point and the putative Poly Pyrimidi
 
 Then, the structure of the parameter file in that section would be:  
 
- **Branch\_point\_profile
+<table border=1>
+<tr>
+<td bgcolor=lightblue>
+<pre>
+<b>
+Branch_point_profile
 20 0 0 1
- <b> Transition probabilities at every position </b>
+# Transition probabilities at every position
 1 AA -0.128982
 1 AC 0.401934
 1 AG -0.580466
@@ -93,9 +131,9 @@ Then, the structure of the parameter file in that section would be:
 1 TA -0.111567
 ...
 
-Poly\_Pyrimidine\_Tract\_profile
+Poly_Pyrimidine_Tract_profile
 20 0 0 1
- <b> Transition probabilities at every position </b>
+# Transition probabilities at every position
 1 AA -0.128982
 1 AC 0.401934
 1 AG -0.580466
@@ -123,9 +161,9 @@ Poly\_Pyrimidine\_Tract\_profile
 2 GA -0.00298645
 ...
 
-Acceptor\_profile
+Acceptor_profile
 7 4 -7 1
-<b> Transition probabilities at every position </b>
+# Transition probabilities at every position
 
 1 AA 0.489398
 1 AC 0.559547
@@ -238,7 +276,10 @@ Acceptor\_profile
 7 TA -0.111801
 7 TC 0.00204436
 7 TG 0.108514
-7 TT -0.0726444** 
+7 TT -0.0726444
+</b></pre>
+</td>
+</table>
 
   
 
@@ -250,70 +291,88 @@ Acceptor\_profile
 
 NO\_SCORE is the value that will be used to score exon positions that do not overlap with any input HSP. By default, its value is zero, but it can be modified to enhance the appearance of predictions supported by homology information (option -S).
 
- **# 0. Non-homology penalty
-NO\_SCORE
+ <td bgcolor="lightblue">
+<font size="2" color="black">
+<b>
+<pre><font color="red">
+ 0. Non-homology penalty</font>
+NO_SCORE
 0
 
- #1. ISOCHORE DEPENDENT INFORMATION
-number\_of\_isochores
+<font color="red">
+1. ISOCHORE DEPENDENT INFORMATION</font>
+number_of_isochores
 3
 
  SET OF PARAMETERS FOR ISOCHORE 1
-boundaries\_of\_isochore
+boundaries_of_isochore
 0  40
-...
+<font color="white">...</font>
  SET OF PARAMETERS FOR ISOCHORE 2
-boundaries\_of\_isochore
+boundaries_of_isochore
 40  70
-...
+<font color="white">...</font>
  SET OF PARAMETERS FOR ISOCHORE 3
-boundaries\_of\_isochore
+boundaries_of_isochore
 70  100
-...
+<font color="white">...</font>
 
-#2. GENE ASSEMBLING RULES (gene model)
-...** 
+<font color="red">#2. GENE ASSEMBLING RULES (gene model)</font>
+<font color="white">...</font>
+</pre></b></font>
+</td>
+
 
 **(2)** This the general structure for every isochore model: cutoff values to filter exons after scoring, profiles to discover genomic signals, Markov model matrices to measure coding potential property and maximum number of exons starting with the same starting signal.
 
-**\# SET OF PARAMETERS FOR ISOCHORE 1
-boundaries\_of\_isochore
+<td bgcolor="lightblue">
+<font size="2" color="black">
+<b>
+<pre># SET OF PARAMETERS FOR ISOCHORE 1
+boundaries_of_isochore
 0  40
 
-#1. SET OF PARAMETERS to filter exons
-...
+<font color="red">#1. SET OF PARAMETERS to filter exons</font>
+<font color="white">...</font>
 
-#2. PROFILES TO PREDICT SIGNALS
-...
+<font color="red">#2. PROFILES TO PREDICT SIGNALS</font>
+<font color="white">...</font>
 
-#3. MARKOV MODEL TO ESTIMATE CODING POTENTIAL
-...
+<font color="red">#3. MARKOV MODEL TO ESTIMATE CODING POTENTIAL</font>
+<font color="white">...</font>
 
-#4. Maximum amount of exons with every left signal
-maximum\_number\_of\_donors\_per\_acceptor\_site
-5** 
+<font color="red">#4. Maximum amount of exons with every left signal</font>
+maximum_number_of_donors_per_acceptor_site
+5
+</pre></b></font>
+</td>
 
 **(3)** Parameters for filtering exons depending on their coding potential score: cutoff on the final exon score, cutoff on the protein coding potential score, factors for weighting site score, coding potential score and homology score and finally exon weight parameter (value added to exons which have overcome all of the previous filters: penalty to avoid predicting long genes with too many exons due to the additive schema under gene assembling model). There are always 4 values for each of exon types: First, Internal, Terminal and Single.
 
-**\# SET OF PARAMETERS to filter exons
+<td bgcolor="lightblue">
+<font size="2" color="black">
+<b>
+<pre># SET OF PARAMETERS to filter exons
 
-Total\_score\_cutoff
+<font color="red">Total_score_cutoff</font>
 -15 -15 -15 -15
 
-Coding\_potential\_score\_cutoff
+<font color="red">Coding_potential_score_cutoff</font>
 -10 -15 -15 -15
 
-Site\_factor
+<font color="red">Site_factor</font>
 0.6 0.6 0.6 0.6
 
-Exon\_factor
+<font color="red">Exon_factor</font>
 0.4 0.4 0.4 0.4
 
-HSP\_factor
+<font color="red">HSP_factor</font>
 1.0 1.0 1.0 1.0
 
-Exon\_weight\_values
--7 -7 -7 -7** 
+<font color="red">Exon_weight_values</font>
+-7 -7 -7 -7
+</pre></b></font>
+</td>
 
 **(4)** This a generic profile to predict genomic signals: start / stop codons or acceptor / donor splice sites. This type of profile is called Position Weight Array: a matrix addressed by (nucleotide,position) in which every cell contains a loglikelihood ratio between a Markov model (order k) recognizing true sites and another one, matching false ones. Therefore, for every nucleotide in a candidate region, is scored the probability to find the oligonucleotide (length k) before that nucleotide whether the region contains a true site or not. PWA are well characterized by defining 4 parameters:
 
@@ -322,10 +381,13 @@ Exon\_weight\_values
 *   cutoff: score to filter false signals
 *   order (Markov chains): length of oligonucleotides used to score every element in the candidate region
 
-**Start profile
+<td bgcolor="lightblue">
+<font size="2" color="black">
+<b>
+<pre><font color="red">Start profile</font>
 20 14 -6 2
 
-\# Position Weight Array
+<font color="red"># Position Weight Array</font>
 
 1 AAA -0.230297
 1 AAC 0.519562
@@ -333,44 +395,57 @@ Exon\_weight\_values
 1 AAT -0.519705
 1 ACA -0.688891
 1 ACC 0.483538
-...
+<font color="white">...</font>
 20 TGT -0.483268
 20 TTA -0.545436
 20 TTC 0.557414
 20 TTG -0.0335678
 20 TTT -0.172498
 
-  e.g. Given S=ATGAGC then
- score(GAGC) = score(1,ATG) + score(2,TGA) + score(3,GAG) + score(4,AGC)** 
+<font size="1">
+# e.g. Given S=ATGAGC then
+# score(GAGC) = score(1,ATG) + score(2,TGA) + score(3,GAG) + score(4,AGC)
+</font></pre></b></font>
+</td>
 
 **(5)** Model to measure the protein coding potential of genomic regions. A Markov model (chains of order 5) are usually used, having 2 types of matrices: initial (for scoring the first pentanucleotide of an exon) and transition (for scoring the exon by taking 5+1 nucleotides until reaching the end of the exon). Initial matrix has been computed by measuring the ratio between frequency of pentanucleotides found in real exons and contained in intronic regions. Transition matrix has been computed by measuring the ratio between the probability to find a pentanucleotide X in codon position CP (translation) before a given nucleotide, in a real exon or in a false one (intronic region).
 
-**\# Markov model (log likelihood ratio)
-Markov\_model\_order
+<td bgcolor="lightblue">
+<font size="2" color="black">
+<b>
+<pre><font color="red"># Markov model (log likelihood ratio)</font>
+<font color="red">Markov_model_order</font>
 5
 
-Markov\_initial\_probability\_matrix
+<font color="red">Markov_initial_probability_matrix</font>
 AAAAA 0 0 -0.85727
 AAAAA 0 1 -1.48328
 AAAAA 0 2 -1.72858
 AAAAC 1 0 -0.377093
 AAAAC 1 1 -0.202228
 AAAAC 1 2 -0.961698
-...
+<font color="white">...</font>
 
-Markov\_transition\_probability\_matrix
+<font color="red">Markov_transition_probability_matrix</font>
 AAAAAA 0 0 -1.10797
 AAAAAA 0 1 -0.736771
 AAAAAA 0 2 -0.570196
 AAAAAC 1 0 0.961644
 AAAAAC 1 1 0.516564
-AAAAAC 1 2 0.646909** 
+AAAAAC 1 2 0.646909
+</pre></b></font>
+</td>
 
 **(6)** Gene model rules. Rules defining which exon types are allowed to join to others, respecting minimum and maximum distance requirement. First column of rule are features which will be assembled before features in the second one, respecting the distances (third column). The word "block" is used to preserve connections between exons sharing the same identifier (group), as annotated genes (evidences) without mixing them with ab initio predictions. Minimum distance is the smallest allowed distance between the end and start of both connected exons while maximum distance is the highest allowed distance to connect two exons (the reserved word "Infinity" is used to disable the maximum restriction to save time consuming). Connection between exons, depending on their type, are sometimes actual gene connections (i.e. a Terminal exon with a First exon means joining the end of a gene with the beginning of another one).
 
-**#Intronic connections
+<td bgcolor="lightblue">
+<font size="2" color="black">
+<b>
+<pre><font color="red">#Intronic connections</font>
 First+:Internal+       Internal+:Terminal+      20:25000 block
-Terminal-:Internal-    First-:Internal-         20:25000 block** 
+Terminal-:Internal-    First-:Internal-         20:25000 block
+</pre></b></font>
+</td> 
 
 [Back to top](#top)
 
