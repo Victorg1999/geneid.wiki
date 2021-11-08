@@ -1,4 +1,4 @@
-**Geneid v 1.2 Documentation**
+**Geneid v 1.2 Documentation - What is geneid?**
 
 * * *
 
