@@ -4,10 +4,6 @@
 
 &emsp;&emsp;&emsp;&emsp;&emsp;
 &emsp;&emsp;&emsp;&emsp;&emsp;
-<u>**What is geneid?**</u>
-
-&emsp;&emsp;&emsp;&emsp;&emsp;
-&emsp;&emsp;&emsp;&emsp;&emsp;
 <u>**Enrique Blanco García · Genís Parra · Roderic Guigó Serra**</u>
 
 <p align="center"> 
