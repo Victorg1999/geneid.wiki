@@ -14,7 +14,6 @@
 
 1.  [Description](#description)
 2.  [geneid on line](#geneid-on-line)
-3.  [INDEX](https://github.com/Victorg1999/geneid/wiki)
 
 
 # Description
