@@ -1,7 +1,10 @@
-**Geneid v 1.2 Documentation - What is geneid?**
+**Geneid v 1.2 Documentation**
 
 * * *
 
+&emsp;&emsp;&emsp;&emsp;&emsp;
+&emsp;&emsp;&emsp;&emsp;&emsp;
+<u>**What is geneid?**</u>
 
 &emsp;&emsp;&emsp;&emsp;&emsp;
 &emsp;&emsp;&emsp;&emsp;&emsp;
