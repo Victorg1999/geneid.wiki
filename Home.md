@@ -14,7 +14,7 @@
 
 1.  [Description](#description)
 2.  [geneid on line](#geneid-on-line)
-
+3.  [Geneid authors email address](#geneid-authors-email-address)
 
 # Description
 
@@ -45,7 +45,7 @@ geneid distribution can be obtained through anonymous ftp to:
 
   
 
-# Geneid authors e-mail address
+# Geneid authors email address
 
 *   Enrique Blanco Garcia: [eblanco@imim.es](mailto:eblanco@imim.es)
 *   Genis Parra Farre: [gparra@imim.es](mailto:gparra@imim.es)
