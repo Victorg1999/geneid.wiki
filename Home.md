@@ -10,6 +10,8 @@
 <img src="https://github.com/Victorg1999/geneid/blob/master/geneid.jpg">
 </p>
 
+<span style="color:blue">some *blue* text</span>
+
 <u>**Table of contents**</u>
 
 1.  [Description](#description)
