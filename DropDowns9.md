@@ -62,8 +62,10 @@ data will be displayed at the end of the processing (verbose mode).
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>account* InitAcc()
-</pre>
+
+```javascript
+account* InitAcc()
+```
 </font>
 </td>
 </tr><tr>
@@ -76,12 +78,15 @@ the time counter).
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void updateTotals(account *m,
+
+```javascript
+void updateTotals(account *m,
                   packSites* allSites,
                   packSites* allSites_r,
                   packExons* allExons,
                   packExons* allExons_r)
-</pre>
+
+```
 </font>
 </td>
 </tr><tr>
@@ -94,8 +99,10 @@ of sites and exons (both strands and together) in the input sequence.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void cleanAcc(account* m)
-</pre>
+
+```javascript
+void cleanAcc(account* m)
+```
 </font>
 </td>
 </tr><tr>
@@ -133,8 +140,10 @@ preserved between copies of genes.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>long IncrMod(long x, long Modulus)
-</pre>
+
+```javascript
+long IncrMod(long x, long Modulus)
+```
 </font>
 </td>
 </tr><tr>
@@ -146,10 +155,12 @@ Increase values modulus an input long number.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>exonGFF* backupExon(exonGFF* E,
+
+```javascript
+exonGFF* backupExon(exonGFF* E,
                     exonGFF* Prev,
                     packDump* d)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -162,8 +173,10 @@ pointer to the new copy for this exon.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>exonGFF* backupGene(exonGFF* E, packDump* d)
-</pre>
+
+```javascript
+exonGFF* backupGene(exonGFF* E, packDump* d)
+```
 </font>
 </td>
 </tr><tr>
@@ -184,8 +197,10 @@ address is known).</font>
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void BackupGenes(packGenes* pg, int nclass, packDump* d)
-</pre>
+
+```javascript
+void BackupGenes(packGenes* pg, int nclass, packDump* d)
+```
 </font>
 </td>
 </tr><tr>
@@ -198,9 +213,11 @@ packGenes structure to be used the next fragment of the input sequence.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void BackupArrayD(packGenes* pg, long accSearch,
+
+```javascript
+void BackupArrayD(packGenes* pg, long accSearch,
                   gparam* gp, packDump* dumpster)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -218,10 +235,12 @@ distance requirements as well.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void cleanGenes(packGenes* pg,
+
+```javascript
+void cleanGenes(packGenes* pg,
                 int nclass,
                 packDump* dumpster)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
