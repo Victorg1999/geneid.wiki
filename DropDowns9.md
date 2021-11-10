@@ -258,6 +258,7 @@ void cleanAcc(account* m)
 <br></p>
 [Back to top](#top)
 </details>
+
 </details>
 
 ---
@@ -1896,6 +1897,7 @@ long BuildInternalExons(site *Acceptor, long nAcceptors,
 <br></p>
 [Back to top](#top)
 </details>
+[Back to top](#top)
 </details>
 
 ---
@@ -2054,6 +2056,7 @@ long BuildORFs(site *Start, long nStarts,
 <br></p>
 [Back to top](#top)
 </details>
+[Back to top](#top)
 </details>
 
 ---
@@ -2209,22 +2212,4973 @@ long BuildSingles(site *Start, long nStarts,
 <br></p>
 [Back to top](#top)
 </details>
+[Back to top](#top)
 </details>
 
 --- 
 
 <details close>
-<summary>account.c</summary>
+<summary>BuildSort.c</summary>
 <br>
 <details close>
 <summary>Description</summary>
+<p>
+<table width="700" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+Given one exon, the main goal is to find the best gene finished in that
+exon (dynamic programming), looking for every exon which may be placed before
+it, according to the assembling rules expressed
+in the gene model, and selecting the best one (higher gene
+score). Given a rule or gene class, the set of exons that may be used
+at the left part of the rule are stored, sorted by donor (right) position,
+in the d-array structure (plus extra array of counters). This module sorts
+by donor the input exons according to every class rules and the type of exons.
+As the set of input exons were initially ordered by acceptor, donor
+re-arrangements are very similar and preserves quite well the original order.
+</font>
+</div>
+</td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void BuildSort(dict* D,
+               int nc[],
+               int ne[],
+               int UC[][MAXENTRY],
+               int DE[][MAXENTRY],
+               int nclass,
+               long km[],
+               exonGFF* **d,
+               exonGFF* E,
+               long nexons)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Essentially, for every exon and the set of available rules or classes (in which
+its type is at the left part): to insert into the sorting function by
+running the sorting algorithm by insertion.
+<font color="red">(Note: As input exons are sorted by acceptor
+and this order is partially maintained in the arrangement by
+donor, there will be many simple insertion operations and few operations
+of shifting in the d-arrays (linear time cost)).</font>
+</font>
+</div>
+</td>
+</tr></tbody></table>
+
+<br></p>
+
+[Back to top](#top)
+</details>
+<details close>
+<summary>Code</summary>
+
+```
+/*************************************************************************
+*                                                                        *
+*   Module: BuildSort                                                    *
+*                                                                        *
+*   Sorting exons by donor position according to every class properties  *
+*                                                                        *
+*   This file is part of the geneid 1.4 distribution                     *
+*                                                                        *
+*     Copyright (C) 2006 - Enrique BLANCO GARCIA                         *
+*                          Roderic GUIGO SERRA                           *
+*                          Tyler   ALIOTO                                * 
+*                                                                        *
+*  This program is free software; you can redistribute it and/or modify  *
+*  it under the terms of the GNU General Public License as published by  *
+*  the Free Software Foundation; either version 2 of the License, or     *
+*  (at your option) any later version.                                   *
+*                                                                        *
+*  This program is distributed in the hope that it will be useful,       *
+*  but WITHOUT ANY WARRANTY; without even the implied warranty of        *
+*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
+*  GNU General Public License for more details.                          *
+*                                                                        *
+*  You should have received a copy of the GNU General Public License     *
+*  along with this program; if not, write to the Free Software           * 
+*  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.             *
+*************************************************************************/
+
+/*  $Id: BuildSort.c,v 1.6 2011-01-13 11:06:16 talioto Exp $  */
+
+#include "geneid.h"
+
+/* Sort exons by donor site (for every GM rule): genamic requirement */
+void BuildSort(dict *D,
+               int nc[],
+               int ne[],
+               int UC[][MAXENTRY],
+               int DE[][MAXENTRY],
+               int nclass,
+               long km[],
+               exonGFF* **d,
+               exonGFF *E,
+               long nexons)
+{
+  long i,k;
+  int j;
+  int type;
+  int class;
+  char aux[MAXTYPE];
+  char mess[MAXSTRING];
+  /* Every exon will be classified into some sorting function (d) */
+  /* Input exons are sorted by acceptor (left position) */
+  for(i=0; i < nexons; i++)
+    {
+      aux[0]='\0';
+      strcpy (aux, (E+i)->Type);
+      strcat (aux, &((E+i)->Strand));
+      
+      /* What's the type of exon? "Type+Strand" */
+      type = getkeyDict(D,aux);
+      
+      /* Checking and getting exon type (dictionary) */
+      if (type != NOTFOUND)
+	{
+	  /* Exon may belong to some upstream compatible classes (UC) */
+	  for(j=0; j < nc[type]; j++)
+	    {
+	      class = UC[type][j];
+	      k = km[class]-1;
+			  
+	      /* Screening the exons sorted before: sorting by insertion */
+	      while (k>=0 && (((E+i)->Donor->Position + (E+i)->offset2) 
+			      < 
+			      (d[class][k]->Donor->Position 
+			       + d[class][k]->offset2)))  
+		{
+		  /* Shifting down previous exons */
+		  d[class][k+1] = d[class][k];
+		  k--;
+		}
+	      /* Insert new exon before the previously shifted exons */
+	      d[class][k+1] = (E+i);
+	      km[class]++;
+	    }
+	}else{ /* end if type found */
+	sprintf(mess,"type %s(%d) not found",aux,type);
+	printMess(mess);
+      }
+    } /* end forall exons */
+}
+```
+
+<br></p>
+[Back to top](#top)
+</details>
+[Back to top](#top)
+</details>
+
+---
+
+<details close>
+<summary>BuildTerminalExons.c</summary>
+<br>
+<details close>
+<summary>Description</summary>
+<p>
+<table width="700" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+Terminal exon construction: terminal exons are DNA regions beginning
+in one acceptor site (AG) and finishing in a stop codon in frame
+(TGA/TAG/TAA), not including any other previous stop codon in frame.
+</font>
+</div>
+</td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>long BuildTerminalExons (site *Acceptor, long nAcceptors, 
+                         site *Stop, long nStops,
+                         long LengthSequence,
+                         exonGFF* Exon,
+                         long cutPoint)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Every list of signals is sorted by position due to the signal prediction
+process. For every acceptor codon there are three possible exons to build
+depending on the corresponding stop in frame exists. The CutPoint value
+is necessary to keep the order between the set of exons predicted on one
+fragment and the set predicted on the next one. The output list of exons is
+sorted by Acceptor site position.
+</font>
+</div>
+</td>
+</tr></tbody></table>
+
+<br></p>
+
+[Back to top](#top)
+</details>
+<details close>
+<summary>Code</summary>
+
+```
+/*************************************************************************
+*                                                                        *
+*   Module: BuildTerminalExons                                           *
+*                                                                        *
+*   From acceptor sites and stop codons, to build initial exons          *
+*                                                                        *
+*   This file is part of the geneid 1.4 distribution                     *
+*                                                                        *
+*     Copyright (C) 2006 - Enrique BLANCO GARCIA                         *
+*                          Roderic GUIGO SERRA                           *
+*                          Tyler   ALIOTO                                * 
+*                                                                        *
+*  This program is free software; you can redistribute it and/or modify  *
+*  it under the terms of the GNU General Public License as published by  *
+*  the Free Software Foundation; either version 2 of the License, or     *
+*  (at your option) any later version.                                   *
+*                                                                        *
+*  This program is distributed in the hope that it will be useful,       *
+*  but WITHOUT ANY WARRANTY; without even the implied warranty of        *
+*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
+*  GNU General Public License for more details.                          *
+*                                                                        *
+*  You should have received a copy of the GNU General Public License     *
+*  along with this program; if not, write to the Free Software           * 
+*  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.             *
+*************************************************************************/
+
+/*  $Id: BuildTerminalExons.c,v 1.9 2011-01-13 11:06:16 talioto Exp $  */
+
+#include "geneid.h"
+
+/* Maximum allowed number of generic exons (divided by RTERMI) */
+/* Sequence is used to save information to prevent Stop codons in frame */
+/* extern long NUMEXONS; */
+extern long MAXBACKUPSITES;
+
+long BuildTerminalExons (site *Acceptor, long nAcceptors, 
+                         site *Stop, long nStops,
+                         long LengthSequence,
+                         long cutPoint,
+						 char* ExonType,
+						 char* Sequence,
+						 exonGFF* Exon, long nexons)
+{
+  int Frame[FRAMES];
+  long i, f, j, js;
+/*   char mess[MAXSTRING]; */
+  /* Final number of predicted terminal exons */
+  long nExon;
+  
+  /* Maximum allowed number of predicted initial exons per fragment */
+  long HowMany;
+  
+  
+  /* Main loop: forall Acceptor, first Stop in every Frame defines an exon */
+  /* There are therefore, 3 terminal exons starting by this Acceptor */
+  HowMany = (MAXBACKUPSITES)? (long)(nexons/RTERMI): nexons;
+  
+  for (i=0, j=0, js=0, nExon=0;
+       (i<nAcceptors) && (nExon<HowMany);
+       i++)
+    {
+      /* Open the 3 frames for current Acceptor */
+      for (f=0;f<FRAMES;f++)
+		Frame[f]=1;
+	  
+      /* Skip previous Stops to current Acceptor */
+      while (((Stop+j)->Position+1 < (Acceptor+i)->Position) && (j < nStops))
+		j++;
+	  
+      /* Save counter j for the next iteration */
+      js=j;
+      
+      /* Use current Stops if its frame is still opened */
+      while ((Frame[0]==1 || Frame[1]==1 || Frame[2]==1)
+			 && (js < nStops)
+			 && (nExon<HowMany))
+		{
+		  if (Frame[f=((Stop+js)->Position - (Acceptor+i)->Position + 1) % 3])
+			{
+			  /* Save the new exon for the current couple (Acceptor,Stop) */
+			  /* CutPoint: to preserve sorted exons between fragments */
+			  if ((Stop+js)->Position >= (Acceptor+i)->Position 
+			      &&(Stop+js)->Position >= cutPoint
+			      )
+				{
+				  
+				  (Exon+nExon)->Acceptor=(Acceptor+i);
+				  (Exon+nExon)->Donor=(Stop+js);
+				  (Exon+nExon)->Frame = f;
+				  (Exon+nExon)->Remainder = 0; 
+				  /* Assign Type according to acceptor subtype */
+				  strcpy((Exon+nExon)->Type,ExonType);
+				  strcpy((Exon+nExon)->Group,NOGROUP);
+				  (Exon+nExon)->evidence = 0;
+
+				  /* Store info about frame and remainder nucleotides to avoid building stops in frame */
+				  ComputeStopInfo((Exon+nExon),Sequence);
+				  nExon++;
+				}
+			  /* Close this frame */
+			  Frame[f]=0;
+			} 
+		  js++;
+		} /* next stop */     
+    } /* next acceptor */   
+  
+  if (nExon >= HowMany)
+	printError("Too many terminal exons: decrease RTERMI parameter");
+  
+  return(nExon);
+}
+```
+
+<br></p>
+[Back to top](#top)
+</details>
+[Back to top](#top)
+</details>
+
+---
+
+<details close>
+<summary>CookingGenes.c</summary>
+<br>
+<details close>
+<summary>Description</summary>
+<p>
+<table width="700" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+Terminal exon construction: terminal exons are DNA regions beginning
+in one acceptor site (AG) and finishing in a stop codon in frame
+(TGA/TAG/TAA), not including any other previous stop codon in frame.
+</font>
+</div>
+</td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>long BuildTerminalExons (site *Acceptor, long nAcceptors, 
+                         site *Stop, long nStops,
+                         long LengthSequence,
+                         exonGFF* Exon,
+                         long cutPoint)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Every list of signals is sorted by position due to the signal prediction
+process. For every acceptor codon there are three possible exons to build
+depending on the corresponding stop in frame exists. The CutPoint value
+is necessary to keep the order between the set of exons predicted on one
+fragment and the set predicted on the next one. The output list of exons is
+sorted by Acceptor site position.
+</font>
+</div>
+</td>
+</tr></tbody></table>
+
+<br></p>
+
+[Back to top](#top)
 
 </details>
 <details close>
 <summary>Code</summary>
 
 ```
+/*************************************************************************
+*                                                                        *
+*   Module: CookingGenes                                                 *
+*                                                                        *
+*   Processing best gene to print by using the selected format           *
+*                                                                        *
+*   This file is part of the geneid 1.4 distribution                     *
+*                                                                        *
+*     Copyright (C) 2006 - Enrique BLANCO GARCIA                         *
+*                          Roderic GUIGO SERRA                           *
+*                          Tyler   ALIOTO                                * 
+*                                                                        *
+*  This program is free software; you can redistribute it and/or modify  *
+*  it under the terms of the GNU General Public License as published by  *
+*  the Free Software Foundation; either version 2 of the License, or     *
+*  (at your option) any later version.                                   *
+*                                                                        *
+*  This program is distributed in the hope that it will be useful,       *
+*  but WITHOUT ANY WARRANTY; without even the implied warranty of        *
+*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
+*  GNU General Public License for more details.                          *
+*                                                                        *
+*  You should have received a copy of the GNU General Public License     *
+*  along with this program; if not, write to the Free Software           * 
+*  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.             *
+*************************************************************************/
 
+/*  $Id: CookingGenes.c,v 1.31 2011-01-13 11:06:16 talioto Exp $  */
+
+#include "geneid.h"
+
+extern int X10;
+extern int GFF;
+extern int GFF3;
+extern int XML;
+extern int cDNA;
+extern int PSEQ;
+extern int tDNA;
+extern int PRINTINT;
+
+/* Local data structure to record stats about every gene */
+typedef struct s_gene
+{
+  long nexons;
+  long nintrons;
+  long nutrs;
+  long ncds;
+  long nfeats;
+  float score;
+  exonGFF *start;
+  exonGFF *end;
+} gene;
+
+/* Printing a protein/DNA sequence (fasta format) */
+void printProt(char* Name,
+               long ngen,
+               char* prot,
+               long nAA,
+               int mode,
+	       char* GenePrefix)
+{
+  long j;
+  char header[MAXLINE];
+  
+  /* 1. Print the header(geneid format): protein or genomic sequence */
+  if (GFF3){
+    if (mode == PROT){
+      sprintf(header,"\n>%s_predicted_protein_%s%s_%ld\n",
+	      VERSION,
+	      GenePrefix,
+	      Name,
+	      ngen);
+    }else{
+      
+      if (mode == cDNA){
+	sprintf(header,"\n>%s_predicted_CDS_%s%s_%ld\n",
+	      VERSION,
+	      GenePrefix,
+	      Name,
+	      ngen);
+      }else{
+	sprintf(header,"\n>%s_predicted_transcript_%s%s_%ld\n",
+	      VERSION,
+	      GenePrefix,
+	      Name,
+	      ngen);
+      }
+    }
+
+  } else {
+      if (mode == PROT){
+	sprintf(header,"\n>%s%s_%ld|%s_predicted_protein_%ld|%ld_AA\n",
+	      GenePrefix,
+	      Name,
+	      ngen,
+	      VERSION,
+	      ngen,
+	      nAA);
+      }else{
+	if (mode == cDNA){
+	sprintf(header,"\n>%s%s_%ld|%s_predicted_cDNA_%ld|%ld_NN\n",
+	      GenePrefix,
+	      Name,
+	      ngen,
+	      VERSION,
+	      ngen,
+	      nAA);
+	}else{
+	  sprintf(header,"\n>%s%s_%ld|%s_predicted_transcript_%ld|%ld_NN\n",
+	      GenePrefix,
+	      Name,
+	      ngen,
+	      VERSION,
+	      ngen,
+	      nAA);
+	}
+      }
+  }
+  /* Header left out in XML format */
+  if (!XML)
+    printf("%s",header);
+  else
+    printf("\t");
+  
+  /* 2. Print the input sequence */
+  for(j=0; j < strlen(prot); j++)
+    {
+      printf("%c",prot[j]);
+      if (!((j+1) % FASTALINE))
+	{
+	  printf("\n");
+	  if (XML)
+            printf("\t");
+	}
+    }
+  printf("\n");
+  
+  /* One while line between 2 genes */
+  if (!GFF3 && !XML && (mode == PROT))
+    printf("\n");  	
+}
+
+/* Returns signal types and profiles according to the type of input exon */
+void selectFeatures(char* exonType,
+                    char exonStrand,
+                    profile** p1,
+                    profile** p2,
+                    int* type1,
+                    int* type2,
+                    int* strand,
+                    gparam* gp)
+{
+  if (exonStrand == '+')
+    {
+      *strand = FORWARD;
+      if (!strcmp(exonType,sFIRST))
+	{
+	  *type1 = STA;
+	  *type2 = DON;
+	  *p1 = gp->StartProfile;
+	  *p2 = gp->DonorProfile;
+	}
+      if (!strcmp(exonType,sINTERNAL))
+	{
+	  *type1 = ACC;
+	  *type2 = DON;
+	  *p1 = gp->AcceptorProfile;
+	  *p2 = gp->DonorProfile;    
+	}
+      if (!strcmp(exonType,sZEROLENGTH))
+	{
+	  *type1 = ACC;
+	  *type2 = DON;
+	  *p1 = gp->AcceptorProfile;
+	  *p2 = gp->DonorProfile;    
+	}
+      if (!strcmp(exonType,sTERMINAL))
+	{
+	  *type1 = ACC;
+	  *type2 = STO;
+	  *p1 = gp->AcceptorProfile;
+	  *p2 = gp->StopProfile;    
+	}
+      if (!strcmp(exonType,sSINGLE))
+	{
+	  *type1 = STA;
+	  *type2 = STO;
+	  *p1 = gp->StartProfile;
+	  *p2 = gp->StopProfile;    
+	}
+      if (!strcmp(exonType,sINTRON))
+	{
+	  *type1 = ACC;
+	  *type2 = DON;
+	  *p1 = gp->AcceptorProfile;
+	  *p2 = gp->DonorProfile;		      
+	}
+      if (!strcmp(exonType,sUTRINTRON))
+	{
+	  *type1 = ACC;
+	  *type2 = DON;
+	  *p1 = gp->AcceptorProfile;
+	  *p2 = gp->DonorProfile;		      
+	}
+      if (!strcmp(exonType,sUTR5INTRON))
+	{
+	  *type1 = ACC;
+	  *type2 = DON;
+	  *p1 = gp->AcceptorProfile;
+	  *p2 = gp->DonorProfile;		      
+	}
+      if (!strcmp(exonType,sUTR3INTRON))
+	{
+	  *type1 = ACC;
+	  *type2 = DON;
+	  *p1 = gp->AcceptorProfile;
+	  *p2 = gp->DonorProfile;		      
+	}
+      if (!strcmp(exonType,sUTRFIRST))
+	{
+	  *type1 = TSS;
+	  *type2 = DON;
+	  *p1 = gp->StartProfile;
+	  *p2 = gp->DonorProfile;		      
+	}
+      if (!strcmp(exonType,sUTRFIRSTHALF))
+	{
+	  *type1 = TSS;
+	  *type2 = STA;
+	  *p1 = gp->StartProfile;
+	  *p2 = gp->StartProfile;		      
+	}
+      if (!strcmp(exonType,sUTRINTERNAL))
+	{
+	  *type1 = ACC;
+	  *type2 = DON;
+	  *p1 = gp->AcceptorProfile;
+	  *p2 = gp->DonorProfile;		      
+	}
+      if (!strcmp(exonType,sUTR5INTERNALHALF))
+	{
+	  *type1 = ACC;
+	  *type2 = STA;
+	  *p1 = gp->AcceptorProfile;
+	  *p2 = gp->StartProfile;		      
+	}
+      if (!strcmp(exonType,sUTR3INTERNALHALF))
+	{
+	  *type1 = STO;
+	  *type2 = DON;
+	  *p1 = gp->StopProfile;
+	  *p2 = gp->DonorProfile;		      
+	}
+      if (!strcmp(exonType,sUTRTERMINAL))
+	{
+	  *type1 = ACC;
+	  *type2 = TES;
+	  *p1 = gp->AcceptorProfile;
+	  *p2 = gp->StopProfile;		      
+	}
+      if (!strcmp(exonType,sUTRTERMINALHALF))
+	{
+	  *type1 = STO;
+	  *type2 = TES;
+	  *p1 = gp->StopProfile;
+	  *p2 = gp->StopProfile;		      
+	}
+    }
+  /* Reverse strand */
+  else
+    {
+      *strand = REVERSE;
+      if (!strcmp(exonType,sFIRST))
+	{
+	  *type2 = STA;
+	  *type1 = DON;
+	  *p2 = gp->StartProfile;
+	  *p1 = gp->DonorProfile;    
+	}
+      if (!strcmp(exonType,sINTERNAL))
+	{
+	  *type2 = ACC;
+	  *type1 = DON;
+	  *p2 = gp->AcceptorProfile;
+	  *p1 = gp->DonorProfile;    
+	}
+      if (!strcmp(exonType,sZEROLENGTH))
+	{
+	  *type2 = ACC;
+	  *type1 = DON;
+	  *p2 = gp->AcceptorProfile;
+	  *p1 = gp->DonorProfile;    
+	}
+      if (!strcmp(exonType,sINTRON))
+	{
+	  *type2 = ACC;
+	  *type1 = DON;
+	  *p2 = gp->AcceptorProfile;
+	  *p1 = gp->DonorProfile;
+	}
+      if (!strcmp(exonType,sUTRINTRON))
+	{
+	  *type2 = ACC;
+	  *type1 = DON;
+	  *p2 = gp->AcceptorProfile;
+	  *p1 = gp->DonorProfile;
+	}
+      if (!strcmp(exonType,sUTR5INTRON))
+	{
+	  *type2 = ACC;
+	  *type1 = DON;
+	  *p2 = gp->AcceptorProfile;
+	  *p1 = gp->DonorProfile;
+	}
+      if (!strcmp(exonType,sUTR3INTRON))
+	{
+	  *type2 = ACC;
+	  *type1 = DON;
+	  *p2 = gp->AcceptorProfile;
+	  *p1 = gp->DonorProfile;
+	}
+      if (!strcmp(exonType,sTERMINAL))
+	{
+	  *type2 = ACC;
+	  *type1 = STO;
+	  *p2 = gp->AcceptorProfile;
+	  *p1 = gp->StopProfile;    
+	}
+      if (!strcmp(exonType,sSINGLE))
+	{
+	  *type2 = STA;
+	  *type1 = STO;
+	  *p2 = gp->StartProfile;
+	  *p1 = gp->StopProfile;    
+	}
+       if (!strcmp(exonType,sUTRFIRST))
+	{
+	  *type2 = TSS;
+	  *type1 = DON;
+	  *p2 = gp->StartProfile;
+	  *p1 = gp->DonorProfile;		      
+	}
+      if (!strcmp(exonType,sUTRFIRSTHALF))
+	{
+	  *type2 = TSS;
+	  *type1 = STA;
+	  *p2 = gp->StartProfile;
+	  *p1 = gp->StartProfile;		      
+	}
+      if (!strcmp(exonType,sUTRINTERNAL))
+	{
+	  *type2 = ACC;
+	  *type1 = DON;
+	  *p2 = gp->AcceptorProfile;
+	  *p1 = gp->DonorProfile;		      
+	}
+      if (!strcmp(exonType,sUTR5INTERNALHALF))
+	{
+	  *type2 = ACC;
+	  *type1 = STA;
+	  *p2 = gp->AcceptorProfile;
+	  *p1 = gp->StartProfile;		      
+	}
+      if (!strcmp(exonType,sUTR3INTERNALHALF))
+	{
+	  *type2 = STO;
+	  *type1 = DON;
+	  *p2 = gp->StopProfile;
+	  *p1 = gp->DonorProfile;		      
+	}
+      if (!strcmp(exonType,sUTRTERMINAL))
+	{
+	  *type2 = ACC;
+	  *type1 = TES;
+	  *p2 = gp->AcceptorProfile;
+	  *p1 = gp->StopProfile;		      
+	}
+      if (!strcmp(exonType,sUTRTERMINALHALF))
+	{
+	  *type2 = STO;
+	  *type1 = TES;
+	  *p2 = gp->StopProfile;
+	  *p1 = gp->StopProfile;		      
+	}
+    }
+}
+
+/* Processing of genes to make pretty printing afterwards */
+/* artScore is the value that must be substracted from total score (forced evidences) */
+long CookingInfo(exonGFF* eorig,
+                 gene info[],
+                 double* artScore)
+{
+  /* Identifier of current gene */
+  long igen;
+  int stop,stop1,stop2,currentIsUTR;
+  exonGFF* e;
+/*   char mess[MAXSTRING]; */
+  /* Reset counters into the gene information structure */
+  currentIsUTR=0;
+  *artScore = 0.0;
+  e = eorig;
+  for(igen=0; igen < MAXGENE; igen++)
+    {
+      info[igen].nexons = 0;
+      info[igen].nutrs = 0;
+      info[igen].ncds = 0;
+      info[igen].nintrons = 0;
+      info[igen].nfeats = 0;
+      info[igen].score = 0.0;
+    }
+  
+  /* Pointer jumping back travelling across exons of multiple genes */
+  /* starting from the last exon of the last gene (bottom-up) */
+  igen = 0;
+  stop = (e->Strand == '*');
+  while (!stop)
+    {
+      /* A. Skip BEGIN/END features */
+      if (!strcmp(e->Type,sEND) || !strcmp(e->Type,sBEGIN))
+	{
+	  /* Skip this feature: substract the score from the total score */
+	  *artScore = *artScore + MAXSCORE;
+
+	  /* JUMP! */
+	  e = (e-> PreviousExon);
+	  stop = (e->Strand == '*');
+	}
+      else
+	{	    
+	  /* C. Reverse Genes: (BOTTOM) First->Internal->...->Terminal (TOP) */
+	  if (e->Strand == '-')
+	    {	
+	      info[igen].start = e;
+	      info[igen].end = e;
+	      info[igen].nfeats++;
+	      if (strcmp(e->Type,sINTRON)
+		  && strcmp(e->Type,sUTRINTRON)
+		  && strcmp(e->Type,sUTR5INTRON)
+		  && strcmp(e->Type,sUTR3INTRON)
+		  && strcmp(e->Type,sUTRFIRSTHALF)
+		  && strcmp(e->Type,sUTR5INTERNALHALF)
+		  && strcmp(e->Type,sUTR3INTERNALHALF)
+		  && strcmp(e->Type,sUTRTERMINALHALF)){
+		info[igen].nexons++;
+	      }
+	      if (strcmp(e->Type,sINTRON)
+		  && strcmp(e->Type,sUTRINTRON)
+		  && strcmp(e->Type,sUTR5INTRON)
+		  && strcmp(e->Type,sUTR3INTRON)
+		  && strcmp(e->Type,sFIRST)
+		  && strcmp(e->Type,sINTERNAL)
+		  && strcmp(e->Type,sTERMINAL)
+		  && strcmp(e->Type,sSINGLE)){
+		info[igen].nutrs++;
+	      }
+
+	      if (!strcmp(e->Type,sFIRST)
+		  || !strcmp(e->Type,sINTERNAL)
+		  || !strcmp(e->Type,sTERMINAL)
+		  || !strcmp(e->Type,sSINGLE)
+		  ){
+		info[igen].ncds++;
+	      }
+	      /* Evidences (annotations) not added if infinitum score */
+	      if (e->Score==MAXSCORE)
+		*artScore = *artScore + MAXSCORE;
+	      else
+		info[igen].score += e->Score;
+	
+	      /* if(!strcmp(e->Type,sUTRFIRSTHALF)||!strcmp(e->Type,sUTR5INTERNALHALF)){ */
+		if(!strcmp(e->Type,sUTRFIRSTHALF)||!strcmp(e->Type,sUTR5INTERNALHALF)||!strcmp(e->Type,sUTRFIRST)){
+		currentIsUTR = 1;
+				    
+	      }else{
+		currentIsUTR = 0;
+	      } 			  
+	      /* JUMP! */
+	      e = (e-> PreviousExon);       
+	      /* stop means end of processing */
+	      stop = (e->Strand == '*');
+	      /* stop1 means change of gene: new gene found */
+	      stop1 = ((!strcmp(e->Type,sFIRST)&&!currentIsUTR) ||
+		       (!strcmp(e->Type,sSINGLE)&&!currentIsUTR) || 
+		       (!strcmp(e->Type,sUTR5INTERNALHALF)&&!currentIsUTR) || 
+		       !strcmp(e->Type,sPROMOTER) || 
+		       !strcmp(e->Type,sBEGIN) ||
+		       !strcmp(e->Type,sUTRFIRST) ||
+		       !strcmp(e->Type,sUTRFIRSTHALF) ||
+		       !strcmp(e->Type,sBEGIN) ||
+		       e->Strand == '+');
+	      while( !stop && !stop1 )
+				    
+		{  
+		  info[igen].nfeats++;
+		  if (strcmp(e->Type,sINTRON)
+		      && strcmp(e->Type,sUTRINTRON)
+		      && strcmp(e->Type,sUTR5INTRON)
+		      && strcmp(e->Type,sUTR3INTRON)
+		      && strcmp(e->Type,sUTRFIRSTHALF)
+		      && strcmp(e->Type,sUTR5INTERNALHALF)
+		      && strcmp(e->Type,sUTR3INTERNALHALF)
+		      && strcmp(e->Type,sUTRTERMINALHALF)){
+		    info[igen].nexons++;
+		  }
+		  if (strcmp(e->Type,sINTRON)
+		      && strcmp(e->Type,sUTRINTRON)
+		      && strcmp(e->Type,sUTR5INTRON)
+		      && strcmp(e->Type,sUTR3INTRON)
+		      && strcmp(e->Type,sFIRST)
+		      && strcmp(e->Type,sINTERNAL)
+		      && strcmp(e->Type,sTERMINAL)
+		      && strcmp(e->Type,sSINGLE)){
+		    info[igen].nutrs++;
+		  }
+		  if (!strcmp(e->Type,sFIRST)
+		      || !strcmp(e->Type,sINTERNAL)
+		      || !strcmp(e->Type,sTERMINAL)
+		      || !strcmp(e->Type,sSINGLE)
+		      ){
+		    info[igen].ncds++;
+		  }
+		  /* Evidences (annotations) not summed if infinite score */
+		  if (e->Score==MAXSCORE)
+		    *artScore = *artScore + MAXSCORE;
+		  else
+		    info[igen].score += e->Score;
+		  info[igen].end = e;
+		  if(!strcmp(e->Type,sUTRFIRSTHALF)||!strcmp(e->Type,sUTR5INTERNALHALF)||!strcmp(e->Type,sUTRFIRST)){
+		/*if(!strcmp(e->Type,sUTRFIRSTHALF)||!strcmp(e->Type,sUTR5INTERNALHALF)){*/
+		    currentIsUTR = 1;
+				    
+		  }else{
+		    currentIsUTR = 0;
+		  }			  
+		  /* JUMP loop! */
+		  e = (e-> PreviousExon);
+		  stop = (e->Strand == '*');
+		  stop1 = ((!strcmp(e->Type,sFIRST)&&!currentIsUTR) ||  
+			   (!strcmp(e->Type,sSINGLE)&&!currentIsUTR) ||
+			   !strcmp(e->Type,sPROMOTER) || 
+			   !strcmp(e->Type,sBEGIN) ||
+			   !strcmp(e->Type,sUTRFIRST) ||
+			   !strcmp(e->Type,sUTRFIRSTHALF) || 
+			   e->Strand == '+'); 
+					  
+		  
+		} 
+	    }
+	  else
+	    {
+	      /* D. Forward Genes: (BOTTOM) Terminal->Internal->...->First (TOP) */
+	      if (e->Strand == '+')
+		{
+		  info[igen].start = e;
+		  info[igen].end = e;
+		  info[igen].nfeats++;
+		  if (strcmp(e->Type,sINTRON)
+		      && strcmp(e->Type,sUTRINTRON)
+		      && strcmp(e->Type,sUTR5INTRON)
+		      && strcmp(e->Type,sUTR3INTRON)
+		      && strcmp(e->Type,sUTRFIRSTHALF)
+		      && strcmp(e->Type,sUTR5INTERNALHALF)
+		      && strcmp(e->Type,sUTR3INTERNALHALF)
+		      && strcmp(e->Type,sUTRTERMINALHALF)){
+		    info[igen].nexons++;
+		  }
+		  if (strcmp(e->Type,sINTRON)
+		      && strcmp(e->Type,sUTRINTRON)
+		      && strcmp(e->Type,sUTR5INTRON)
+		      && strcmp(e->Type,sUTR3INTRON)
+		      && strcmp(e->Type,sFIRST)
+		      && strcmp(e->Type,sINTERNAL)
+		      && strcmp(e->Type,sTERMINAL)
+		      && strcmp(e->Type,sSINGLE)){
+		    info[igen].nutrs++;
+		  }
+		  if (!strcmp(e->Type,sFIRST)
+		      || !strcmp(e->Type,sINTERNAL)
+		      || !strcmp(e->Type,sTERMINAL)
+		      || !strcmp(e->Type,sSINGLE)
+		      ){
+		    info[igen].ncds++;
+		  }
+		  if (e->Score==MAXSCORE)
+		    *artScore = *artScore + MAXSCORE;
+		  else
+		    info[igen].score += e->Score;
+			
+		  if(!strcmp(e->Type,sUTRTERMINALHALF)||!strcmp(e->Type,sUTR3INTERNALHALF)){
+		    currentIsUTR = 1;
+				    
+		  }else{
+		    currentIsUTR = 0;
+		  }
+		  /* JUMP */
+		  e = (e-> PreviousExon);  
+		  stop = (e->Strand == '*');
+		  /* stop2 means change of gene */
+		  stop2 = ((!strcmp(e->Type,sTERMINAL)&&!currentIsUTR) ||  
+			   (!strcmp(e->Type,sSINGLE)&&!currentIsUTR) ||
+			   !strcmp(e->Type,sPROMOTER) ||
+			   !strcmp(e->Type,sBEGIN) ||
+			   !strcmp(e->Type,sUTRTERMINAL) ||
+			   !strcmp(e->Type,sUTRTERMINALHALF) ||
+			   e->Strand == '-'); 
+		
+		
+		  while( !stop && !stop2 )
+		    { 
+		      info[igen].nfeats++;
+		      if (strcmp(e->Type,sINTRON)
+			  && strcmp(e->Type,sUTRINTRON)
+			  && strcmp(e->Type,sUTR5INTRON)
+			  && strcmp(e->Type,sUTR3INTRON)
+			  && strcmp(e->Type,sUTRFIRSTHALF)
+			  && strcmp(e->Type,sUTR5INTERNALHALF)
+			  && strcmp(e->Type,sUTR3INTERNALHALF)
+			  && strcmp(e->Type,sUTRTERMINALHALF)){
+			info[igen].nexons++;
+		      }
+		      if (strcmp(e->Type,sINTRON)
+			  && strcmp(e->Type,sUTRINTRON)
+			  && strcmp(e->Type,sUTR5INTRON)
+			  && strcmp(e->Type,sUTR3INTRON)
+			  && strcmp(e->Type,sFIRST)
+			  && strcmp(e->Type,sINTERNAL)
+			  && strcmp(e->Type,sTERMINAL)
+			  && strcmp(e->Type,sSINGLE)){
+			info[igen].nutrs++;
+		      }
+		      if (!strcmp(e->Type,sFIRST)
+			  || !strcmp(e->Type,sINTERNAL)
+			  || !strcmp(e->Type,sTERMINAL)
+			  || !strcmp(e->Type,sSINGLE)
+			  ){
+			info[igen].ncds++;
+		      }
+		      /* Evidences (annotations) not added if infinitum score */
+		      if (e->Score==MAXSCORE)
+			*artScore = *artScore + MAXSCORE;
+		      else
+			info[igen].score += e->Score;
+		      info[igen].end = e;
+		      if(!strcmp(e->Type,sUTRTERMINALHALF)||!strcmp(e->Type,sUTR3INTERNALHALF)){
+			currentIsUTR = 1;
+				    
+		      }else{
+			currentIsUTR = 0;
+		      }				
+		      /* JUMP loop! */
+		      e = (e-> PreviousExon);
+		      stop = (e->Strand == '*');
+		      stop2 = ((!strcmp(e->Type,sTERMINAL)&&!currentIsUTR) ||
+			       (!strcmp(e->Type,sSINGLE)&&!currentIsUTR) ||
+			       !strcmp(e->Type,sPROMOTER) || 
+			       !strcmp(e->Type,sBEGIN) ||
+			       !strcmp(e->Type,sUTRTERMINAL) ||
+			       !strcmp(e->Type,sUTRTERMINALHALF) ||
+			       e->Strand == '-'); 
+		    }	
+		}
+	    }
+	  info[igen].nintrons =  info[igen].nexons - 1;
+	  igen++;
+	} 
+    }
+  
+  return (igen);
+}
+
+/* Print a gene according to formatted output selected and info structure */
+/* taa[exon][0] means first amino acid id. and taa[exon][1] means last one */
+void PrintGene(exonGFF* start,
+               exonGFF* end,
+               exonGFF* last,
+               char Name[],
+               char* s,
+               gparam* gp,
+               dict* dAA,
+               long igen,
+               long nAA,
+               int** tAA,
+               long cexons,
+	       long cintrons,
+	       long ccds,
+	       long cutrs,
+	       long cfeats,
+	       gene* info, long geneindex,
+	       char* GenePrefix)
+{
+  exonGFF* eaux;
+  profile* p1;
+  profile* p2;
+  int type1;
+  int type2;
+  int strand;
+  int intronnum = 0;
+  int exonnum = 1;
+  int cdsnum = 1;
+  int utrnum = 1;
+  int featnum =0;
+/*   char mess[MAXSTRING]; */
+/*  if (start != end){ */
+   eaux = start->PreviousExon;
+/*    if (((!strcmp(start->Type,sTERMINAL)||!strcmp(start->Type,sSINGLE))&&(!strcmp(last->Type,sUTR3INTERNALHALF)||!strcmp(last->Type,sUTRTERMINALHALF)))){ */
+/*      sprintf(mess,"cexons: %ld",cexons);printMess(mess);  */
+/*    } */
+   if (strcmp(start->Type,sINTRON)
+      && strcmp(start->Type,sUTRINTRON)
+      && strcmp(start->Type,sUTR5INTRON)
+      && strcmp(start->Type,sUTR3INTRON)
+
+      &&!((!strcmp(start->Type,sUTRFIRSTHALF)||!strcmp(start->Type,sUTR5INTERNALHALF))&&(!strcmp(last->Type,sFIRST)||!strcmp(last->Type,sSINGLE)))
+      &&!((!strcmp(start->Type,sTERMINAL)||!strcmp(start->Type,sSINGLE))&&(!strcmp(last->Type,sUTR3INTERNALHALF)||!strcmp(last->Type,sUTRTERMINALHALF)))
+       &&!((!strcmp(last->Type,sUTRFIRSTHALF)||!strcmp(last->Type,sUTR5INTERNALHALF))&&(!strcmp(start->Type,sFIRST)||!strcmp(start->Type,sSINGLE)))
+       &&!((!strcmp(last->Type,sTERMINAL)||!strcmp(last->Type,sSINGLE))&&(!strcmp(start->Type,sUTR3INTERNALHALF)||!strcmp(start->Type,sUTRTERMINALHALF)))
+      
+       ){
+    cexons++;
+		      
+  }	      
+/*  }else{ */
+
+/*  } */
+  
+  if (strcmp(start->Type,sINTRON)
+      && strcmp(start->Type,sUTRINTRON)
+      && strcmp(start->Type,sUTR5INTRON)
+      && strcmp(start->Type,sUTR3INTRON)
+      && strcmp(start->Type,sFIRST)
+      && strcmp(start->Type,sINTERNAL)
+      && strcmp(start->Type,sTERMINAL)
+      && strcmp(start->Type,sSINGLE)){
+    cutrs++;
+  }else{
+    if (strcmp(start->Type,sINTRON)
+	&& strcmp(start->Type,sUTRINTRON)
+	&& strcmp(start->Type,sUTR5INTRON)
+	&& strcmp(start->Type,sUTR3INTRON)){
+      ccds++;
+    }
+  }
+  cfeats++;
+/* a. Recursive case */
+  if (start != end)
+    {
+      eaux = start->PreviousExon;
+      /*	if (PRINTINT && strcmp(start->Type,sINTRON) && strcmp(start->Type,sUTRINTRON) && strcmp(start->Type,sUTR5INTRON)&& strcmp(start->Type,sUTR3INTRON)&&*/
+	if (strcmp(start->Type,sINTRON) && strcmp(start->Type,sUTRINTRON) && strcmp(start->Type,sUTR5INTRON)&& strcmp(start->Type,sUTR3INTRON)&&
+	  !(
+	    ((start->Strand == '-')&& (!strcmp(start->Type,sUTRFIRSTHALF)||!strcmp(start->Type,sUTR5INTERNALHALF))&&(!strcmp(eaux->Type,sFIRST)||!strcmp(eaux->Type,sSINGLE)))||
+	    ((start->Strand == '+')&& (!strcmp(eaux->Type,sUTRFIRSTHALF)||!strcmp(eaux->Type,sUTR5INTERNALHALF))&&(!strcmp(start->Type,sFIRST)||!strcmp(start->Type,sSINGLE)))||
+	    ((start->Strand == '-')&& (!strcmp(start->Type,sTERMINAL)||!strcmp(start->Type,sSINGLE))&&(!strcmp(eaux->Type,sUTR3INTERNALHALF)||!strcmp(eaux->Type,sUTRTERMINALHALF)))||
+	    ((start->Strand == '+')&& (!strcmp(eaux->Type,sTERMINAL)||!strcmp(eaux->Type,sSINGLE))&&(!strcmp(start->Type,sUTR3INTERNALHALF)||!strcmp(start->Type,sUTRTERMINALHALF)))
+	    )
+	  ){
+	cintrons++;
+      }
+      /* a.1. Recursive call to print before the rest of the gene */
+	/*cexons = cintrons; +(cfeats - (ccds +cutrs)) + 1;*/
+      PrintGene(eaux,end,start,Name,s,gp,dAA,igen,nAA,tAA,cexons,cintrons,ccds,cutrs,cfeats,info,geneindex,GenePrefix);
+/*       cexons = cintrons+(cfeats - ccds -cutrs) + 1; */
+      if (strcmp(start->Type,sINTRON)&&strcmp(start->Type,sUTRINTRON)&&strcmp(start->Type,sUTR5INTRON)&&strcmp(start->Type,sUTR3INTRON)){
+	/* a.2. printing this exon: XML, extend, gff or geneid format */      
+	if (XML)
+	  {
+	    selectFeatures(start->Type,start->Strand,
+			   &p1,&p2,&type1,&type2,&strand,gp);
+	    if (!strcmp(end->Type,sFIRST)||!strcmp(start->Type,sINTERNAL)||!strcmp(start->Type,sTERMINAL)||!strcmp(start->Type,sSINGLE)){
+		cdsnum = (start->Strand == '-')? ccds: info[geneindex].ncds - ccds + 1;
+		PrintXMLExon(start,Name,igen,cdsnum,type1,type2,GenePrefix);
+	    }else{
+		utrnum = (start->Strand == '-')? cutrs: info[geneindex].nutrs - cutrs + 1;
+		PrintXMLExon(start,Name,igen,utrnum,type1,type2,GenePrefix);
+	    }
+	  }
+	else 
+	  if (X10)
+	    {
+	      /* Print both sites of exon Start */
+	      selectFeatures(start->Type,start->Strand,
+			     &p1,&p2,&type1,&type2,&strand,gp);
+	      PrintSite(start->Acceptor,type1,Name,strand,s,p1);
+	      if (!strcmp(start->Type,sFIRST)||!strcmp(start->Type,sINTERNAL)||!strcmp(start->Type,sTERMINAL)||!strcmp(start->Type,sSINGLE)){
+		cdsnum = (start->Strand == '-')? ccds: info[geneindex].ncds - ccds + 1;
+		PrintGCDS(start,Name,s,dAA,igen,tAA[cfeats - COFFSET][0],tAA[cfeats - COFFSET][1],nAA,cdsnum,GenePrefix);
+	      }else{
+		utrnum = (start->Strand == '-')? cutrs: info[geneindex].nutrs - cutrs + 1;
+		PrintGUTR(start,Name,s,igen,utrnum,GenePrefix);
+	      }
+	      PrintSite(start->Donor,type2,Name,strand,s,p2);
+	    }
+	  else {	    
+	    /*if (PRINTINT && (strcmp(eaux->Type,sINTRON)&&strcmp(eaux->Type,sUTRINTRON)&&strcmp(eaux->Type,sUTR5INTRON)&&strcmp(eaux->Type,sUTR3INTRON))&&*/
+
+	    if ((strcmp(eaux->Type,sINTRON)&&strcmp(eaux->Type,sUTRINTRON)&&strcmp(eaux->Type,sUTR5INTRON)&&strcmp(eaux->Type,sUTR3INTRON))&&
+		!(
+		 ((start->Strand == '-')&& (!strcmp(start->Type,sUTRFIRSTHALF)||!strcmp(start->Type,sUTR5INTERNALHALF))&&(!strcmp(eaux->Type,sFIRST)||!strcmp(eaux->Type,sSINGLE)))||
+		 ((start->Strand == '+')&& (!strcmp(eaux->Type,sUTRFIRSTHALF)||!strcmp(eaux->Type,sUTR5INTERNALHALF))&&(!strcmp(start->Type,sFIRST)||!strcmp(start->Type,sSINGLE)))||
+		 ((start->Strand == '-')&& (!strcmp(start->Type,sTERMINAL)||!strcmp(start->Type,sSINGLE))&&(!strcmp(eaux->Type,sUTR3INTERNALHALF)||!strcmp(eaux->Type,sUTRTERMINALHALF)))||
+		 ((start->Strand == '+')&& (!strcmp(eaux->Type,sTERMINAL)||!strcmp(eaux->Type,sSINGLE))&&(!strcmp(start->Type,sUTR3INTERNALHALF)||!strcmp(start->Type,sUTRTERMINALHALF)))
+		 )
+		){
+	      intronnum = (start->Strand == '-')? cintrons: info[geneindex].nintrons - cintrons + 1;
+	      if (PRINTINT){PrintGIntron(eaux,start,Name,igen,intronnum,GenePrefix,0,0.0,start->Type);}
+	    }
+	    /*this is for CDS and UTR features*/
+	    if (!strcmp(start->Type,sFIRST)||!strcmp(start->Type,sINTERNAL)||!strcmp(start->Type,sTERMINAL)||!strcmp(start->Type,sSINGLE)){
+	      cdsnum = (start->Strand == '-')? ccds: info[geneindex].ncds - ccds + 1;
+	      PrintGCDS(start,Name,s,dAA,igen,tAA[cfeats - COFFSET][0],tAA[cfeats- COFFSET][1],nAA,cdsnum,GenePrefix);
+	    }else{
+	      utrnum = (start->Strand == '-')? cutrs: info[geneindex].nutrs - cutrs + 1;
+	      PrintGUTR(start,Name,s,igen,utrnum,GenePrefix);
+	    }
+	    if(
+		 ((start->Strand == '-')&& (!strcmp(start->Type,sUTRFIRSTHALF)||!strcmp(start->Type,sUTR5INTERNALHALF))&&(!strcmp(eaux->Type,sFIRST)||!strcmp(eaux->Type,sSINGLE)))||
+		 ((start->Strand == '+')&& (!strcmp(eaux->Type,sUTRFIRSTHALF)||!strcmp(eaux->Type,sUTR5INTERNALHALF))&&(!strcmp(start->Type,sFIRST)||!strcmp(start->Type,sSINGLE)))||
+		 ((start->Strand == '-')&& (!strcmp(start->Type,sTERMINAL)||!strcmp(start->Type,sSINGLE))&&(!strcmp(eaux->Type,sUTR3INTERNALHALF)||!strcmp(eaux->Type,sUTRTERMINALHALF)))||
+		 ((start->Strand == '+')&& (!strcmp(eaux->Type,sTERMINAL)||!strcmp(eaux->Type,sSINGLE))&&(!strcmp(start->Type,sUTR3INTERNALHALF)||!strcmp(start->Type,sUTRTERMINALHALF)))
+	       ){
+	      if (!(((start->Strand == '+')&&(!strcmp(start->Type,sSINGLE))&&(!strcmp(last->Type,sUTR3INTERNALHALF)||!strcmp(last->Type,sUTRTERMINALHALF)))
+		    ||
+		    ((start->Strand == '-')&&(!strcmp(start->Type,sSINGLE))&&(!strcmp(last->Type,sUTR5INTERNALHALF)||!strcmp(last->Type,sUTRFIRSTHALF))))
+		  ){
+		if(((start->Strand == '+')&&(!strcmp(eaux->Type,sSINGLE))&&(eaux!=end)&&(!strcmp(eaux->PreviousExon->Type,sUTRFIRSTHALF)||!strcmp(eaux->PreviousExon->Type,sUTR5INTERNALHALF)))
+		   ||
+		   ((start->Strand == '-')&&(!strcmp(eaux->Type,sSINGLE))&&(eaux!=end)&&(!strcmp(eaux->PreviousExon->Type,sUTRTERMINALHALF)||!strcmp(eaux->PreviousExon->Type,sUTR3INTERNALHALF)))
+		   ){
+		  
+/* 		  sprintf(mess,"cexons: %ld",cexons);printMess(mess); */
+		  exonnum = (start->Strand == '-')? (cexons?cexons:1): info[geneindex].nexons - cexons + 1;
+/* 		  exonnum = intronnum + 1; */
+		  PrintGExon(start,3,Name,igen,exonnum,GenePrefix,0,0.0);
+		}else{
+		  
+/* 		  sprintf(mess,"cexons: %ld",cexons);printMess(mess); */
+		  exonnum = (start->Strand == '-')? (cexons?cexons:1): info[geneindex].nexons - cexons + 1;
+/* 		  exonnum = intronnum + 1; */
+		  PrintGExon(start,2,Name,igen,exonnum,GenePrefix,0,0.0);
+		}
+	      }
+	      
+	    }else{
+	      if(
+		 !(((last->Strand == '-')&& (!strcmp(last->Type,sUTRFIRSTHALF)||!strcmp(last->Type,sUTR5INTERNALHALF))&&(!strcmp(start->Type,sFIRST)||!strcmp(start->Type,sSINGLE)))||
+		 ((last->Strand == '+')&& (!strcmp(start->Type,sUTRFIRSTHALF)||!strcmp(start->Type,sUTR5INTERNALHALF))&&(!strcmp(last->Type,sFIRST)||!strcmp(last->Type,sSINGLE)))||
+		 ((last->Strand == '-')&& (!strcmp(last->Type,sTERMINAL)||!strcmp(last->Type,sSINGLE))&&(!strcmp(start->Type,sUTR3INTERNALHALF)||!strcmp(start->Type,sUTRTERMINALHALF)))||
+		 ((last->Strand == '+')&& (!strcmp(start->Type,sTERMINAL)||!strcmp(start->Type,sSINGLE))&&(!strcmp(last->Type,sUTR3INTERNALHALF)||!strcmp(last->Type,sUTRTERMINALHALF)))
+		 )){
+ 		exonnum = (start->Strand == '-')? (cexons?cexons:1): info[geneindex].nexons - cexons + 1; 
+		/* exonnum = intronnum + 1; */  
+		PrintGExon(start,1,Name,igen,exonnum,GenePrefix,0,0.0);
+	      }
+	    }
+	  }
+      }else{
+	intronnum = (start->Strand == '-')? cintrons: info[geneindex].nintrons - cintrons + 1;  
+	if (PRINTINT){
+	  PrintGIntron(eaux,last,Name,igen,intronnum,GenePrefix,1,start->Score,start->Type);	  
+	}
+      }
+    }
+  else
+    {
+      if (strcmp(start->Type,sINTRON)&&strcmp(start->Type,sUTRINTRON)&&strcmp(start->Type,sUTR5INTRON)&&strcmp(start->Type,sUTR3INTRON)){
+	/* b. Trivial case: not recursive */
+	/* b.1. printing this exon: XML, extend, gff or geneid format */      
+	if (XML)
+	  {
+	    selectFeatures(end->Type,end->Strand,
+			   &p1,&p2,&type1,&type2,&strand,gp);
+	    if (!strcmp(end->Type,sFIRST)||!strcmp(start->Type,sINTERNAL)||!strcmp(start->Type,sTERMINAL)||!strcmp(start->Type,sSINGLE)){
+		cdsnum = (start->Strand == '-')? ccds: info[geneindex].ncds - ccds + 1;
+		PrintXMLExon(end,Name,igen,cdsnum,type1,type2,GenePrefix);
+	    }else{
+		utrnum = (start->Strand == '-')? cutrs: info[geneindex].nutrs - cutrs + 1;
+		PrintXMLExon(end,Name,igen,utrnum,type1,type2,GenePrefix);
+	    }
+	  }
+	else 
+	  if (X10)
+	    {
+	      /* Print both sites of exon End */
+	      selectFeatures(end->Type,end->Strand,
+			     &p1,&p2,&type1,&type2,&strand,gp);
+	      PrintSite(end->Acceptor,type1,Name,strand,s,p1);
+	      if (!strcmp(end->Type,sFIRST)||!strcmp(start->Type,sINTERNAL)||!strcmp(start->Type,sTERMINAL)||!strcmp(start->Type,sSINGLE)){
+		cdsnum = (start->Strand == '-')? ccds: info[geneindex].ncds - ccds + 1;
+		featnum = (start->Strand == '-')? cfeats: info[geneindex].nfeats - cfeats + 1;
+		PrintGCDS(end,Name,s,dAA,igen,tAA[cfeats - COFFSET][0],tAA[cfeats - COFFSET][1],nAA,cdsnum,GenePrefix);
+	      }else{
+		utrnum = (start->Strand == '-')? cutrs: info[geneindex].nutrs - cutrs + 1;
+		PrintGUTR(end,Name,s,igen,utrnum,GenePrefix);
+	      }
+	      PrintSite(end->Donor,type2,Name,strand,s,p2);
+	    }
+	  else {
+
+	    if (!strcmp(end->Type,sFIRST)||!strcmp(start->Type,sINTERNAL)||!strcmp(start->Type,sTERMINAL)||!strcmp(start->Type,sSINGLE)){		
+	      cdsnum = (start->Strand == '-')? ccds: info[geneindex].ncds - ccds + 1;
+	      PrintGCDS(end,Name,s,dAA,igen,tAA[cfeats - COFFSET][0],tAA[cfeats - COFFSET][1],nAA,cdsnum,GenePrefix);
+	    }else{
+	      utrnum = (start->Strand == '-')? cutrs: info[geneindex].nutrs - cutrs + 1;
+	      PrintGUTR(end,Name,s,igen,utrnum,GenePrefix);
+	    }
+	    if (strcmp(last->Type,sUTRTERMINALHALF)&&strcmp(last->Type,sUTR3INTERNALHALF)&&strcmp(last->Type,sUTRFIRSTHALF)&&strcmp(last->Type,sUTR5INTERNALHALF)
+		){
+	      if (!strcmp(start->Type,sFIRST)||!strcmp(start->Type,sINTERNAL)||!strcmp(start->Type,sTERMINAL)||!strcmp(start->Type,sSINGLE)){
+		exonnum = (start->Strand == '-')? (cexons?cexons:1): info[geneindex].nexons - cexons + 1;
+		PrintGExon(end,1,Name,igen,exonnum,GenePrefix,0,0.0);
+	      }else{
+		if (strcmp(start->Type,sUTRTERMINALHALF)&&strcmp(start->Type,sUTR3INTERNALHALF)&&strcmp(start->Type,sUTRFIRSTHALF)&&strcmp(start->Type,sUTR5INTERNALHALF)
+		){
+		  exonnum = (start->Strand == '-')? (cexons?cexons:1): info[geneindex].nexons - cexons + 1;
+		  PrintGExon(end,1,Name,igen,exonnum,GenePrefix,0,0.0);
+		}
+	      }
+	    }
+	  }
+      }
+    }
+} 
+
+/* Main routine: post-processing of predicted genes to display them */
+void CookingGenes(exonGFF* e,
+                  char Name[],
+                  char* s,
+                  gparam* gp,
+                  dict* dAA,
+		  char* GenePrefix)
+{
+  long igen;
+  long ngen;
+  gene* info;
+  char* prot;
+  char* tmpDNA;
+  char* tmpTDNA;
+  long nAA, nNN, nTN;
+  int** tAA;
+  double artificialScore;
+  long i;
+  long cexons;
+  long cintrons;
+  long cutrs;
+  long ccds;
+  long cfeats;
+/*   char mess[MAXSTRING]; */
+
+  tmpDNA = NULL;
+  tmpTDNA = NULL;
+  
+
+  /* Get info about each gene */
+  if ((info = (gene *) calloc(MAXGENE,sizeof(gene))) == NULL)
+    printError("Not enough memory: post-processing genes");
+  
+  /* tAA[gene][exon[0] is the first amino acid of that exon */
+  /* tAA[gene][exon[1] is the last amino acid of that exon */
+  /* according to the protein product for that gene */
+  if ((tAA = (int**) calloc(MAXEXONGENE,sizeof(int*))) == NULL)
+    printError("Not enough memory: tAA general structure");
+  
+  for(i=0; i<MAXEXONGENE; i++)
+    if ((tAA[i] = (int*) calloc(2,sizeof(int))) == NULL)
+      printError("Not enough memory: tAA[] structure");
+  
+  /* Post-processing of genes */
+  ngen = CookingInfo(e,info,&artificialScore);
+  
+  /* Protein space */
+  /* if (PSEQ) */
+  if ((prot = (char*) calloc(MAXAA,sizeof(char))) == NULL)
+    printError("Not enough memory: protein product");
+  
+  /* cDNA memory if required */
+  if (cDNA)
+    if ((tmpDNA = (char*) calloc(MAXCDNA,sizeof(char))) == NULL)
+      printError("Not enough memory: cDNA product");
+  /* tDNA memory if required */
+  if (tDNA)
+    if ((tmpTDNA = (char*) calloc(MAXCDNA,sizeof(char))) == NULL)
+      printError("Not enough memory: tDNA product");
+  
+  /* Principal header: forced annotations not used in gene score sum */
+  if (XML)
+    printf(" genes=\"%ld\" score =\"%.2f\">\n", 
+	   ngen,e -> GeneScore - artificialScore); 
+  else
+    printf("# Optimal Gene Structure. %ld genes. Score = %.2f \n", 
+	   ngen,e -> GeneScore - artificialScore); 
+  
+  /* Pretty-printing of every gene */
+  for(igen=ngen-1; igen>=0; igen--)
+    {
+      cexons = 0;
+      cintrons = 0;
+      cutrs = 0;
+      ccds = 0;
+      cfeats = 0;
+      /* Translate gene into protein */
+/*       sprintf(mess,"gene: %ld; nfeats: %ld",igen,info[igen].nfeats);printMess(mess); */
+      TranslateGene(info[igen].start,s,dAA,(info[igen].nfeats),tAA,prot,&nAA);
+      
+      /* Get genomic DNA for exons if required */
+      if (cDNA)
+	GetcDNA(info[igen].start,s,(info[igen].nfeats), tmpDNA, &nNN);
+      if (tDNA)
+	GetTDNA(info[igen].start,s,(info[igen].nfeats), tmpTDNA, &nTN);
+	  
+      /* Gene header */
+      if (XML)
+	printf("   <gene idGene=\"%s%s.G%ld\" strand =\"%s\" exons=\"%ld\" score=\"%.2f\">\n",
+	       GenePrefix,
+	       Name,
+	       ngen-igen,
+	       (info[igen].start->Strand == '+')? xmlFORWARD : xmlREVERSE, 
+	       info[igen].nexons,
+	       info[igen].score);
+      else     
+	if (strcmp(info[igen].start->Type,sPROMOTER)){
+	  printf("# Gene %ld (%s). %ld exons. %ld aa. Score = %.2f \n",
+		 ngen-igen,
+		 (info[igen].start->Strand == '+')? sFORWARD : sREVERSE,
+		 info[igen].nexons,
+		 nAA,
+		 info[igen].score);
+	  if (GFF3){
+	    PrintGGene(info[igen].start,info[igen].end,Name,ngen-igen,info[igen].score,GenePrefix);
+	    PrintGmRNA(info[igen].start,info[igen].end,Name,ngen-igen,info[igen].score,GenePrefix);
+	    if (info[igen].start->Strand == '+'){
+	      if (!(!strcmp(info[igen].end->Type,sSINGLE)||!strcmp(info[igen].end->Type,sFIRST)||!strcmp(info[igen].end->Type,sUTRFIRST)||!strcmp(info[igen].end->Type,sUTRFIRSTHALF))){
+		/* printf("# 5 prime partial: %s\n",info[igen].end->Type); */
+		info[igen].end->five_prime_partial = 1;
+	      }
+	      if (!(!strcmp(info[igen].start->Type,sSINGLE)||!strcmp(info[igen].start->Type,sTERMINAL)||!strcmp(info[igen].start->Type,sUTRTERMINAL)||!strcmp(info[igen].start->Type,sUTRTERMINALHALF))){
+		/* printf("# 3 prime partial: %s\n",info[igen].start->Type); */
+		info[igen].start->three_prime_partial = 1;
+	      }
+	    } else {
+	      if (!(!strcmp(info[igen].start->Type,sSINGLE)||!strcmp(info[igen].start->Type,sFIRST)||!strcmp(info[igen].start->Type,sUTRFIRST)||!strcmp(info[igen].start->Type,sUTRFIRSTHALF))){
+		/* printf("# 5 prime partial: %s\n",info[igen].start->Type); */
+		info[igen].start->five_prime_partial = 1;
+	      }
+	      if (!(!strcmp(info[igen].end->Type,sSINGLE)||!strcmp(info[igen].end->Type,sTERMINAL)||!strcmp(info[igen].end->Type,sUTRTERMINAL)||!strcmp(info[igen].end->Type,sUTRTERMINALHALF))){
+		/* printf("# 3 prime partial: %s\n",info[igen].end->Type); */
+		info[igen].end->three_prime_partial = 1;
+	      }
+	    }
+	  } 	 
+	} else {
+	  printf("# Gene %ld (%s). Promoter. %ld bp\n",
+		 ngen-igen,
+		 (info[igen].start->Strand == '+')? sFORWARD : sREVERSE,
+		 nAA*3);
+	}
+
+      PrintGene(info[igen].start, info[igen].end, info[igen].end, Name, s, gp, dAA, ngen-igen,
+		nAA,tAA,cexons,cintrons,ccds,cutrs,cfeats,info,igen,GenePrefix);
+
+      if (GFF3)
+    	printf ("###\n");
+      /* [cDNA] and translated protein */
+      if (XML)
+	{
+	  if (tDNA)
+	    {
+	      printf("      <tDNA length=\"%ld\">\n",nTN);
+	      /* cDNA in FASTA format */
+	      printProt(Name,ngen-igen,tmpTDNA,nTN,TDNA,GenePrefix);
+	      printf("      </tDNA>\n");
+	    }
+	  if (cDNA)
+	    {
+	      printf("      <cDNA length=\"%ld\">\n",nNN);
+	      /* cDNA in FASTA format */
+	      printProt(Name,ngen-igen,tmpDNA,nNN,DNA,GenePrefix);
+	      printf("      </cDNA>\n");
+	    }
+	  if (PSEQ && nAA > 0) {
+	    if (strcmp(info[igen].start->Type,sPROMOTER))
+	      {
+		printf("      <protein length=\"%ld\">\n",nAA);
+		/* Protein in FASTA format */
+		printProt(Name,ngen-igen,prot,nAA,PROT,GenePrefix);
+		printf("      </protein>\n");
+	      }
+	  }
+	  printf("   </gene>\n");
+	}
+      else
+	if (!(GFF))
+	  {
+	    /* cDNA */
+	    if (tDNA)
+	      printProt(Name,ngen-igen,tmpTDNA,nTN,TDNA,GenePrefix);
+	    if (cDNA && nNN > 0)
+	      printProt(Name,ngen-igen,tmpDNA,nNN,DNA,GenePrefix);
+			
+	    /* Protein in FASTA format (except promoters) */
+	    if (PSEQ && nAA > 0) {
+	      if (strcmp(info[igen].start->Type,sPROMOTER))
+		printProt(Name,ngen-igen,prot,nAA,PROT,GenePrefix);
+	    }
+	    else
+	      if (!cDNA && !tDNA)
+		printf("\n");
+	  }
+    }
+
+  if (GFF3){
+    if (PSEQ || cDNA || tDNA)
+      printf("\n##FASTA\n");
+    /* Pretty-printing of every gene */
+    if (PSEQ) {
+      for(igen=ngen-1; igen>=0; igen--)
+	{
+	  
+	  
+	  /* Translate gene into protein */
+	  TranslateGene(info[igen].start,s,dAA,(info[igen].nfeats),tAA,prot,&nAA);
+	  /* Protein in FASTA format (except promoters) */
+	  if (strcmp(info[igen].start->Type,sPROMOTER) && nAA>0)
+	    printProt(Name,ngen-igen,prot,nAA,PROT,GenePrefix);
+
+	}
+    }
+    if (cDNA){
+      /* Pretty-printing of every gene */
+      for(igen=ngen-1; igen>=0; igen--)
+	{
+	  GetcDNA(info[igen].start,s,(info[igen].nfeats), tmpDNA, &nNN);
+	  if (nNN > 0)
+	    printProt(Name,ngen-igen,tmpDNA,nNN,DNA,GenePrefix);
+
+	}
+    }
+    if (tDNA){
+      /* Pretty-printing of every gene */
+      for(igen=ngen-1; igen>=0; igen--)
+	{
+	  GetTDNA(info[igen].start,s,(info[igen].nfeats), tmpTDNA, &nTN);
+	  printProt(Name,ngen-igen,tmpTDNA,nTN,TDNA,GenePrefix);
+
+	}
+    }
+  }
+	
+  /* Freedom operations */
+  if (PSEQ)
+    free(prot);
+  free(info);
+  for(i=0; i<MAXEXONGENE; i++)
+    free(tAA[i]);
+  if (cDNA)
+    free(tmpDNA);
+}
+
+
+/*************************************************************************/
+
+/* DEBUG: quick-printing of exons */
+void PrintExonGFF (exonGFF *e, char Name[], char Source[])
+{
+  printf("%s\t%s\t%s\t%ld\t%ld\t%f\t%c\t%hd\t(%s)\n",
+         Name,
+         Source,
+         e->Type,
+         e->Acceptor->Position + e->offset1,
+         e->Donor->Position + e->offset2,
+         e->Score,
+         e->Strand,
+         e->Frame,
+         e->Group);
+}
+
+/* DEBUG: quick-printing of genes */
+void PrintGeneGFF(exonGFF *e, char Name[], char Source[])
+{
+  if ((e-> PreviousExon)->Strand != '*') 
+    PrintGeneGFF(e->PreviousExon,Name,Source);
+  PrintExonGFF (e,Name, Source);
+}
+```
+
+<br></p>
+[Back to top](#top)
+</details>
+[Back to top](#top)
+</details>
+
+---
+
+<details close>
+<summary>ComputeStopInfo.c</summary>
+<br>
+<details close>
+<summary>Description</summary>
+<p>
+<table width="700" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+Genes are series of connected exons. It sometimes happens that one stop codon is made up by
+the final nucleotides of the left exon and the last nucleotides of the right one. To avoid
+this situation, geneid records these features for every exon. Then, during the assembly, this
+requirement is evaluated.
+</font>
+</div>
+</td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void ComputeStopInfo(exonGFF* e, char* s)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Record which nucleotides were at the end of the current exon according to the content
+of the input sequence. Depending on the <tt>lValue</tt> (beginning) and <tt>rValue</tt> (end), 
+during the assembly, a connection will be allowed or not.
+</font>
+</div>
+</td>
+</tr></tbody></table>
+
+<br></p>
+
+[Back to top](#top)
+</details>
+<details close>
+<summary>Code</summary>
+
+```
+/*************************************************************************
+*                                                                        *
+*   Module: ComputeStopInfo                                              *
+*                                                                        *
+*   Store information to avoid prediction of stops in coding frame       *
+*                                                                        *
+*   This file is part of the geneid 1.4 distribution                     *
+*                                                                        *
+*     Copyright (C) 2006 - Enrique BLANCO GARCIA                         *
+*                          Roderic GUIGO SERRA                           *
+*                          Tyler   ALIOTO                                * 
+*                                                                        *
+*  This program is free software; you can redistribute it and/or modify  *
+*  it under the terms of the GNU General Public License as published by  *
+*  the Free Software Foundation; either version 2 of the License, or     *
+*  (at your option) any later version.                                   *
+*                                                                        *
+*  This program is distributed in the hope that it will be useful,       *
+*  but WITHOUT ANY WARRANTY; without even the implied warranty of        *
+*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
+*  GNU General Public License for more details.                          *
+*                                                                        *
+*  You should have received a copy of the GNU General Public License     *
+*  along with this program; if not, write to the Free Software           * 
+*  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.             *
+*************************************************************************/
+
+/* $Id: ComputeStopInfo.c,v 1.4 2011-01-13 11:06:16 talioto Exp $ */
+
+#include "geneid.h"
+
+/* Prevention of stop codons when assembling two consecutive exons */
+void ComputeStopInfo(exonGFF* e, char* s)
+{
+  /* A. left Value: frame */
+  if (e->Frame == 0)
+	e->lValue = 0;
+  else
+	{
+	  if (e->Frame == 1)
+		{
+		  if (s[e->Acceptor->Position] == 'A')
+			e->lValue = 2;
+		  else
+			{
+			  if (s[e->Acceptor->Position] == 'G')
+				e->lValue = 3;
+			  else
+				e->lValue = 0;
+			}
+		}
+	  else
+		{
+		  if (e->Frame == 2)
+			{
+			  if ((s[e->Acceptor->Position] == 'A' && s[e->Acceptor->Position+1] == 'G') ||
+				  (s[e->Acceptor->Position] == 'A' && s[e->Acceptor->Position+1] == 'A') ||
+				  (s[e->Acceptor->Position] == 'G' && s[e->Acceptor->Position+1] == 'A'))
+				e->lValue = 1;
+			  else
+				e->lValue = 0;
+			}
+		}
+	}
+
+  /* B. right Value: remainder */  
+  if (e->Remainder == 0)
+	e->rValue = 0;
+  else
+	{
+	  /* geneid remainder equals complement(true remainder) -> here it is rmd = 1 */
+	  if (e->Remainder == 2)
+		{
+		  if (s[e->Donor->Position] == 'T')
+			e->rValue = 1;
+		  else
+			e->rValue = 0;
+		}
+	  else
+		{
+		  /* geneid remainder equals complement(true remainder)-> here it is rmd = 2 */
+		  if (e->Remainder == 1)
+			{ 
+			  if ((s[e->Donor->Position-1] == 'T') && (s[e->Donor->Position] == 'G'))
+				e->rValue = 2;
+			  else
+				{
+				  if ((s[e->Donor->Position-1] == 'T') && (s[e->Donor->Position] == 'A'))
+					e->rValue = 3;
+				  else
+					e->rValue = 0;
+				}
+			}
+		}
+	}
+}
+
+```
+
+<br></p>
+[Back to top](#top)
+</details>
+[Back to top](#top)
+</details>
+
+---
+
+<details close>
+<summary>CorrectExon.c</summary>
+<br>
+<details close>
+<summary>Description</summary>
+<p>
+<table width="700" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+Fixing the coordinates for predicted exons. Arrays and most processing in
+language C start in 0 to L-1, while positions of predictions in the real
+sequence ranges from 1 to L. Moreover, stop codons are included into the
+Terminal exons, Single Genes and ORFs.
+</font>
+</div>
+</td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void CorrectExon(exonGFF* e) 
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Increase/decrease positions (offset1, offset2) due to the C offset in the
+arrays. Include stop codon in Terminal exons and Single genes.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void CorrectORF(exonGFF* e) 
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Increase/decrease positions (offset1, offset2) due to the C offset in the
+arrays. Stop codon included. 
+</font>
+</div>
+</td>
+</tr></tbody></table>
+
+<br></p>
+
+[Back to top](#top)
+</details>
+<details close>
+<summary>Code</summary>
+
+```
+/*************************************************************************
+*                                                                        *
+*   Module: CorrectExon                                                  *
+*                                                                        *
+*   Recompute exon limits according to its type                          *
+*                                                                        *
+*   This file is part of the geneid 1.4 distribution                     *
+*                                                                        *
+*     Copyright (C) 2006 - Enrique BLANCO GARCIA                         *
+*                          Roderic GUIGO SERRA                           *
+*                          Tyler   ALIOTO                                * 
+*                                                                        *
+*  This program is free software; you can redistribute it and/or modify  *
+*  it under the terms of the GNU General Public License as published by  *
+*  the Free Software Foundation; either version 2 of the License, or     *
+*  (at your option) any later version.                                   *
+*                                                                        *
+*  This program is distributed in the hope that it will be useful,       *
+*  but WITHOUT ANY WARRANTY; without even the implied warranty of        *
+*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
+*  GNU General Public License for more details.                          *
+*                                                                        *
+*  You should have received a copy of the GNU General Public License     *
+*  along with this program; if not, write to the Free Software           * 
+*  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.             *
+*************************************************************************/
+
+/*  $Id: CorrectExon.c,v 1.8 2011-01-13 11:06:16 talioto Exp $  */
+
+#include "geneid.h"
+
+/* Fixing positions in the input sequence for the input exon */
+void CorrectExon(exonGFF *e)
+{
+  /* Correct positions of begin / end of the exon */
+  /* Stop codon included into the exon */
+  e->offset1 =
+    ((!strcmp(e->Type,"Terminal") || !strcmp(e->Type,"Single"))
+	 && e->Strand =='-') ? 
+    -LENGTHCODON + COFFSET : +COFFSET;
+  
+  e->offset2 = 
+    ((!strcmp(e->Type,"Terminal") || !strcmp(e->Type,"Single"))
+	 && e->Strand =='+')? 
+    LENGTHCODON + COFFSET : +COFFSET;
+
+}
+/* Fixing positions in the input sequence for the input exon */
+void CorrectUTR(exonGFF *e)
+{
+  int startOffset = 0;
+  int donorOffset = 0;
+  if (!strcmp(e->Type,sUTRFIRSTHALF)||!strcmp(e->Type,sUTR5INTERNALHALF)){
+    donorOffset= -1;
+    e->offset1 = (e->Strand =='-') ? -donorOffset + COFFSET : +COFFSET;
+    e->offset2 = (e->Strand =='+')? donorOffset + COFFSET : +COFFSET;
+  }
+  if (!strcmp(e->Type,sUTRTERMINALHALF)||!strcmp(e->Type,sUTR3INTERNALHALF)){
+      startOffset= 1 + LENGTHCODON;
+      e->offset1 = (e->Strand =='+') ? startOffset + COFFSET : +COFFSET;
+      e->offset2 = (e->Strand =='-')? -startOffset + COFFSET : +COFFSET;
+    }
+ 
+  
+  /* Correct positions of begin / end of the exon */
+
+
+ 
+}
+/* Fixing positions in the input sequence for the ORF */
+void CorrectORF(exonGFF* e) 
+{
+  /* Correct positions of begin / end of the ORF */
+  /* Stop codon included into the ORF */
+  e->offset1 = (e->Strand =='+') ? 
+    COFFSET + COFFSET : -LENGTHCODON + COFFSET;
+  
+  e->offset2 = (e->Strand =='+')? 
+    LENGTHCODON + COFFSET : COFFSET - COFFSET;
+}
+```
+
+<br></p>
+[Back to top](#top)
+</details>
+[Back to top](#top)
+</details>
+
+---
+
+<details close>
+<summary>Dictionary.c</summary>
+<br>
+<details close>
+<summary>Description</summary>
+<p>
+<table width="700" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+This module implements a look-up table or dictionary to simulate associative
+arrays by using a hash table that binds unique integer keys to gene features
+such as "First" or "Internal" (combined with the strand "+" or "-"). There
+is enough room for MAXENTRY different features.
+</font>
+</div>
+</td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void resetDict(dict* d)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Reset the counter nextFree (assign new key) and NULL pointers in the hash
+table of sinonimous.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>int f(char s[])
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Hash function: weighted sum of chars of the input string modulus the length
+of the hash table to get an integer between 0..MAXENTRY-1.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>int setkeyDict(dict* d, char s[])
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Assign a new key for the input string if it was not into the hash table.
+Management of computing hash function and colissions.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>int getkeyDict(dict* d, char s[])
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Finding a word into the dictionary by computing the hash function
+and looking up the proper list of nodes in the hash table. NOTFOUND
+is returned if the word is not found, but the key is returned if it exists.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void showDict(dict* d)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Display the nodes (string,key) stored into the dictionary.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void freeNodes(pnode node)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Set free a list of sinonimous (colissions).
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void freeDict(dict* d)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Set recursively free the dictionary hash table of sinonimous.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void setAADict(dict* d, char s[], char aA)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Store the Genetic Code (1 codon : 1 amino acid) in a dictionary.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>char getAADict(dict* d, char s[])
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Returns the translation of the input codon by using the Genetic Code.
+</font>
+</div>
+</td>
+</tr></tbody></table>
+
+<br></p>
+
+[Back to top](#top)
+
+</details>
+<details close>
+<summary>Code</summary>
+
+```
+/*************************************************************************
+*                                                                        *
+*   Module: Dictionary                                                   *
+*                                                                        *
+*   Implementation of a look-up table by using hash tables               *
+*                                                                        *
+*   This file is part of the geneid 1.4 distribution                     *
+*                                                                        *
+*     Copyright (C) 2006 - Enrique BLANCO GARCIA                         *
+*                          Roderic GUIGO SERRA                           *
+*                          Tyler   ALIOTO                                * 
+*                                                                        *
+*  This program is free software; you can redistribute it and/or modify  *
+*  it under the terms of the GNU General Public License as published by  *
+*  the Free Software Foundation; either version 2 of the License, or     *
+*  (at your option) any later version.                                   *
+*                                                                        *
+*  This program is distributed in the hope that it will be useful,       *
+*  but WITHOUT ANY WARRANTY; without even the implied warranty of        *
+*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
+*  GNU General Public License for more details.                          *
+*                                                                        *
+*  You should have received a copy of the GNU General Public License     *
+*  along with this program; if not, write to the Free Software           * 
+*  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.             *
+*************************************************************************/
+
+/*  $Id: Dictionary.c,v 1.9 2011-01-13 11:06:16 talioto Exp $  */
+
+#include "geneid.h"
+
+/* Initializing the dictionary: hash table and counter of keys */
+void resetDict(dict* d)
+{
+  int i;
+  
+  for(i=0; i<MAXENTRY; i++)
+    d->T[i] = NULL;
+  d->nextFree = 0;
+}
+
+/* Hash Function:: String -> Integer between 0..MAXENTRY-1 */
+int f(char s[])
+{
+  int i,total;
+  
+  for(i=0, total=0; i<strlen(s); i++)
+    total = (i+1)*s[i] + total;
+  total = total % MAXENTRY;
+  
+  return(total);
+}
+
+/* Assign a number-key to the new word and store it */
+int setkeyDict(dict* d, char s[])
+{
+  int key;
+  node *p;
+  node *n;
+  int i;
+  
+  /* If this word exists at the dictionary don't insert */
+  key = getkeyDict(d,s);
+  if (key == NOTFOUND)
+    {
+      i = f(s);
+	  
+      /* Alloc the new word */
+      if ((n = (node *)malloc(sizeof(node))) == NULL)
+		printError("Not enough memory: dictionary word");
+	  
+      /* Filling the node */
+      strcpy(n->s,s);
+      n->key = d->nextFree++;
+      if(d->T[i] == NULL)
+		{
+		  n->next = NULL;
+		  d->T[i] = n;
+		}
+      else
+		{
+		  /* There are more nodes in this position: Colission */
+		  p = d->T[i];
+		  /* Insert at the begining of the list */
+		  d->T[i] = n;
+		  n->next = p;
+		}
+      key = n->key;
+    }
+  return(key);
+}
+
+
+/* Shows the dictionary */
+void showDict(dict* d)
+{
+  int i;
+  node *p;
+  
+  printf("Dictionary: \n\n");
+  for(i=0 ; i < MAXENTRY ; i++)
+    {
+      if(d->T[i]!=NULL)     
+		{
+		  /* There are more nodes in this position */
+		  p = d->T[i];
+		  /* Searching the first position free */
+		  while( p!= NULL )
+			{
+			  printf("%-20s | \t\t\t %d\n",p->s,p->key);
+			  p = p->next;
+			  
+			}
+		}
+    }    
+}
+/* Returns the key for the word request; NOTFOUND is Not found */ 
+int getkeyDict(dict* d, char s[])
+{
+  int i;
+  int found=0;
+  int key;
+  node *p;
+  /* showDict(d); */
+  key = NOTFOUND;
+
+  /* Computing hash function */
+  i = f(s);
+  
+  /* Empty list means not found */
+  if(d->T[i]==NULL)
+    key = NOTFOUND; 
+  else
+    {
+      /* There are more nodes in this position: run the list */
+      p = d->T[i];
+      /* Searching until the first position not used */
+      while( p != NULL && !found )
+		{
+		  /* Same hash value: compare to see if it is the same string */
+		  if(!strcmp(s,p->s))
+			{
+			  found = 1;
+			  key = p->key;
+			}
+		  p = p->next;
+		}
+      if(!found)
+		key = NOTFOUND;
+    }
+  return(key);
+}
+
+/* Free memory of hash nodes (sinonimous) */
+void freeNodes(pnode node)
+{
+  if (node == NULL)
+    ;
+  else
+    {
+      freeNodes(node->next);
+      free(node);
+    }
+}
+
+/* Free memory of the whole dictionary */
+void freeDict(dict* d)
+{
+  int i;
+  
+  /* free all of the words in the dictionary */
+  for(i=0; i<MAXENTRY; i++)
+	{
+      freeNodes(d->T[i]);
+      d->T[i] = NULL;
+	}
+  
+  /* free the dictionary */
+  free(d); 
+}
+
+/* Binding the amino acid (key) to the new codon (word) */
+void setAADict(dict* d, char s[], char aA)
+{
+  node* p;
+  node* n;
+  int i;
+  
+  i = f(s);
+
+  /* Allocating the new word */
+  if ((n = (node *)malloc(sizeof(node))) == NULL)
+	printError("Not enough memory: AA dictionary node");
+  
+  /* Filling the node */
+  strcpy(n->s,s);
+  n->key = aA;
+  if(d->T[i] == NULL)
+	{
+	  n->next = NULL;
+	  d->T[i] = n;
+	}
+  else
+	{
+	  /* There are more nodes in this position: Colission */
+	  p = d->T[i];
+	  /* Insert at the begining of the list */
+	  d->T[i] = n;
+	  n->next = p;
+	}
+}
+
+/* Returns the amino acid for the input codon; 'X' is Not found */ 
+char getAADict(dict* d, char s[])
+{
+  int i;
+  int found=0;
+  int aa;
+  node *p;
+
+  aa = UNKNOWNAA;
+  
+  i = f(s);
+  if(d->T[i]==NULL)
+    aa = UNKNOWNAA;
+  else
+    {
+      /* There are more nodes in this position */
+      p = d->T[i];
+      /* Searching until the first position free */
+      while( p != NULL && !found )
+		{
+		  if(!strcmp(s,p->s))
+			{
+			  found = 1;
+			  aa = p->key;
+			}
+		  p = p->next;
+		}
+      if(!found)
+		aa = UNKNOWNAA;
+    }
+  return(aa);
+}
+```
+
+<br></p>
+[Back to top](#top)
+</details>
+[Back to top](#top)
+</details>
+
+---
+
+<details close>
+<summary>DumpHash.c</summary>
+<br>
+<details close>
+<summary>Description</summary>
+<p>
+<table width="700" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+Between one fragment of DNA input sequence and the next one to be
+processed, some useful information must be saved to go the prediction on:
+best partial genes and exons still not used in the gene assembling. But
+between best partial genes, there is a lot of redundancy (the same or similar
+set of exons). Every exon must be saved only once, not more, so that by
+using the dumspter (hash table of backup exons), is very easy to know
+whether one exon has already been copied or not. Exon features as signal
+positions, exon type or strand are used to bind unique keys to these exons.
+</font>
+</div>
+</td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void resetDumpHash(dumpHash* h)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Initialize the hash table and set the counter of exons copied.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>long fDump(exonGFF* E)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Hash function: integer computed from exon features.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void setExonDumpHash(exonGFF* E, dumpHash* h)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Insert the input exon into the dumpster hash table after have been copied.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>exonGFF* getExonDumpHash(exonGFF* E, dumpHash* h)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Finding an exon into the hash table to know it must be whether copied or not.
+If it has already been copied before, the address of the copy is returned.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void freeDumpNodes(dumpNode* node)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Free recursively a list of sinonimous nodes.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void cleanDumpHash(dumpHash *h)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Free all of lists of sinonimous nodes in the hash table.
+</font>
+</div>
+</td>
+</tr></tbody></table>
+
+<br></p>
+
+[Back to top](#top)
+</details>
+<details close>
+<summary>Code</summary>
+
+```
+/*************************************************************************
+*                                                                        *
+*   Module: DumpHash                                                     *
+*                                                                        *
+*   Hash table of exons used during backup of genes                      *
+*                                                                        *
+*   This file is part of the geneid 1.4 distribution                     *
+*                                                                        *
+*     Copyright (C) 2006 - Enrique BLANCO GARCIA                         *
+*                          Roderic GUIGO SERRA                           *
+*                          Tyler   ALIOTO                                * 
+*                                                                        *
+*  This program is free software; you can redistribute it and/or modify  *
+*  it under the terms of the GNU General Public License as published by  *
+*  the Free Software Foundation; either version 2 of the License, or     *
+*  (at your option) any later version.                                   *
+*                                                                        *
+*  This program is distributed in the hope that it will be useful,       *
+*  but WITHOUT ANY WARRANTY; without even the implied warranty of        *
+*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
+*  GNU General Public License for more details.                          *
+*                                                                        *
+*  You should have received a copy of the GNU General Public License     *
+*  along with this program; if not, write to the Free Software           * 
+*  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.             *
+*************************************************************************/
+
+/*  $Id: DumpHash.c,v 1.9 2011-01-13 11:06:16 talioto Exp $  */
+
+#include "geneid.h"
+
+/* Maximum memory space to backup exons between 2 fragments of sequence */
+extern long MAXBACKUPEXONS;
+
+long MAXDUMPHASH;
+
+/* Initialize the hash table */
+void resetDumpHash(dumpHash* h)
+{
+  long i;
+  
+  MAXDUMPHASH = (long) (MAXBACKUPEXONS / HASHFACTOR);
+  
+  for(i=0; i<MAXDUMPHASH; i++)
+    h->T[i] = NULL;
+  h->total = 0;
+}
+
+/* Hash Function:: String -> Integer between 0..MAXDUMPHASH-1 */
+long fDump(exonGFF* E)
+{
+  long sum;
+  long sum2;
+/*   long sum3; */
+/*   long sum4; */
+  long total; 
+  long i;
+    sum = (E->Frame * E->Acceptor->Position + E->Donor->Position); 
+  
+  for(i=0, sum2=0; i < strlen(E->Type); i++)
+    sum2 = (i+1) * E->Type[i] + sum2;
+  
+  total = (sum + sum2 * E->Strand) % MAXDUMPHASH;
+  
+/*   sum = ((E->Frame + E->Acceptor->class) * E->Acceptor->Position + E->Donor->Position * (E->Donor->class + 1));  */
+  
+/*   for(i=0, sum2=0; i < strlen(E->Type); i++) */
+/*     sum2 = (i+1) * E->Type[i] + sum2; */
+/*   for(i=0, sum3=0; i < strlen(E->Donor->subtype); i++) */
+/*     sum3 = (i+1) * E->Type[i] + sum3; */
+/*   for(i=0, sum4=0; i < strlen(E->Acceptor->subtype); i++) */
+/*     sum4 = (i+1) * E->Type[i] + sum4;   */
+/*   total = (sum + sum2 + sum3 + sum2 * E->Strand) % MAXDUMPHASH; */
+  
+  return(total);
+}
+
+/* Save the new exon into the hash table */
+void setExonDumpHash(exonGFF* E, dumpHash* h)
+{
+  dumpNode* p;
+  dumpNode* n;
+  long i;
+
+  /* Computing hash value */
+  i = fDump(E);
+  
+  /* Allocate the new node */
+  if ((n = (dumpNode *)malloc(sizeof(dumpNode))) == NULL)
+    printError("Not enough memory: dumpster node");
+  
+  /* Filling in the node with exon features */
+  n->acceptor = E->Acceptor->Position;
+  n->donor = E->Donor->Position;
+  n->frame = E->Frame;
+  n->strand = E->Strand;
+  n->dclass = E->Donor->class;
+  n->aclass = E->Acceptor->class;
+/*   strcpy(n->dsub, E->Donor->subtype); */
+/*   strcpy(n->asub, E->Acceptor->subtype); */
+  strcpy(n->type,E->Type);
+
+  n->exon = E;
+  
+  if(h->T[i] == NULL)
+    {
+      n->next = NULL;
+      h->T[i] = n;
+    }
+  else
+    {
+      /* There are more nodes in this position: Colission */
+      p = h->T[i];
+      /* Insert at the begining of the list */
+      h->T[i] = n;
+      n->next = p;
+    }
+  
+  /* How many exons have we got? */
+  h->total++;
+}
+
+/* Finding an exon. Returns the address or NULL pointer */ 
+exonGFF* getExonDumpHash(exonGFF* E, dumpHash* h)
+{
+  long i;
+  int found=0;
+  exonGFF* exon;
+  dumpNode *p;
+
+  exon = NULL;
+  i = fDump(E);
+  
+  /* Nobody lives here */
+  if(h->T[i]==NULL)
+    exon = NULL;
+  else
+    {
+      /* There are more nodes in this position */
+      p = h->T[i];
+      /* Searching until the first position free */
+      while( p != NULL && !found )
+		{
+		  /* Searching on the synonymous list the wanted exon */
+		  if ((p->acceptor == E->Acceptor->Position) &&
+			  (p->donor == E->Donor->Position) &&
+			  (p->frame == E->Frame) &&
+			  (p->strand == E->Strand) &&
+		      (p->dclass == E->Donor->class) &&
+		      (p->aclass == E->Acceptor->class) &&
+/* 		      (!strcmp(p->dsub,E->Acceptor->subtype))  && */
+/* 		      (!strcmp(p->asub,E->Donor->subtype))  && */
+		      (!strcmp(p->type,E->Type))  )
+			{
+			  found = 1;
+			  exon = p->exon;
+			}
+		  p = p->next;
+		}
+      if (!found)
+		exon = NULL;
+    }
+  return(exon);
+}
+
+/* Free memory of hash nodes (sinonimous) */
+void freeDumpNodes(dumpNode* node)
+{
+  if (node == NULL)
+    ;
+  else
+    {
+      freeDumpNodes(node->next);
+      free(node);
+    }
+}
+
+/* Free memory of the whole hash table (dumpster is ready to work) */
+void cleanDumpHash(dumpHash *h)
+{
+  long i;
+
+  /* free all the exons of the hash table */
+  for(i=0; i<MAXDUMPHASH; i++)
+    {
+      freeDumpNodes(h->T[i]);
+      h->T[i] = NULL;
+    }
+  
+  h->total = 0; 
+}
+```
+
+<br></p>
+[Back to top](#top)
+</details>
+[Back to top](#top)
+</details>
+
+---
+
+<details close>
+<summary>FetchSequence.c</summary>
+<br>
+<details close>
+<summary>Description</summary>
+<p>
+<table width="700" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+Prepare the input sequence (changing lower to upper cases, if needed),
+producing the reverse sense sequence which will be processed in parallel with
+the original sequence.
+</font>
+</div>
+</td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>int complement(int c)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Return the complementary nucleotide to c.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>long FetchSequence(char *s, char* r)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Running from both ends in the input sequence, reversing and complementing
+the nucleotides to produce the reverse sense sequence. Return the length of
+both sequences. Output sequence has been previously allocated.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void ReverseSubSequence(long p1, long p2,
+                        char* s, char* r)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Reverse and complement a fragment of DNA from p1 to p2 in the input sequence.
+Output sequence has been previously allocated.
+</font>
+</div>
+</td>
+</tr></tbody></table>
+
+<br></p>
+
+[Back to top](#top)
+
+</details>
+<details close>
+<summary>Code</summary>
+
+```
+/*************************************************************************
+*                                                                        *
+*   Module: FetchSequence                                                *
+*                                                                        *
+*   Reverse and complement DNA sequences (upper and lower case)          *
+*                                                                        *
+*   This file is part of the geneid 1.4 distribution                     *
+*                                                                        *
+*     Copyright (C) 2006 - Enrique BLANCO GARCIA                         *
+*                          Roderic GUIGO SERRA                           *
+*                          Tyler   ALIOTO                                * 
+*                                                                        *
+*  This program is free software; you can redistribute it and/or modify  *
+*  it under the terms of the GNU General Public License as published by  *
+*  the Free Software Foundation; either version 2 of the License, or     *
+*  (at your option) any later version.                                   *
+*                                                                        *
+*  This program is distributed in the hope that it will be useful,       *
+*  but WITHOUT ANY WARRANTY; without even the implied warranty of        *
+*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
+*  GNU General Public License for more details.                          *
+*                                                                        *
+*  You should have received a copy of the GNU General Public License     *
+*  along with this program; if not, write to the Free Software           * 
+*  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.             *
+*************************************************************************/
+
+/*  $Id: FetchSequence.c,v 1.5 2011-01-13 11:06:16 talioto Exp $  */
+
+#include "geneid.h"
+
+/* Complement a nucleotide */
+int complement(int c)
+{
+  switch (c) {
+  case 'A':
+	return('T');
+  case 'C':
+	return('G');
+  case 'G':
+	return('C');
+  case 'T':
+	return('A');
+  default:
+	return('N');
+  }
+}
+
+/* Translate into upper letters and reverse/complement a DNA sequence */
+/* s is the input and r is the output (reverse) */
+long FetchSequence(char *s, char* r)
+{
+  long i,j;
+  long l;
+  
+  /* Length of input sequence */
+  l = strlen(s);
+  
+  /* Scan input sequence, producing the reversed and complemented output */
+  /* Run from both ends of input sequence in a parallel way */
+  for (i = 0, j = l-1; i <= j; i++, j--)
+    {    
+      /* Upper case */
+      if (s[i] > 96)
+		s[i] = s[i] - 32;
+      if (s[j] > 96)
+		s[j] = s[j] - 32;
+	  
+      /* Reverse(i,j) and complement */
+      r[i]=complement(s[j]);
+      r[j]=complement(s[i]);
+    }
+  
+  r[l] = '\0';
+  
+  return (l);
+}
+
+/* Reverse a split in the original sequence (p1,p2) */
+void ReverseSubSequence(long p1, long p2, char* s, char* r)
+{
+  long i,j;
+  long l;
+  
+  /* Length of the input subsequence (fragment) */
+  l = p2 - p1 + 1;
+  
+  /* Scan input fragment, producing the reversed and complemented output */
+  for (i = p1, j = p1 + (l-1); i <= j; i++, j--)
+    {    
+      /* Reverse */
+      r[i-p1]=complement(s[j]);
+      r[j-p1]=complement(s[i]);
+    }
+}
+```
+
+<br></p>
+[Back to top](#top)
+</details>
+[Back to top](#top)
+</details>
+
+---
+
+<details close>
+<summary>genamic.c</summary>
+<br>
+<details close>
+<summary>Description</summary>
+<p>
+<table width="700" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+Assembling the best gene from an input set of exons by using the algorithm
+<i>genamic</i> which is based on dynammic programming techniques. The best
+gene is the series of linked exons which have the highest sum of scores respecting
+the allowed rules (gene model). Optimal result is guaranteed. Exons must be
+sorted by acceptor (left, minor) position and within genamic, for every
+assembling rule (class), exons are also sorted by donor (right, major)
+position. The goal is to assemble the best gene finished with every exon and
+then, return the highest score produced gene. Essentially, for every exon
+in the input, there are 3 possible assemblings: remain alone, join to the
+gene assembled to the previous input exon or join to the best gene that
+finishes between the previous input exon and it. Having acceptor and
+donor sorting functions, every exon (and the associated gene finishing
+with it) is used only once, and therefore, genamic is a linear time algorithm
+(respect to the number of input exons). <font color="red">Annotations
+or evidences may be included among the predicted exons. Group field is
+then used to allow the mix between ab initio and evidence exons or
+to force that only exons having same group can be joined using a blocked
+rule. To block a rule, use the block keyword in the selected rule of the
+gene model.
+</font>
+</font></div><font size="2" face="arial black">
+</font></td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void genamic(exonGFF* E,
+             long nExons,
+             packGenes* pg,
+             gparam* gp)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+genamic processing:
+<br>
+<ul>
+<li> Prepare reverse exons to be used.
+</li><li> Sorting by donor the input set of exons.
+</li><li> For every exon, look up the dictionary to get the identifier of type.
+</li><li> For every class in which this exon is in the downstream part, get
+the temporary best gene according to class and frame, right now:
+<ul>
+<li> Checking maximum/minimum distances
+</li><li> Updating best temporary gene between previous and current exon
+</li><li> Assembling best temporary gene and exon, checking groups
+</li><li> Updating best gene pointer
+</li></ul>
+</li><li> Restore reverse exons.
+</li></ul>
+</font>
+</div>
+</td>
+</tr></tbody></table>
+
+<br></p>
+
+[Back to top](#top)
+
+</details>
+<details close>
+<summary>Code</summary>
+
+```
+/*************************************************************************
+*                                                                        *
+*   Module: genamic                                                      *
+*                                                                        *
+*   Assembling genes from the input set of exons                         *
+*                                                                        *
+*   This file is part of the geneid 1.4 Distribution                     *
+*                                                                        *
+*     Copyright (C) 2006 - Enrique BLANCO GARCIA                         *
+*                          Roderic GUIGO SERRA                           *
+*                          Tyler   ALIOTO                                * 
+*                                                                        *
+*  This program is free software; you can redistribute it and/or modify  *
+*  it under the terms of the GNU General Public License as published by  *
+*  the Free Software Foundation; either version 2 of the License, or     *
+*  (at your option) any later version.                                   *
+*                                                                        *
+*  This program is distributed in the hope that it will be useful,       *
+*  but WITHOUT ANY WARRANTY; without even the implied warranty of        *
+*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
+*  GNU General Public License for more details.                          *
+*                                                                        *
+*  You should have received a copy of the GNU General Public License     *
+*  along with this program; if not, write to the Free Software           * 
+*  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.             *
+*************************************************************************/
+
+/*  $Id: genamic.c,v 1.20 2011-01-13 11:06:16 talioto Exp $  */
+
+#include "geneid.h"
+
+/* Complete gene prediction (sites and exons) or only assembling */
+extern int GENEID;
+extern int RSS;
+extern float U12_SPLICE_SCORE_THRESH;
+extern float U12_EXON_SCORE_THRESH;
+
+void genamic(exonGFF* E, long nExons, packGenes* pg, gparam* gp)
+{
+  long i,j,j2;
+  short frame,remainder,spliceclass,dclass;
+  int h;
+  char saux[MAXTYPE];
+  int type,etype;
+  long MaxDist;
+  long MinDist;
+  char mess[MAXSTRING];
+  int current_exon_is_u12 = 0;
+  int thresholdmet = 1;
+
+  /* 0. Starting process ... */
+  printMess("-- Running gene assembling (genamic) --");
+
+  /* geneid sends this set of exonsGFF together with the Ga and d-array*/
+  sprintf(mess,"%ld exons GFF received from geneid",nExons);
+  printMess(mess);
+
+  /* Frame/remainder of reverse-strand exons must be exchanged */
+  if (GENEID)
+    {
+      /* Exons from the current fragment of sequence */
+      SwitchFrames(E,nExons);
+	  
+      /* Exons from the last fragment of sequence */
+      SwitchFramesDa(pg,gp->nclass);
+    }
+  else
+    {
+      /* GENAMIC processing only: option -O */
+      /* Exons from the current fragment of sequence */
+      SwitchFrames(E,nExons);
+    }
+  
+  /* 1. Create a set of sorted by donor array of pointer to exons */
+  printMess("Sorting exons by donor...");
+  
+  /* Build a set of sorting exons by donor functions */
+  BuildSort(gp->D, gp->nc, gp->ne, 
+	    gp->UC, gp->DE, gp->nclass, 
+	    pg->km, pg->d, E, nExons);
+  
+  /* 2. Genamic Algorithm in linear time (size of input) */
+  printMess("Assembling Genes...");
+
+  /* For every exon verify non-blocking and distances well defined */
+  /* and after this, it might be assemble with the best gene computed */
+  for(i=0; i< nExons; i++)
+    {
+      /* What is the type of this exon? */
+      if (strcmp((E+i)->Type,"")){
+	saux[0]='\0';
+	strcpy (saux, (E+i)->Type);
+	strcat (saux, &((E+i)->Strand));
+	type = getkeyDict(gp->D,saux);
+	frame = (E+i)->Frame;      
+	(E+i)->PreviousExon = pg->Ghost;
+	(E+i)->GeneScore = (E+i)->Score;
+	current_exon_is_u12 = 0;
+	spliceclass = (E+i)->Acceptor->class;
+	if (!strcmp((E+i)->Type,sEND) || !strcmp((E+i)->Type,sBEGIN)|| !strcmp((E+i)->Type,sSINGLE)){
+	  current_exon_is_u12 = 0;
+	}else{ 
+	  if ((E+i)->Acceptor->class == U2){
+	    current_exon_is_u12 = 0;
+	  } else { 
+	    if (((E+i)->Acceptor->class == U12gtag)||((E+i)->Acceptor->class == U12atac)){
+	      current_exon_is_u12 = 1;
+	    }
+	  }
+	}
+	if (type != NOTFOUND)
+	  {
+	    /* For every equivalent class building the best gene ending with it */
+	    for(h=0; h < gp->ne[type]; h++)
+	      {
+		etype = gp->DE[type][h];
+		j = pg->je[etype];
+		MaxDist = gp->Md[etype];
+		MinDist = gp->md[etype];
+		thresholdmet = 1;			  
+
+		/* Checking maximum distance allowed requirement */
+		if ((MaxDist != INFI) &&
+		    (pg->Ga[etype][frame][spliceclass]->Strand !='*') &&
+		    (pg->Ga[etype][frame][spliceclass]->Donor->Position 
+		     + 
+		     pg->Ga[etype][frame][spliceclass]->offset2) 
+		    < 
+		    ((E+i)->Acceptor->Position + (E+i)->offset1)
+		    + ((E+i)->evidence - pg->Ga[etype][frame][spliceclass]->evidence)
+		    - MaxDist) 
+		  {
+		    /* loop backward searching another best gene matching MAX distance */
+		    pg->Ga[etype][frame][spliceclass] = pg->Ghost; 
+		    j2 = j-1;
+		    while (j2>=0 && j2 < pg->km[etype]  && 
+			   ((pg->d[etype][j2]->Donor->Position 
+			     + pg->d[etype][j2]->offset2)
+			    >= 
+			    ((E+i)->Acceptor->Position + (E+i)->offset1)
+			    + ((E+i)->evidence - pg->d[etype][j2]->evidence)
+			    - MaxDist))
+		      {
+			remainder = pg->d[etype][j2]->Remainder;
+			dclass = pg->d[etype][j2]->Donor->class;
+
+			if ((pg->d[etype][j2]->GeneScore > 
+			     pg->Ga[etype][remainder][dclass] -> GeneScore)
+			    ){
+			  pg->Ga[etype][remainder][dclass] = pg->d[etype][j2];
+			}
+			j2--;
+		      }
+		  }
+			  
+		/* Loop forward: One scan over each donor-sort array */
+		/* while minimum distance allowed requirement is OK */
+		/* Update best partial genes between current and previous exon */
+		while(j < pg->km[etype] &&
+		      ((pg->d[etype][j]->Donor->Position 
+			+ pg->d[etype][j]->offset2)
+		       <= 
+		       ((E+i)->Acceptor->Position + (E+i)->offset1) 
+		       + ((E+i)->evidence - pg->d[etype][j]->evidence)
+		       - MinDist)
+		      )
+		  {
+		    remainder = pg->d[etype][j]->Remainder;
+		    dclass = pg->d[etype][j]->Donor->class;
+		    if ((frame == remainder && spliceclass == dclass &&
+			 ((pg->d[etype][j]->Donor->Position 
+			   + pg->d[etype][j]->offset2)
+			  < 
+			  ((E+i)->Acceptor->Position + (E+i)->offset1)
+			  + ((E+i)->evidence - pg->d[etype][j]->evidence) 
+			  - MaxDist))
+			)
+		      {
+			/* Skip this exon because max distance not ok */
+		      }
+		    else
+		      {
+			if (pg->d[etype][j]->GeneScore > pg->Ga[etype][remainder][dclass]->GeneScore) 
+			  {
+			    pg->Ga[etype][remainder][dclass] = pg->d[etype][j];
+			  }
+		      }
+		    j++;
+		  }
+		pg->je[etype] = j;
+
+		/* Assembling the exon with the best compatible gene before it */
+		/* Verify group rules if there are evidence exons (annotations) */
+		if (current_exon_is_u12){
+		  if (pg->Ga[etype][frame][spliceclass]->Donor->class != U2){				  
+		    if((((pg->Ga[etype][frame][spliceclass]->Donor->Score + (E+i)->Acceptor->Score) > U12_SPLICE_SCORE_THRESH)
+			&&
+			((pg->Ga[etype][frame][spliceclass]->Score + (E+i)->Score) > U12_EXON_SCORE_THRESH)
+			)
+		       ||
+		       (
+			(E+i)->evidence || pg->Ga[etype][frame][spliceclass]->evidence
+			)
+		       ){
+		      thresholdmet = 1;
+		    } else {
+		      thresholdmet = 0;
+		    }
+		  } else {			  
+		    thresholdmet = 0;
+		  }			  	
+		} else {
+		  if (pg->Ga[etype][frame][spliceclass]->Donor->class != U2){
+		    thresholdmet = 0;
+		  }
+		}
+
+		if ((!(strcmp(pg->Ga[etype][frame][spliceclass]->Group,(E+i)->Group))
+		     || gp->block[etype] == NONBLOCK)
+		    &&
+		    ((pg->Ga[etype][frame][spliceclass]->GeneScore + (E+i)->Score) > (E+i)->GeneScore)
+		    &&
+		    (thresholdmet) 
+		    )
+		  {
+			  
+		    if (!strcmp((E+i)->Type,sINTRON)||!strcmp((E+i)->Type,sUTRINTRON)||!strcmp((E+i)->Type,sUTR5INTRON)||!strcmp((E+i)->Type,sUTR3INTRON)){			    
+		      (E+i)->GeneScore = pg->Ga[etype][frame][spliceclass]->GeneScore + (E+i)->Score;
+		      (E+i)->PreviousExon = pg->Ga[etype][frame][spliceclass];
+		      (E+i)->lValue = pg->Ga[etype][frame][spliceclass]->lValue;
+		      (E+i)->rValue = pg->Ga[etype][frame][spliceclass]->rValue;
+		    }else
+		      {if (RSS && ((E+i)->Donor->Position == (E+i)->Acceptor->Position -1)){
+			  (E+i)->GeneScore = pg->Ga[etype][frame][spliceclass]->GeneScore + (E+i)->Score;
+			  (E+i)->PreviousExon = pg->Ga[etype][frame][spliceclass];
+			  (E+i)->Frame = pg->Ga[etype][frame][spliceclass]->Frame;
+			  (E+i)->Remainder = pg->Ga[etype][frame][spliceclass]->Remainder;
+			  (E+i)->lValue = pg->Ga[etype][frame][spliceclass]->lValue;
+			  (E+i)->rValue = pg->Ga[etype][frame][spliceclass]->rValue;
+			}else{
+
+			 if (((E+i)->Strand == '+') && 
+			     ((pg->Ga[etype][frame][spliceclass]->rValue == 1 && (E+i)->lValue == 1)
+			      ||
+			      (pg->Ga[etype][frame][spliceclass]->rValue == 2 && (E+i)->lValue == 2)
+			      ||
+			      (pg->Ga[etype][frame][spliceclass]->rValue == 3 && ((E+i)->lValue == 2 || (E+i)->lValue == 3))))
+			   {
+			     /* FWD: Avoiding building a stop codon */  
+			   }
+			 else
+			   {
+			     if (((E+i)->Strand == '-') && 
+				 ((pg->Ga[etype][frame][spliceclass]->lValue == 1 && (E+i)->rValue == 1)
+				  ||
+				  (pg->Ga[etype][frame][spliceclass]->lValue == 2 && (E+i)->rValue == 2)
+				  ||
+				  ((pg->Ga[etype][frame][spliceclass]->lValue == 2 || pg->Ga[etype][frame][spliceclass]->lValue == 3) && (E+i)->rValue == 3)))
+			       {
+				 /* RVS: Avoiding building a stop codon */
+			       }
+			     else
+			       {
+				 (E+i)->GeneScore = pg->Ga[etype][frame][spliceclass]->GeneScore + (E+i)->Score;
+				 (E+i)->PreviousExon = pg->Ga[etype][frame][spliceclass];
+			       }
+			   }
+		       }
+		      }
+		  }
+	      }
+
+	    /* Updating the best gene assembled (final gene) */
+	    if ((((E+i)->GeneScore) > (pg->GOptim -> GeneScore))){
+	      if (((E+i)->PreviousExon->Strand == '*')&&(!strcmp((E+i)->Type,sINTRON) || !strcmp((E+i)->Type,sUTRINTRON) || !strcmp((E+i)->Type,sUTR5INTRON) || !strcmp((E+i)->Type,sUTR3INTRON))){
+	      }else{
+		pg->GOptim = (E+i);
+	      }
+	    }
+	  }
+      }
+    }
+
+  /* 3. Undo the change between frame and remainder */
+  if (GENEID)
+    {
+      /* Exons predicted in the current fragment of sequence */
+      SwitchFrames(E,nExons);
+	  
+      /* Only changing exons predicted in the last fragment of sequence */
+      SwitchFramesDb(pg,gp->nclass);
+    }
+  else
+    {
+      /* GENAMIC processing only: option -O */
+      UndoFrames(E,nExons);
+    }
+  
+  /* Finishing process */
+  printMess("-- Finishing gene assembling (genamic) --\n");
+}
+```
+
+<br></p>
+[Back to top](#top)
+</details>
+[Back to top](#top)
+</details>
+
+---
+
+<details close>
+<summary>geneid.c</summary>
+<br>
+<details close>
+<summary>Description</summary>
+<p>
+<table width="700" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+Main program: management and control of geneid data flow.
+</font>
+</div>
+</td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void main (int argc, char *argv[])
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+geneid main program actions:
+<ul>
+<li> Initialize accounting structure
+</li><li> Read setup options from command line
+</li><li> Set ratios (for sites/exons memory allocation) from file size estimation
+</li><li> Request memory for main geneid data structures
+</li><li> Read parameters file (statistical model to predict genomic elements)
+</li><li> [optional]. Read annotations and homology SRs from input file 
+</li><li> Read first DNA sequence from input file (more than one allowed)
+</li><li> Processing sequence: upper case, reverse and complement
+</li><li> Divide sequence into overlapped fragments (length = LENGTHSi) 
+</li><li> For every fragment do:
+<ul>
+<li> Measure G+C content to select the proper isochore 
+</li><li> Forward strand predictions: sites, exons (both scored and filtered)
+</li><li> Reverse strand predictions: sites, exons (both scored and filtered)
+</li><li> Merge forward and reverse predicted exons (and annotations)
+</li><li> Integrate external information: evidence and HSPs
+</li><li> Sort by left (minor) position the whole set of predicted exons
+</li><li> Print genomic elements: sites and exons (selected format)
+</li><li> Run genamic algorithm to assemble the best gene possible
+</li><li> Save necessary information to go on computing the next fragment
+</li><li> Delete the rest of information (to save memory)
+</li></ul>
+</li><li> Print best prediction: multiple gene output (selected format)
+</li></ul>
+<br>
+There is a partial prediction mode: reading exons directly from input file
+and running assembling algorithm (genamic) to display the best gene predicted
+</font>
+</div>
+</td>
+</tr></tbody></table>
+
+<br></p>
+
+[Back to top](#top)
+</details>
+<details close>
+<summary>Code</summary>
+
+```
+/*************************************************************************
+*                                                                        *
+*   Module: geneid                                                       *
+*                                                                        *
+*   geneid main program                                                  *
+*                                                                        *
+*   This file is part of the geneid 1.4 distribution                     *
+*                                                                        *
+*     Copyright (C) 2006 - Enrique BLANCO GARCIA                         *
+*                          Roderic GUIGO SERRA                           *
+*                          Tyler   ALIOTO                                * 
+*     with contributions from:                                           *
+*                          Moises  BURSET ALVAREDA                       *
+*                          Genis   PARRA FARRE                           *
+*                          Xavier  MESSEGUER PEYPOCH                     *
+*                                                                        *
+*  This program is free software; you can redistribute it and/or modify  *
+*  it under the terms of the GNU General Public License as published by  *
+*  the Free Software Foundation; either version 2 of the License, or     *
+*  (at your option) any later version.                                   *
+*                                                                        *
+*  This program is distributed in the hope that it will be useful,       *
+*  but WITHOUT ANY WARRANTY; without even the implied warranty of        *
+*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
+*  GNU General Public License for more details.                          *
+*                                                                        *
+*  You should have received a copy of the GNU General Public License     *
+*  along with this program; if not, write to the Free Software           * 
+*  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.             *
+*************************************************************************/
+
+/* $Id: geneid.c,v 1.27 2011-01-13 11:06:16 talioto Exp $ */
+
+#include "geneid.h"
+/* #include <mcheck.h> */
+
+/* geneid setup flags */
+int
+  /* sites to print */
+  SFP=0, SDP=0, SAP=0, STP=0,
+  /* exons to print */
+  EFP=0, EIP=0, ETP=0, EXP=0, ESP=0, EOP = 0,
+  /* introns to print */
+  PRINTINT = 0,
+  /* Partial or full prediction engine */
+  GENAMIC = 1, GENEID = 1, 
+  /* Only forward or reverse prediction engine */
+  FWD=1, RVS=1,
+  /* switch ORF prediction on */
+  scanORF = 0,
+  /* Input annotations or homology to protein information/reads to UTR prediction */
+  EVD = 0, SRP = 0, UTR=0,
+  /* Output formats */
+  GFF = 0, GFF3 = 0, X10 = 0, XML = 0, cDNA = 0, PSEQ = 0, tDNA = 0,
+  /* Verbose flag (memory/processing information) */
+  BEG=0, VRB=0,
+  /* Score for regions not-supported by protein homology */
+  NO_SCORE, 
+  /* Force single prediction: 1 gene */
+  SGE=0,
+  /* Detection of PolyPTracts in Acceptors */
+  PPT=0,
+  /* Detection of BranchPoints in Acceptors */
+  BP=0,
+  /* Detection of recursive splice sites */
+  RSS=0,
+  /* Detection of U12 introns */
+  U12=0,
+  /* Detection of U12gtag sites (acceptor uses BranchPoint)*/
+  U12GTAG=0,
+  /* Detection of U12atac sites (acceptor uses BranchPoint)*/
+  U12ATAC=0,
+  /* Detection of U2gcag sites */
+  U2GCAG=0,
+  /* Detection of U2gta donor sites */
+  U2GTA=0,
+  /* Detection of U2gtg donor sites */
+  U2GTG=0,
+  /* Detection of U2gty donor sites */
+  U2GTY=0,
+  /* Detection of PolyA Signal */
+  PAS=0,
+/* Length of flank around exons to subtract background RNA-seq signal */
+  BKGD_SUBTRACT_FLANK_LENGTH = 0;
+
+
+short
+  /* Splice classes: the number of compatible splice site combinations used in genamic for joining exons */
+  SPLICECLASSES = 1;
+ 
+long
+  /* User defined lower limit */
+  LOW=0,
+  /* User defined upper limit */
+  HI=0;
+
+float
+  /* Millions of reads mapped */
+MRM=15.0;
+
+/* Optional Predicted Gene Prefix */
+char  GenePrefix[MAXSTRING]="";
+  
+
+/* Increase/decrease exon weight value (exon score) */
+float EW = NOVALUE;
+float U12EW = 0; 
+float EvidenceEW = 0; 
+float EvidenceFactor = 1;
+float U12_SPLICE_SCORE_THRESH = -1000;
+float U12_EXON_SCORE_THRESH = -1000;
+
+/* Detection of recursive splice sites */
+float RSSMARKOVSCORE = 0;
+float RSSDON = RDT;
+float RSSACC = RAT;				  
+
+/* Generic maximum values: sites, exons and backup elements */
+long NUMSITES,NUMEXONS,MAXBACKUPSITES,MAXBACKUPEXONS,NUMU12SITES,NUMU12EXONS,NUMU12U12EXONS;
+
+/* Accounting time and results */
+account *m;
+
+/************************************************************************
+                            geneid MAIN program
+************************************************************************/
+
+int main (int argc, char *argv[])
+{
+  /* DNA sequence data structures */
+  FILE* seqfile;
+  char* Sequence;
+  char* RSequence;
+  long  LengthSequence;
+  
+  /* Current split ends */
+  long l1,l2;
+  long upperlimit;
+  long lowerlimit;
+  /* Forward semse data structures */
+  packSites* allSites;
+  packExons* allExons;
+  
+  /* Reverse sense data structures */
+  packSites* allSites_r;
+  packExons* allExons_r;
+  
+  /* Structures for sorting sites */
+  site* donorsites;
+  site* acceptorsites;
+  site* tssites = NULL;
+  site* tesites = NULL;
+
+  /* Table to sort predicted exons by acceptor */
+  exonGFF* exons; 
+  long nExons;
+  
+  /* External information: reannotation */
+  packExternalInformation* external;
+  packEvidence* evidence;
+  packHSP* hsp;
+  
+  /* Best partial predicted genes */
+  packGenes* genes;   
+  
+  /* Dumpster for backup operations between splits */
+  packDump* dumpster;
+  
+  /* Amino acid dictionary (genetic code) */
+  dict* dAA;
+  
+  /* geneid prediction parameters: data structures */
+  gparam* gp = NULL;
+  gparam** isochores;
+ 
+
+    
+  /* Input Filenames */
+  char  SequenceFile[FILENAMELENGTH],
+    ExonsFile[FILENAMELENGTH],
+    HSPFile[FILENAMELENGTH],
+    ParamFile[FILENAMELENGTH]="";
+  
+  /* Locus sequence name */ 
+  char Locus[LOCUSLENGTH];
+  char nextLocus[LOCUSLENGTH];
+  
+  /* Measure of C+G content to select the isochore */
+  packGC* GCInfo;
+  packGC* GCInfo_r;
+  int inigc, endgc;
+  float percentGC;
+  int currentIsochore;
+  int nIsochores; 
+  int reading;
+  int lastSplit;
+  char mess[MAXSTRING];
+
+  
+  /* Start memory trace -- for debugging memory leaks */
+  /* mtrace(); */
+
+  /** 0. Starting and reading options, parameters and sequence... **/
+  nExons = 0;
+  evidence = NULL;
+  hsp = NULL;
+  
+  /* 0.a. Previous checkpoint about length in splits and overlapping */
+  if (LENGTHSi <= OVERLAP)
+    printError("LENGTHSi must be greater than OVERLAP parameter (geneid.h)");
+  
+  /* 0.b. Initializing stats and time counters */
+  m = (account*)InitAcc();  
+  
+  /* 0.c. Read setup options */
+  readargv(argc,argv,ParamFile,SequenceFile,ExonsFile,HSPFile,GenePrefix);
+  printRes("\n\n\t\t\t** Running geneid 1.4 2003 geneid@crg.es **\n\n");
+
+  /* 0.d. Prediction of DNA sequence length to request memory */
+  LengthSequence = analizeFile(SequenceFile);
+  sprintf(mess,"DNA sequence file size = %ld bytes",LengthSequence);
+  printMess(mess);
+  
+  /* 0.e. Computing ratios for every type of signal and exons */
+  printMess("Computing Ratios");
+  SetRatios(&NUMSITES,
+            &NUMEXONS,
+            &MAXBACKUPSITES,
+            &MAXBACKUPEXONS,
+            LengthSequence);
+
+  /* Estimation of memory required to execute geneid */
+  if (BEG)
+    beggar(LengthSequence);
+  /** 1. Allocating main geneid data structures **/
+  printMess("Request Memory to Operating System\n");
+  
+  /* 1.a. Mandatory geneid data structures */
+  printMess("Request Memory Sequence\n");
+  Sequence      = (char*)         RequestMemorySequence(LengthSequence);
+  RSequence     = (char*)         RequestMemorySequence(LengthSequence);
+  printMess("Request Memory Sites\n");
+  allSites      = (packSites*)    RequestMemorySites();
+  allSites_r    = (packSites*)    RequestMemorySites();
+  printMess("Request Memory Exons\n");
+  allExons      = (packExons*)    RequestMemoryExons();
+  allExons_r    = (packExons*)    RequestMemoryExons();
+  printMess("Request Memory Sort Exons\n");
+  
+  exons         = (exonGFF*)      RequestMemorySortExons();
+  printMess("Request Memory Sort Sites\n");
+  donorsites    = (site*)         RequestMemorySortSites(); /* Temporary structure for sorting donor sites */
+  acceptorsites = (site*)         RequestMemorySortSites(); /* Temporary structure for sorting acceptor sites */
+  if (UTR){
+    tssites = (site*)         RequestMemorySortSites(); /* Temporary structure for sorting acceptor sites */
+    tesites = (site*)         RequestMemorySortSites(); /* Temporary structure for sorting acceptor sites */
+  }
+  printMess("Request Memory Isochores, etc.\n");
+  isochores     = (gparam**)      RequestMemoryIsochoresParams(); 
+  GCInfo        = (packGC*)       RequestMemoryGC();
+  GCInfo_r      = (packGC*)       RequestMemoryGC();
+  dAA           = (dict*)         RequestMemoryAaDictionary();
+  printMess("Request Memory External\n");
+  external      = (packExternalInformation*) RequestMemoryExternalInformation();
+  
+
+  /* 1.b. Backup information might be necessary between splits */
+  if (LengthSequence > LENGTHSi){
+    printMess("Request Memory Dumpster\n");
+    dumpster   = (packDump*)     RequestMemoryDumpster();
+  }else{
+    dumpster = NULL;
+  }
+  /** 2. Reading statistical model parameters file **/
+  printMess("Reading parameters..."); 
+  nIsochores = readparam(ParamFile, isochores);
+  if (U12){
+    if ((!U12GTAG)&&(!U12ATAC)){
+      U12GTAG = 0;
+      U12ATAC = 0;
+    }
+  }else{
+    U12GTAG = 0;
+    U12ATAC = 0;
+  }
+  /** 1. Allocating genes data structure (after the number of splice classes has been determined **/
+  genes = (packGenes*) RequestMemoryGenes();
+
+  /** 3. Starting processing: complete or partial prediction ? **/
+  if (GENEID)
+    {
+      /* A. Predicting signals, exons and genes in DNA sequences */
+      /* A.1. Reading external information I: annotations */
+      if (EVD)
+	{ 
+	  printMess("Reading evidence (annotations)...");
+	  external->nvExons = 
+	    ReadExonsGFF(ExonsFile, external, isochores[0]->D);
+	  sprintf(mess,"%ld annotations acquired from file\n", 
+		  external->nvExons); 
+	  printMess(mess);
+	}
+	
+      /* A.2. Reading external information II: homology information */
+      if (SRP)
+	{
+	  printMess("Reading homology information...");
+	  external->nHSPs = ReadHSP(HSPFile, external);
+	  sprintf(mess,"%ld HSPs acquired from file",
+		  external->nHSPs);
+	  printMess(mess); 
+	}
+	  
+      if (EVD || SRP)
+	{
+	  sprintf(mess,"External information acquired from %ld sequences\n",
+		  external->nSequences);
+	  printMess(mess); 
+	}
+
+      /** A.3. Input DNA sequences (perhaps more than one) **/
+      if ((seqfile = fopen(SequenceFile, "rb"))==NULL) 
+        printError("The input sequence file can not be accessed");
+	  
+      /* reading the locusname of sequence (in Fasta format) */
+      reading = IniReadSequence(seqfile,Locus);
+	  
+      while (reading != EOF)
+	{		  
+          printMess("Loading DNA sequence");
+	  reading = ReadSequence(seqfile, Sequence, nextLocus);
+		  		  
+          /* A.3. Prepare sequence to work on */
+          printMess("Processing DNA sequence");
+          LengthSequence = FetchSequence(Sequence, RSequence);
+	  OutputHeader(Locus, LengthSequence);
+
+	  /* A.4. Prepare external information */
+	  if (SRP)
+	    {
+	      printMess("Select homology information");
+	      hsp = (packHSP*) SelectHSP(external, Locus, LengthSequence);
+	      if (hsp == NULL)
+		sprintf(mess,"No information has been provided for %s\n",
+			Locus);
+	      else
+		sprintf(mess,"Using %ld HSPs in %s\n",
+			hsp->nTotalSegments,Locus);
+			  
+	      printMess(mess); 
+	    }
+
+	  if (EVD)
+	    {
+	      printMess("Select annotations");
+	      evidence = (packEvidence*) SelectEvidence(external,Locus);
+	      if (evidence == NULL)
+		sprintf(mess,"No information has been provided for %s\n",
+			Locus);
+	      else
+		sprintf(mess,"Using %ld annotations in %s\n",
+			evidence->nvExons,Locus);
+	      printMess(mess);
+	    }
+
+	  /* A.5. Processing sequence into several fragments if required */
+	  /* l1 is the left end and l2 is the right end in Sequence */
+	  /* The arguments HI and LO are converted into lower and upper limit coordinates and l1 and l2 are adjusted */
+	  upperlimit = LengthSequence-1;
+	  lowerlimit = 0;
+		  
+	  if ((HI > 0)&&(HI >= LOW)&&(HI < LengthSequence)){
+	    upperlimit = HI - 1;
+	  }else{ 
+	    upperlimit = LengthSequence-1;
+	  }
+	  if ((LOW > 0)&&(LOW <= upperlimit)){
+	    lowerlimit = LOW - 1;
+	  }else{lowerlimit = 0;}
+	  l1 = lowerlimit;
+	  l2 = MIN(l1 + LENGTHSi-1,LengthSequence-1);
+	  l2 = MIN(l2,upperlimit);
+	  /* Check to see if we are on last split */
+	  lastSplit = (l2 == upperlimit);		 		
+	  sprintf(mess,"Running on range %ld to %ld\n", 
+		  lowerlimit ,upperlimit); 
+	  printMess(mess);
+	  while((l1 < (upperlimit + 1 - OVERLAP)) || (l1 == 0)|| (l1 == lowerlimit))
+	    {
+	      /** B.1. Measure G+C content in the current fragment: l1,l2 **/
+	      GCScan(Sequence, GCInfo, l1, l2); 
+	      GCScan(RSequence, GCInfo_r, LengthSequence-1 - l2,LengthSequence-1 - l1); 
+
+	      /* G+C range: from 0 (l1) to l2 -l1 (l2) */
+	      inigc = l1 -l1;
+	      endgc = l2 -l1;
+	      percentGC = ComputeGC(GCInfo,inigc,endgc); 
+	      sprintf(mess,"G+C content in [%ld-%ld] is %f",l1, l2, percentGC);
+	      printMess(mess); 
+			  
+	      /* Choose the isochore to predict sites according to the GC level */
+	      currentIsochore = SelectIsochore(percentGC,isochores);
+	      gp = isochores[currentIsochore];
+	      sprintf(mess,"Selecting isochore %d", currentIsochore+COFFSET);
+	      printMess(mess);
+
+	      /* B.2. Prediction of sites and exons construction/filtering */
+	      if (FWD) 
+		{
+		  /* Forward strand predictions */ 
+		  sprintf(mess,"Running FWD  %s: %ld - %ld", Locus,l1,l2);
+		  printMess(mess);
+		  manager(Sequence, LengthSequence, 
+			  allSites, allExons, 
+			  l1, l2, lowerlimit, upperlimit,
+			  FORWARD, 
+			  external, hsp, gp,
+			  isochores,nIsochores,
+			  GCInfo,acceptorsites,donorsites,tssites,tesites);
+		}      
+	      if (RVS) 
+		{
+		  /* Reverse strand predictions */ 
+		  sprintf(mess,"Running Reverse  %s: %ld - %ld(%ld - %ld)", 
+			  Locus, LengthSequence-1 -l2, 
+			  LengthSequence-1 -l1,l1,l2);         
+		  printMess(mess);
+		  manager(RSequence, LengthSequence,
+			  allSites_r, allExons_r, 
+			  LengthSequence-1 - l2, 
+			  LengthSequence-1 - l1,
+			  LengthSequence-1 - upperlimit, LengthSequence-1 - lowerlimit,
+			  REVERSE, 
+			  external, hsp, gp,
+			  isochores,nIsochores,
+			  GCInfo_r,acceptorsites,donorsites,tssites,tesites);
+				  				  
+		  /* normalised positions: according to forward sense reading */
+		  RecomputePositions(allSites_r, LengthSequence);
+				  
+		  /* exchange acc and donor sites to preserve Acc < Don */
+		  SwitchPositions(allExons_r);
+		}
+
+	      /* B.3. Sort all of exons by left (minor) position */
+	      if (EVD && evidence != NULL)
+		{
+		  /* Searching evidence exons in this fragment */
+		  printMess("Searching annotations to be used in this fragment");
+		  SearchEvidenceExons(external,
+				      evidence, 
+				      (lastSplit)?l2:l2-OVERLAP);
+				  
+		  /* Unused annotations: out of range (info) */
+		  if (lastSplit)
+		    {
+		      sprintf(mess,"Leaving out last %ld evidences (out of range)",
+			      evidence->nvExons - external->i2vExons);
+		      printMess(mess);
+		    }
+		}
+			 
+	      nExons = allExons->nExons + allExons_r->nExons;
+	      if (EVD && evidence != NULL)
+		nExons = nExons + external->ivExons;
+
+	      /* BEGIN artificial exon: + and - */
+	      if (l1 == lowerlimit){
+		nExons = nExons + 2;
+	      }
+	      /* END artitificial exon: + and - */
+	      if (l2 == upperlimit){
+		nExons = nExons + 2;
+	      }
+/* 	      sprintf(mess,"l1: %ld   ll:%ld   l2: %ld   ul: %ld\n", l1,lowerlimit,l2,upperlimit); */
+/* 	      printMess(mess); */
+/* 	      /\* B.4. Printing current fragment predictions (sites and exons) *\/ */
+/* 	      Output(allSites, allSites_r, allExons, allExons_r,  */
+/* 		     exons, nExons, Locus, l1, l2, lowerlimit, Sequence, gp, dAA, GenePrefix);  */
+
+	      sprintf(mess,"Sorting %ld exons\n", nExons);  
+	      printMess(mess);
+			  
+	      /* Merge predicted exons with some evidence exons */
+	      SortExons(allExons, allExons_r, 
+			external,
+			evidence, 
+			exons, 
+			l1, l2, 
+			lowerlimit,
+			upperlimit);			  
+	      sprintf(mess,"Finished sorting %ld exons\n", nExons);  
+	      printMess(mess);
+			  
+	      /* Next block of annotations to be processed */
+	      if (EVD && evidence != NULL)
+		SwitchCounters(external);
+
+	      /* B.4. Printing current fragment predictions (sites and exons) */
+	      Output(allSites, allSites_r, allExons, allExons_r, 
+		     exons, nExons, Locus, l1, l2, lowerlimit, Sequence, gp, dAA, GenePrefix); 
+
+	      /* recompute stats about splice sites and exons */
+	      updateTotals(m,allSites,allSites_r,allExons,allExons_r);
+			  
+	      /* B.5. Calling to genamic for assembling the best gene */ 
+	      if (GENAMIC && nExons)
+		{
+
+		  genamic(exons, nExons, genes, gp);
+				  
+		  if (upperlimit - lowerlimit + 1 > LENGTHSi)/*  if (LengthSequence > LENGTHSi) */
+		    {
+		      /* clean hash table of exons */
+		      cleanDumpHash(dumpster->h);
+		    } 
+
+		  /* B.6. Backup operations of genes for the next split */
+		  if (!lastSplit)
+		    {
+		      /* backup of unused genes */
+		      printMess("Back-up of d-genes");
+		      BackupArrayD(genes, l2 - OVERLAP, gp, dumpster);
+					  
+		      /* back-up best partial genes */
+		      printMess("Back-up of best partial genes\n");
+		      BackupGenes(genes, gp->nclass, dumpster);
+		    }
+		}
+	      /* Computing new boundaries: next fragment in current sequence */
+	      l1 += LENGTHSi - OVERLAP;
+	      l2 = MIN(l1 + LENGTHSi -1, upperlimit);
+	      lastSplit = (l2 == upperlimit);
+	    } /* processing next fragment */
+		  
+	  /* A.6. Full sequence processed: displaying best predicted gene */
+	  if (GENAMIC)
+	    {	      
+	      /* Printing gene predictions */
+	      OutputGene(genes,
+			 (EVD && evidence != NULL)? 
+			 m->totalExons + evidence->nvExons : 
+			 m->totalExons, 
+			 Locus, Sequence, gp, dAA, GenePrefix);
+
+	      /* Reset best genes data structures for next input sequence */
+	      printMess("Cleaning gene structures and dumpster");
+	      cleanGenes(genes,gp->nclass,dumpster);
+	    }
+		  
+	  /* showing global stats about last sequence predicted */
+	  OutputStats(Locus);
+
+	  /* Reset evidence temporary counters */
+	  if (EVD && evidence != NULL)
+	    resetEvidenceCounters(external);
+
+	  cleanAcc(m);
+	  strcpy(Locus,nextLocus);
+	} /* endwhile(reading): next sequence to be processed... */
+    } /*endifgeneid*/
+  else
+    {
+      /* B. Only assembling genes from input exons */
+      	  
+      /* B.0. Reading DNA sequence to make the translations */
+      /* open the Sequence File */
+      if ((seqfile = fopen(SequenceFile, "rb"))==NULL) 
+        printError("The Sequence file can not be open for read");
+      
+      printMess("Reading DNA sequence");
+      reading = IniReadSequence(seqfile,Locus);
+      if (reading != EOF)
+	{
+	  reading = ReadSequence(seqfile, Sequence, nextLocus);
+	  LengthSequence = FetchSequence(Sequence, RSequence);
+	}
+	  
+      /* Header Output */
+      OutputHeader(Locus, LengthSequence);
+      
+      /* B.1. Reading exons in GFF format */
+      printMess("Reading exonsGFF from file");
+      external->nvExons = 
+	ReadExonsGFF(ExonsFile, external, isochores[0]->D);
+      sprintf(mess,"%ld exons acquired from file\n", 
+	      external->nvExons); 
+      printMess(mess);
+	  
+      if (external->nSequences > 1)
+	{
+	  sprintf(mess,"Exons in more than one different locus were detected (%ld sequences)\n", external->nSequences);
+	  printError(mess);
+	}
+	  
+      if (external->nvExons > 0) 
+	{ 
+	  /* B.2. Calling to genamic for assembling the best gene */
+	  genamic(external->evidence[0]->vExons, 
+		  external->evidence[0]->nvExons, 
+		  genes, isochores[0]);  
+	}
+      
+      /* B.3. Printing gene predictions */
+      OutputGene(genes, external->evidence[0]->nvExons, 
+		 Locus, Sequence, isochores[0], dAA, GenePrefix);
+    } /* end only gene assembling from exons file */
+  
+
+  /* 4. The End */
+  OutputTime();  
+  
+  exit(0);
+  return(0);
+}
+```
+
+<br></p>
+[Back to top](#top)
+</details>
+[Back to top](#top)
+</details>
+
+---
+
+<details close>
+<summary>GetSitesWithProfile.c</summary>
+<br>
+<details close>
+<summary>Description</summary>
+<p>
+<table width="700" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+Search by signal: prediction of start codons, acceptor splice sites and donor
+splice sites by using a Position Weighted Array (a position weight matrix where
+every position is a Markov chain instead of a simple nucleotide distribution
+function). Predicted signals score must be higher than a fixed cutoff score
+depending on the type. The recorded position for predicted signals is:
+A from (ATG) for starts, X from XGT for donors and X from AGX for acceptors.
+</font>
+</div>
+</td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>long  GetSitesWithProfile(char* s,
+                          profile* p,
+                          site* st, 
+                          long l1, 
+                          long l2) 
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Scan the input sequence applying the PWA to every fragment candidate to
+contain a true signal (length = profile.dimension). Applying the PWA: for
+every position i, look for the probability of finding the (i-k..i) oligonucleotide in
+this position, being the candidate a real signal, over the probability being
+a false signal. In every position, the Markov chain is different, and the core is the set of
+consecutive positions where the bias is complete (k fixed nucleotides
+with probability 0 or 1, i.e. the characteristic dinucleotide for donors is
+GT in the core). If the order of Markov chain is 0 or 1, to look up the Markov string
+is done directly, while a loop is required for order higher than 1
+(trinucleotides and so on). Candidate regions obtaining a higher than
+cutoff score are inserted into the result list (array). Returned the number
+of final predicted signals.
+</font>
+</div>
+</td>
+</tr></tbody></table>
+
+<br></p>
+
+[Back to top](#top)
+</details>
+<details close>
+<summary>Code</summary>
+
+```
+/*************************************************************************
+*                                                                        *
+*   Module: GetSitesWithProfile                                          *
+*                                                                        *
+*   Signal prediction by using a Position Weighted Array                 *
+*                                                                        *
+*   This file is part of the geneid 1.4 distribution                     *
+*                                                                        *
+*     Copyright (C) 2006 - Enrique BLANCO GARCIA                         *
+*                          Roderic GUIGO SERRA                           *
+*                          Tyler   ALIOTO                                * 
+*                                                                        *
+*  This program is free software; you can redistribute it and/or modify  *
+*  it under the terms of the GNU General Public License as published by  *
+*  the Free Software Foundation; either version 2 of the License, or     *
+*  (at your option) any later version.                                   *
+*                                                                        *
+*  This program is distributed in the hope that it will be useful,       *
+*  but WITHOUT ANY WARRANTY; without even the implied warranty of        *
+*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
+*  GNU General Public License for more details.                          *
+*                                                                        *
+*  You should have received a copy of the GNU General Public License     *
+*  along with this program; if not, write to the Free Software           * 
+*  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.             *
+*************************************************************************/
+
+/*  $Id: GetSitesWithProfile.c,v 1.11 2011-01-13 11:06:16 talioto Exp $  */
+
+#include "geneid.h"
+
+/* Function TRANS: char -> integer such that A=0, C=1, G=2 and T/U=2 */
+extern int TRANS[];
+
+/* Maximum allowed number of generic sites */
+extern long NUMSITES;
+
+long  GetSitesWithProfile(char* s,
+                          profile* p,
+                          site* st, 
+                          long l1, 
+                          long l2) 
+{
+  int i,j;
+  float score;
+  long ns,is;
+  long left,right;
+  int index;
+  
+  /* Final number of predicted signals (that type) */
+  ns = 0;
+  
+  /* 1. Searching sites between beginning of the sequence and p->offset */
+  if (!l1)
+    {
+      for (is = 0; is < p->offset && (ns<NUMSITES); is++)
+		{
+		  score=0.0;
+		  /* Applying part of the profile */
+		  for (i=p->offset-is, j=0; i < p->dimension; i++,j++) 
+			{
+			  /* i is the position inside the region */
+			  index = OligoToInt(s+j, p->order+1,5);
+			  
+			  if (index >= p->dimensionTrans)
+				score = score + -INFI;
+			  else
+				score = score + p->transitionValues[i][index];
+			}
+        
+		  score = p->afactor + (p->bfactor * score);
+		  if (score >= p->cutoff) 
+			{
+			  st[ns].Position = is + p->order;
+			  st[ns].Score=score;
+			  st[ns].class=U2;
+/* 			  strcpy(st[ns].subtype,sU2); */
+			  ns++;
+			}
+		}
+    }
+  
+  /* 2. Normal processing: predicting using the whole profile */
+  /* left and right are the true boundaries of prediction */
+  left  = MAX(0+p->order, l1 - p->offset);
+  right = l2 - p->offset;
+  s += left;
+  is = 0;     
+  /* Case A: Using Markov chain with order 0: PWM */
+  if (p->order == 0)
+    {
+      /* discovering splice sites with current profile */
+      while (*(s+p->dimension) && (is < right- left + 1) && (ns<NUMSITES))
+		{ 
+		  /* is = 0..right */
+		  score=0.0;
+		  for (i=0;i<p->dimension;i++)
+			{
+			  /* i is the position inside the region */
+			  index = TRANS[(int)(*(s + i))];
+			  if (index >= p->dimensionTrans)
+				score = score + -INFI;
+			  else
+				score = score + p->transitionValues[i][index];
+			}
+		  
+		  score = p->afactor + (p->bfactor * score);
+		  if (score >= p->cutoff) 
+			{
+			  st[ns].Position = left + is + p->offset;
+			  st[ns].Score=score;
+			  st[ns].class=U2;
+/* 			  strcpy(st[ns].subtype,sU2); */
+			  ns++;
+			}
+		  is++;
+		  s++;
+		}
+    }
+  /* case B: Using Markov chain with order 1: dinucleotides */
+  else if (p->order == 1)
+    {
+      /* discovering splice sites with current profile */
+      while (*(s+p->dimension) && (is < right- left + 1) && (ns<NUMSITES))
+		{ 
+		  /* is = 0..right */
+		  score=0.0;
+		  for (i=0;i<p->dimension;i++)
+			{
+			  /* i is the position inside the region */
+			  index = 5*TRANS[(int)(*(s + i -1))] + TRANS[(int)(*(s + i))];
+			  if (index >= p->dimensionTrans)
+				score = score + -INFI;
+			  else
+				score = score + p->transitionValues[i][index];
+			}
+		  
+		  score = p->afactor + (p->bfactor * score);
+		  if (score >= p->cutoff) 
+			{
+			  st[ns].Position = left + is + p->offset;
+			  st[ns].Score=score;
+			  st[ns].class=U2;
+/* 			  strcpy(st[ns].subtype,sU2); */
+			  ns++;
+			}
+		  is++;
+		  s++;
+		}
+    }
+  /* case C: Using Markov chain with order > 1 */
+  else
+    {
+      /* discovering splice sites with current profile */
+      while (*(s+p->dimension) && (is < right- left + 1) && (ns<NUMSITES))
+		{ 
+		  /* is = 0..right */
+		  score=0.0;
+		  for (i=0;i<p->dimension;i++)
+			{
+			  /* i is the position inside the region */
+			  /* 5 is used because there are A,C,G,T and N */
+			  index = OligoToInt(s + i - p->order, p->order+1,5);
+
+			  if (index >= p->dimensionTrans)
+				score = score + -INFI;
+			  else
+				score = score + p->transitionValues[i][index];
+			}
+		  
+		  score = p->afactor + (p->bfactor * score);
+		  if (score >= p->cutoff) 
+			{
+			  st[ns].Position = left + is + p->offset;
+			  st[ns].Score=score;
+			  st[ns].class=U2;
+/* 			  strcpy(st[ns].subtype,sU2); */
+			  ns++;
+			}
+		  is++;
+		  s++;
+		}
+    }
+  
+  if (ns >= NUMSITES)
+    printError("Too many predicted sites: decrease RSITES parameter");
+  
+  return(ns);
+}
+```
+
+<br></p>
+[Back to top](#top)
+</details>
+[Back to top](#top)
+</details>
+
+---
+
+<details close>
+<summary>GetStopCodons.c</summary>
+<br>
+<details close>
+<summary>Description</summary>
+<p>
+<table width="700" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+Search by signal: prediction of stop codons by using a Position Weighted
+Array (a position weight matrix where every position is a Markov chain
+instead of a simple nucleotide distribution function). Predicted stops
+score must be higher than a fixed cutoff score. For every stop
+the recorded position is the last coding nucleotide before the core
+TGA|TAG|TAA.
+</font>
+</div>
+</td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>long GetStopCodons(char* s,
+                   profile* p,
+                   site* sc, 
+                   long l1, 
+                   long l2) 
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Scan the input sequence applying the PWA to every fragment candidate to
+contain a true signal (length = profile.dimension). Applying the PWA: for
+every position i, look for the probability of finding the (i-k..i) oligonucleotide
+in this position, being the candidate a real signal, over the probability being
+a false signal. In every position, the Markov chain is different, and the core is the set of
+consecutive positions where the bias is complete (k fixed nucleotides
+with probability 0 or 1). If the order of Markov chain is 0 or 1, to look up the Markov string
+is done directly, while a loop is required for order higher than 1
+(trinucleotides and so on). Candidate regions obtaining a higher than
+cutoff score are inserted into the result list (array).
+Before finishing, stop codons at the end of sequence are computed as well
+on regions smaller than dimension of the profile.
+Returned the number of final predicted stops.
+</font>
+</div>
+</td>
+</tr></tbody></table>
+
+<br></p>
+
+[Back to top](#top)
+</details>
+<details close>
+<summary>Code</summary>
+
+```
+/*************************************************************************
+*                                                                        *
+*   Module: GetStopCodons                                                *
+*                                                                        *
+*   Stop codons prediction by using Position Weighted arrays             *
+*                                                                        *
+*   This file is part of the geneid 1.4 distribution                     *
+*                                                                        *
+*     Copyright (C) 2006 - Enrique BLANCO GARCIA                         *
+*                          Roderic GUIGO SERRA                           *
+*                          Tyler   ALIOTO                                * 
+*                                                                        *
+*  This program is free software; you can redistribute it and/or modify  *
+*  it under the terms of the GNU General Public License as published by  *
+*  the Free Software Foundation; either version 2 of the License, or     *
+*  (at your option) any later version.                                   *
+*                                                                        *
+*  This program is distributed in the hope that it will be useful,       *
+*  but WITHOUT ANY WARRANTY; without even the implied warranty of        *
+*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
+*  GNU General Public License for more details.                          *
+*                                                                        *
+*  You should have received a copy of the GNU General Public License     *
+*  along with this program; if not, write to the Free Software           * 
+*  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.             *
+*************************************************************************/
+
+/*  $Id: GetStopCodons.c,v 1.10 2011-01-13 11:06:16 talioto Exp $  */
+
+#include "geneid.h"
+
+/* Function TRANS: char -> integer such that A=0, C=1, G=2 and T/U=2 */
+extern int TRANS[];
+
+/* Maximum allowed number of generic sites */
+extern long NUMSITES;
+
+long GetStopCodons(char* s,
+                   profile* p,
+                   site* sc, 
+                   long l1, 
+                   long l2) 
+{
+  long ns,is;
+  float score;
+  int i,j;
+  
+  /* Strings defining Stop codons */
+  static char *stop[] =
+  {
+    "TAA",
+    "TAG",
+    "TGA"
+  };
+
+  char codon[LENGTHCODON+1];
+  long left,right;
+  int index;
+  
+  /* Final number of predicted stops */
+  ns = 0;
+  
+  /* 1. Searching sites between beginning of the sequence and p->offset */
+  if (!l1)
+    {
+      for (is = 0; is < p->offset && (ns<NUMSITES); is++)
+		{
+		  score=0.0;
+		  /* Applying part of the profile */
+		  for (i=p->offset-is, j=0; i < p->dimension; i++,j++) 
+			{
+			  /* i is the position inside the region */
+			  index = OligoToInt(s+j, p->order+1,5);
+			  
+			  if (index >= p->dimensionTrans)
+				score = score + -INFI;
+			  else
+				score = score + p->transitionValues[i][index];
+			}
+		  
+		  if (score >= p->cutoff) 
+			{
+			  sc[ns].Position = is + p->order;
+			  sc[ns].Score=score;
+			  sc[ns].class=U2;
+			  ns++;
+			}
+		}
+    }
+  
+  /* 2. Normal processing */
+  /* left and right are the true boundaries of prediction */
+  left  = MAX(0+p->order,l1 - p->offset);
+  right = l2 - p->offset;
+  s += left;
+  is = 0;     
+  
+  /* Case A: Using Markov chain with order 0: PWM */
+  if (p->order==0)
+    {
+      /* discovering splice sites with current profile */
+      while (*(s+p->dimension) && (is < right - left + 1) && (ns<NUMSITES))  
+		{
+		  /* The candidate region must contain the STOP in the right position */
+		  strncpy(codon,s+p->offset+1,LENGTHCODON);
+		  codon[LENGTHCODON]='\0';
+		  
+		  if (!strcmp(codon,stop[0]) ||
+			  !strcmp(codon,stop[1]) ||
+			  !strcmp(codon,stop[2])) 
+			{
+			  score=0.0;
+			  for (i=0;i<p->dimension;i++) 
+				{
+				  /* i is the position inside the region */
+				  index = TRANS[(int)(*(s + i))];
+				  if (index >= p->dimensionTrans)
+					score = score + -INFI;
+				  else
+					score = score + p->transitionValues[i][index];
+				}
+			  
+			  if (score >= p->cutoff) 
+				{
+				  /* Position given is last coding position before Stop */ 
+				  sc[ns].Position=left + is + p->offset;
+				  sc[ns].Score=score;
+				  sc[ns].class=U2;
+				  ns++;
+				}
+			} 
+		  is++;
+		  s++;
+		}
+    }   
+  /* Case B: Using Markov chain with order 1: dinucleotides */
+  else if (p->order==1)
+    {
+      /* discovering splice sites with current profile */
+      while (*(s+p->dimension) && (is < right - left + 1) && (ns<NUMSITES))  
+		{
+		  /* The candidate region must contain the STOP in the right position */
+		  strncpy(codon,s+p->offset+1,LENGTHCODON);
+		  codon[LENGTHCODON]='\0';
+		  
+		  if (!strcmp(codon,stop[0]) ||
+			  !strcmp(codon,stop[1]) ||
+			  !strcmp(codon,stop[2])) 
+			{
+			  score=0.0;
+			  for (i=0;i<p->dimension;i++) 
+				{
+				  /* i is the position inside the region */
+				  index = 5*TRANS[(int)(*(s + i -1))] + TRANS[(int)(*(s + i))];
+				  if (index >= p->dimensionTrans)
+					score = score + -INFI;
+				  else
+					score = score + p->transitionValues[i][index];
+				}
+			  
+			  if (score >= p->cutoff) 
+				{
+				  /* Position given is last coding position before Stop */ 
+				  sc[ns].Position=left + is + p->offset;
+				  sc[ns].Score=score;
+				  sc[ns].class=U2;
+				  ns++;
+				}
+			} 
+		  is++;
+		  s++;
+		}     
+    }
+  /* case C: Using Markov chain with order > 1 */
+  else
+    {
+	  /* discovering splice sites with current profile */
+      while (*(s+p->dimension) && (is < right - left + 1) && (ns<NUMSITES))  
+		{
+		  /* The candidate region must contain the STOP in the right position */
+		  strncpy(codon,s+p->offset+1,LENGTHCODON);
+		  codon[LENGTHCODON]='\0';
+		  
+		  if (!strcmp(codon,stop[0]) ||
+			  !strcmp(codon,stop[1]) ||
+			  !strcmp(codon,stop[2])) 
+			{
+			  score=0.0;
+			  for (i=0;i<p->dimension;i++) 
+				{
+				  /* i is the position inside the region */
+				  index = OligoToInt(s + i - p->order , p->order+1,5); 
+				  if (index >= p->dimensionTrans)
+					score = score + -INFI;
+				  else
+					score = score + p->transitionValues[i][index];
+				}
+			  
+			  if (score >= p->cutoff) 
+				{
+				  /* Position given is last coding position before Stop */ 
+				  sc[ns].Position=left + is + p->offset;
+				  sc[ns].Score=score;
+				  sc[ns].class=U2;
+				  ns++;
+				}
+			} 
+		  is++;
+		  s++;
+		} 
+    }
+  
+  /* 3. Remaining stops until the end of sequence. Set score to 0 for those */
+  if (!(s+p->dimension))
+    {
+      s=(s-is);
+      is+=p->offset;
+      
+      while (*(s+is) && (ns<NUMSITES))  
+		{
+		  /* The candidate region must contain the STOP in the right position */
+		  strncpy(codon,(s+is),LENGTHCODON);
+		  codon[LENGTHCODON]='\0';
+		  
+		  if (!strcmp(codon,stop[0]) || !strcmp(codon,stop[1]) || !strcmp(codon,stop[2]))
+			{
+			  /* Position given is last coding position before Stop */
+			  sc[ns].Position=is-1;  
+			  sc[ns].Score=0;
+			  sc[ns].class=U2;
+			  ns++;
+			} 
+		  is++;
+		}
+    }
+  
+  if (ns >= NUMSITES)
+    printError("Too many predicted sites: decrease RSITES parameter");
+  
+  return(ns);
+}
+```
+
+<br></p>
+[Back to top](#top)
+</details>
+[Back to top](#top)
+</details>
+
+---
+
+<details close>
+<summary>manager.c</summary>
+<br>
+<details close>
+<summary>Description</summary>
+<p>
+<table width="700" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+Control of signal and exon prediction and scoring functions, both in
+positive and negative strand processing, in a range (l1,l2). Main parameters
+are the input sequence (forward or reverse), length of sequence, coordinates
+of the ends of the fragment, the pack of sites and exons to be filled in,
+scoring model (isochores) and GC information precomputed before about G+C
+content on that split.
+</font>
+</div>
+</td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void manager(char *Sequence,
+             long LengthSequence,
+             packSites* allSites,
+             packExons* allExons,
+             long l1, long l2,
+             int Strand, 
+             packExternalInformation* external,
+             packHSP* hsp,
+             gparam* gp,
+             gparam** isochores,
+             int nIsochores,
+             packGC* GCInfo)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+<ul>
+<li>
+Stablishing limits in the fragment for signal prediction (and therefore
+the exon construction, as well) because of the overlapping processing of
+fragments in which exons must be predicted following an order and repeated
+exons are not allowed. Search by signal: start codons, acceptor and donor
+splice sites and stop codons.
+</li><li>
+Construction of exons: every feasible pair
+of left and right signals (specific depending on the exon type) will be
+used to build one exon as long as the parameter Max_donor_per_acceptor
+(maximum right signals used together with the same left signal to
+build different exons) in the current isochore is not reached.
+</li><li>
+Scoring exons according to the G+C content in the region around every exon.
+Due to the pre-processing step done before (packGC), there is no need to scan the
+sequence for each exon.
+</li></ul>
+<br></font><p><font size="2" face="arial black">
+NOTE: Reverse prediction implies recomputing signal positions according to
+the forward sense of the original sequence (remember they have been predicted
+reading the reverse sequence and therefore, having reverse coordinates).
+Moreover, left and right signals must be exchanged to preserve the property:
+left signal position &lt; right signal position.
+</font>
+</p></div>
+</td>
+</tr></tbody></table>
+
+<br></p>
+
+[Back to top](#top)
+</details>
+<details close>
+<summary>Code</summary>
+
+```
+/*************************************************************************
+*                                                                        *
+*   Module: manager                                                      *
+*                                                                        *
+*   Management of prediction actions: signals, exons and scores          *
+*                                                                        *
+*   This file is part of the geneid 1.4 distribution                     *
+*                                                                        *
+*     Copyright (C) 2006 - Enrique BLANCO GARCIA                         *
+*                          Roderic GUIGO SERRA                           *
+*                          Tyler   ALIOTO                                * 
+*                                                                        *
+*  This program is free software; you can redistribute it and/or modify  *
+*  it under the terms of the GNU General Public License as published by  *
+*  the Free Software Foundation; either version 2 of the License, or     *
+*  (at your option) any later version.                                   *
+*                                                                        *
+*  This program is distributed in the hope that it will be useful,       *
+*  but WITHOUT ANY WARRANTY; without even the implied warranty of        *
+*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
+*  GNU General Public License for more details.                          *
+*                                                                        *
+*  You should have received a copy of the GNU General Public License     *
+*  along with this program; if not, write to the Free Software           * 
+*  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.             *
+*************************************************************************/
+
+/* $Id: manager.c,v 1.15 2011-01-13 11:06:16 talioto Exp $ */
+
+#include "geneid.h"
+
+extern int scanORF;
+extern int PAS;
+extern int U12GTAG;
+extern int U12ATAC;
+extern int U2GCAG;
+extern int U2GTA;
+extern int U2GTG;
+extern int U2GTY;
+extern int RSS;
+extern int GENAMIC;
+extern int EFP;
+extern int EIP;
+extern int ETP;
+extern int ESP;
+extern int EOP;
+extern int EXP;
+extern int SRP;
+extern int UTR;
+
+extern long NUMSITES,NUMEXONS;
+
+/* Management of splice sites prediction and exon construction/scoring */
+void  manager(char *Sequence, 
+	      long LengthSequence,
+	      packSites* allSites,
+	      packExons* allExons,
+	      long l1, long l2, long lowerlimit, long upperlimit,
+	      int Strand,
+	      packExternalInformation* external,
+	      packHSP* hsp,
+	      gparam* gp,
+	      gparam** isochores,
+	      int nIsochores,
+	      packGC* GCInfo,
+	      site* acceptorsites,
+	      site* donorsites,
+	      site* tssites,
+	      site* tesites
+	      )
+{
+  char mess[MAXSTRING];
+
+  /* For sorting sites */
+/*   site* acceptorsites;  */
+/*   site* donorsites;  */
+  long l1a, l1b,
+	l2a, l2b,
+	l1c, l2c;
+
+  long cutPoint;
+ 
+  /* 0. Define boundaries of splice site prediction
+	 according to current split positions and strand selected */
+  if (Strand == FORWARD)
+    {
+      /* Forward sense */
+      /* Start codons and Acceptor sites limits */
+      l1a = l1;
+      l2a = (l2 == upperlimit)? l2 : l2 - OVERLAP;
+
+      /* Donor sites limits */
+      l1b = l1;
+      l2b = l2;
+
+      /* Stop codon limits */
+      l1c = l1;
+      l2c = l2;
+
+      /* Terminal/Single exons: */
+      /* are allowed if their Stop codon is placed behind cutPoint */
+      /* FWD: every stop codon might be used without problems */
+      cutPoint = l1;
+    }
+  else
+    {
+      /* Reverse sense */
+      /* Start codons and Acceptor sites limits */
+      l1a = l1;
+      l2a = l2;
+
+      /* Donor sites limits */
+      l1b = (l1 == lowerlimit)? l1: l1 + OVERLAP;
+      l2b = l2;
+
+      /* Stop codon limits */
+      l1c = l1;
+      l2c = l2;
+
+      /* Terminal/Single exons: */
+      /* are allowed if their Stop codon is placed behind cutPoint (RVS) */
+      /* RVS: reading from right to left the forward sense sequence */
+      cutPoint = (l1 == lowerlimit)? l1 : l1 + OVERLAP;
+    }
+
+/*   sprintf(mess,"Strand:%i\nl1a:%ld\nl1b:%ld\nl2a:%ld\nl2b:%ld\nl1c:%ld\nl2c:%ld\ncutPoint:%ld\n",Strand,l1a, l1b,l2a, l2b,l1c, l2c,cutPoint); */
+/*   printMess(mess); */
+
+  /* 0. Preprocss HSPs */
+  if (SRP){
+    ProcessHSPs(l1, l2, Strand, 
+		external, hsp);
+  }
+
+  /* 1. Predicting splice sites of current split of DNA sequence */ 
+  printMess ("Computing sites ...");
+
+  allSites->nStartCodons =
+    GetSitesWithProfile(Sequence,gp->StartProfile,allSites->StartCodons,l1a,l2a);
+  sprintf(mess, "Start Codons \t\t%8ld", allSites->nStartCodons);
+  printRes(mess);
+  
+  long numAccsites = 0;
+  
+  allSites->nAcceptorSites =
+    BuildAcceptors(Sequence,
+		   U2,
+		   sU2type,
+		   sU2,
+		   gp->AcceptorProfile,
+		   gp->PolyPTractProfile,
+		   gp->BranchPointProfile,
+		   allSites->AcceptorSites,
+		   l1a,l2a,numAccsites,NUMSITES,Strand,external);
+  
+  sprintf(mess, "Acceptor Sites \t\t%8ld", allSites->nAcceptorSites - numAccsites);
+  numAccsites = allSites->nAcceptorSites;
+  printRes(mess);
+
+  if (U12GTAG){ 
+	  allSites->nAcceptorSites =
+	    BuildU12Acceptors(Sequence,U12gtag,sU12type,
+					   sU12gtag,
+					   gp->U12gtagAcceptorProfile,
+					   gp->U12BranchPointProfile,
+					   gp->PolyPTractProfile,
+					   allSites->AcceptorSites,
+					   l1a,l2a,numAccsites,NUMSITES,Strand,external);
+
+	  sprintf(mess, "U12gtag Acceptor Sites \t%8ld", allSites->nAcceptorSites - numAccsites);
+	  numAccsites = allSites->nAcceptorSites;
+	  printRes(mess);
+  }
+  if (U12ATAC){ 
+	  allSites->nAcceptorSites =
+	    BuildU12Acceptors(Sequence,U12atac,sU12type,
+				 	   sU12atac,
+					   gp->U12atacAcceptorProfile,
+					   gp->U12BranchPointProfile,
+					   gp->PolyPTractProfile,
+					   allSites->AcceptorSites,
+					   l1a,l2a,numAccsites,NUMSITES,Strand,external);
+
+	  sprintf(mess, "U12atac Acceptor Sites \t%8ld", allSites->nAcceptorSites - numAccsites);
+	  numAccsites = allSites->nAcceptorSites;
+	  printRes(mess);
+  }  
+
+  long numDonsites = 0;
+
+  allSites->nDonorSites =
+    /* BuildDonors(Sequence,U2,sU2type,sU2, gp->DonorProfile,allSites->DonorSites,l1b,l2b,numDonsites,NUMSITES); */
+    BuildDonors(Sequence,U2,sU2type,sU2, gp->DonorProfile,allSites->DonorSites,l1b,l2b,numDonsites,NUMSITES,Strand,external);
+  sprintf (mess,"Donor Sites \t\t%8ld", allSites->nDonorSites);
+  numDonsites = allSites->nDonorSites;
+  printRes(mess);
+
+  if (U12GTAG){
+	  allSites->nDonorSites =
+	    BuildDonors(Sequence,U12gtag,sU12type,sU12gtag, gp->U12gtagDonorProfile,allSites->DonorSites,l1b,l2b,numDonsites,NUMSITES,Strand,external);
+	  sprintf (mess,"U12gtag Donor Sites \t%8ld", allSites->nDonorSites - numDonsites);
+	  numDonsites = allSites->nDonorSites;
+	  printRes(mess);
+  }
+  if (U12ATAC){
+	  allSites->nDonorSites =
+	    BuildDonors(Sequence, U12atac,sU12type,sU12atac, gp->U12atacDonorProfile,allSites->DonorSites,l1b,l2b,numDonsites,NUMSITES,Strand,external);
+	  sprintf (mess,"U12atac Donor Sites \t%8ld", allSites->nDonorSites - numDonsites);
+	  numDonsites = allSites->nDonorSites;
+	  printRes(mess);
+  }
+  if (U2GCAG){
+	  allSites->nDonorSites =
+	    BuildDonors(Sequence,U2, sU2type,sU2gcag, gp->U2gcagDonorProfile,allSites->DonorSites,l1b,l2b,numDonsites,NUMSITES,Strand,external);
+	  sprintf (mess,"U2gcag Donor Sites \t%8ld", allSites->nDonorSites - numDonsites);
+	  numDonsites = allSites->nDonorSites;
+	  printRes(mess);
+  }  
+  if (U2GTA){
+	  allSites->nDonorSites =
+    	BuildDonors(Sequence,U2,sU2type,sU2gta, gp->U2gtaDonorProfile,allSites->DonorSites,l1b,l2b,numDonsites,NUMSITES,Strand,external);
+	  sprintf (mess,"U2gta Donor Sites \t%8ld", allSites->nDonorSites - numDonsites);
+	  numDonsites = allSites->nDonorSites;
+	  printRes(mess);
+  }  
+  if (U2GTG){
+	  allSites->nDonorSites =
+    	BuildDonors(Sequence,U2,sU2type,sU2gtg, gp->U2gtgDonorProfile,allSites->DonorSites,l1b,l2b,numDonsites,NUMSITES,Strand,external);
+	  sprintf (mess,"U2gtg Donor Sites \t%8ld", allSites->nDonorSites - numDonsites);
+	  numDonsites = allSites->nDonorSites;
+	  printRes(mess);
+  }  
+  if (U2GTY){
+	  allSites->nDonorSites =
+    	BuildDonors(Sequence,U2,sU2type,sU2gty, gp->U2gtyDonorProfile,allSites->DonorSites,l1b,l2b,numDonsites,NUMSITES,Strand,external);
+	  sprintf (mess,"U2gty Donor Sites \t%8ld", allSites->nDonorSites - numDonsites);
+	  numDonsites = allSites->nDonorSites;
+	  printRes(mess);
+  }  
+
+  allSites->nStopCodons =
+	GetStopCodons(Sequence,gp->StopProfile, allSites->StopCodons,l1c,l2c);
+  sprintf (mess,"Stop Codons \t\t%8ld", allSites->nStopCodons);
+  printRes(mess);
+  
+  if ( U12GTAG || U12ATAC || U2GCAG || U2GTA || U2GTG || U2GTY ){
+    /* Predicted sites must be sorted by position */
+    printMess ("Sorting Donor and Acceptor sites ...");
+    SortSites(allSites->DonorSites,allSites->nDonorSites,donorsites,l1b,l2b);
+    SortSites(allSites->AcceptorSites,allSites->nAcceptorSites,acceptorsites,l1a,l2a);
+  }
+  allSites->nTS=0;
+  allSites->nTE=0;
+  if (UTR){
+    allSites->nTS =
+      GetTSS(allSites->TS,allSites->AcceptorSites, allSites->nAcceptorSites, external,hsp,Strand,LengthSequence,l1,l2);
+    sprintf(mess, "TS \t\t\t%8ld", allSites->nTS);
+    printRes(mess);
+    long numTE = 0;
+    if(PAS){allSites->nTE =
+	GetSitesWithProfile(Sequence,gp->PolyASignalProfile,allSites->TE,l1,l2);
+      sprintf(mess, "PolyA Signals \t\t%8ld", allSites->nTE);
+      numTE = allSites->nTE;
+      printRes(mess);
+    }
+    allSites->nTE =
+      GetTES(allSites->TE,allSites->DonorSites, allSites->nDonorSites,external,hsp,Strand,LengthSequence,l1,l2,numTE);
+    sprintf(mess, "TE \t\t\t%8ld", allSites->nTE);
+    printRes(mess);
+  }
+
+  /* Total number of predicted splice sites in this strand */
+  allSites->nSites =
+	allSites->nStartCodons +
+	allSites->nAcceptorSites +
+	allSites->nDonorSites +	
+	allSites->nStopCodons + 
+        allSites->nTS +
+        allSites->nTE;
+
+  sprintf(mess,"---------\t\t%8ld", allSites->nSites);
+  printRes(mess);
+  
+
+  if ( UTR ){
+    /* Predicted sites must be sorted by position */
+    printMess ("Sorting TSS/TES sites ...");
+    SortSites(allSites->TS,allSites->nTS,tssites,l1,l2);
+    SortSites(allSites->TE,allSites->nTE,tesites,l1,l2);
+  }
+  if (GENAMIC || (!GENAMIC && (EFP || EIP || ETP || ESP || EOP || EXP))){
+    /* 2. Building exons with splice sites predicted before */ 
+    printMess ("Computing exons ...");   
+  
+
+    allExons->nInitialExons =
+      BuildInitialExons(allSites->StartCodons,allSites->nStartCodons,
+			allSites->DonorSites,allSites->nDonorSites,
+			allSites->StopCodons,allSites->nStopCodons,
+			gp->MaxDonors,sFIRST,Sequence,
+			allExons->InitialExons,NUMEXONS);
+    sprintf(mess,"Initial Exons \t\t%8ld", allExons->nInitialExons);
+    printRes(mess); 
+
+    allExons->nInternalExons =
+      BuildInternalExons(allSites->AcceptorSites,allSites->nAcceptorSites,
+			 allSites->DonorSites,allSites->nDonorSites,
+			 allSites->StopCodons,allSites->nStopCodons,
+			 gp->MaxDonors,sINTERNAL,Sequence,
+			 allExons->InternalExons,NUMEXONS);
+    sprintf(mess,"Internal Exons \t\t%8ld", allExons->nInternalExons);
+    printRes(mess); 
+
+    if (RSS){
+      allExons->nZeroLengthExons =
+	BuildZeroLengthExons(allSites->AcceptorSites,allSites->nAcceptorSites,
+			     allSites->DonorSites,allSites->nDonorSites,
+			     allSites->StopCodons,allSites->nStopCodons,
+			     gp->MaxDonors,sZEROLENGTH,Sequence,
+			     allExons->ZeroLengthExons,NUMEXONS);
+      sprintf(mess,"Zero-Length Exons \t%8ld", allExons->nZeroLengthExons);
+      printRes(mess); 
+    }
+    allExons->nTerminalExons =
+      BuildTerminalExons(allSites->AcceptorSites,allSites->nAcceptorSites,
+			 allSites->StopCodons,allSites->nStopCodons,
+			 LengthSequence,cutPoint,sTERMINAL,Sequence,
+			 allExons->TerminalExons,NUMEXONS);
+    sprintf(mess,"Terminal Exons \t\t%8ld", allExons->nTerminalExons);
+    printRes(mess); 
+  
+    allExons->nSingles =
+      BuildSingles(allSites->StartCodons,allSites->nStartCodons,
+		   allSites->StopCodons,allSites->nStopCodons,
+		   cutPoint, Sequence,
+		   allExons->Singles);
+    sprintf(mess,"Single genes \t\t%8ld", allExons->nSingles);
+    printRes(mess); 
+    
+    if (UTR){
+      allExons->nUtrInitialExons =
+	BuildUTRExons(allSites->TS,allSites->nTS,
+		      allSites->DonorSites,allSites->nDonorSites,
+		      MAXUTRDONORS,MAXUTREXONLENGTH,cutPoint,sUTRFIRST,
+		      allExons->UtrInitialExons,NUMEXONS);
+      sprintf(mess,"UTR Initial Exons \t%8ld", allExons->nUtrInitialExons);
+      printRes(mess);
+
+      allExons->nUtrInitialHalfExons =
+	BuildUTRExons(allSites->TS,allSites->nTS,
+		      allSites->StartCodons,allSites->nStartCodons,
+		      MAXUTRDONORS,MAXUTREXONLENGTH,cutPoint,sUTRFIRSTHALF,
+		      allExons->UtrInitialHalfExons,NUMEXONS);
+      sprintf(mess,"UTR Initial Half Exons \t%8ld", allExons->nUtrInitialHalfExons);
+      printRes(mess);
+
+      allExons->nUtrInternalExons =
+	BuildUTRExons(allSites->AcceptorSites,allSites->nAcceptorSites,
+		      allSites->DonorSites,allSites->nDonorSites,
+		      MAXUTRDONORS,MAXUTREXONLENGTH,cutPoint,sUTRINTERNAL,
+		      allExons->UtrInternalExons,NUMEXONS);
+      sprintf(mess,"UTR Internal Exons \t%8ld", allExons->nUtrInternalExons);
+      printRes(mess); 
+
+      allExons->nUtr5InternalHalfExons =
+	BuildUTRExons(allSites->AcceptorSites,allSites->nAcceptorSites,
+		      allSites->StartCodons,allSites->nStartCodons,
+		      MAXUTRDONORS,MAXUTREXONLENGTH,cutPoint,sUTR5INTERNALHALF,
+		      allExons->Utr5InternalHalfExons,NUMEXONS);
+      sprintf(mess,"UTR 5' Int. Half Exons \t%8ld", allExons->nUtr5InternalHalfExons);
+      printRes(mess);  
+
+      allExons->nUtr3InternalHalfExons =
+	BuildUTRExons(allSites->StopCodons,allSites->nStopCodons,
+		      allSites->DonorSites,allSites->nDonorSites,
+		      MAXUTRDONORS,MAXNMDLENGTH,cutPoint,sUTR3INTERNALHALF,
+		      allExons->Utr3InternalHalfExons,NUMEXONS);
+      sprintf(mess,"UTR 3' Int. Half Exons \t%8ld", allExons->nUtr3InternalHalfExons);
+      printRes(mess);  
+
+      allExons->nUtrTerminalHalfExons =
+	BuildUTRExons(allSites->StopCodons,allSites->nStopCodons,
+		      allSites->TE,allSites->nTE,
+		      MAXUTRDONORS,MAX3UTREXONLENGTH,cutPoint,sUTRTERMINALHALF,
+		      allExons->UtrTerminalHalfExons,NUMEXONS);
+      sprintf(mess,"UTR Term. Half Exons \t%8ld", allExons->nUtrTerminalHalfExons);
+      printRes(mess);   
+
+      allExons->nUtrTerminalExons =
+	BuildUTRExons(allSites->AcceptorSites,allSites->nAcceptorSites,
+		      allSites->TE,allSites->nTE,
+		      MAXUTRDONORS,MAX3UTREXONLENGTH,cutPoint,sUTRTERMINAL,
+		      allExons->UtrTerminalExons,NUMEXONS);
+      sprintf(mess,"UTR Terminal Exons \t%8ld", allExons->nUtrTerminalExons);
+      printRes(mess); 
+ 
+    }
+
+    if (scanORF)
+      {
+	allExons->nORFs =
+	  BuildORFs(allSites->StopCodons,allSites->nStopCodons,
+		    allSites->StopCodons,allSites->nStopCodons,
+		    cutPoint, Sequence,
+		    allExons->ORFs);
+	sprintf(mess,"ORFs \t\t\t%8ld", allExons->nORFs);
+	printRes(mess); 
+      }
+    else
+      allExons->nORFs = 0;
+
+    /* 3. Scoring and Filtering Exons */
+    ScoreExons(Sequence, allExons, 
+	       l1, l2, Strand, 
+	       external, hsp,
+	       isochores,nIsochores,
+	       GCInfo);
+  
+    /* Total number of built exons in this strand */
+    allExons->nExons =
+      allExons->nInitialExons +
+      allExons->nInternalExons +
+      allExons->nZeroLengthExons +
+      allExons->nTerminalExons +
+      allExons->nSingles +
+      allExons->nORFs +
+      allExons->nUtrInitialExons +
+      allExons->nUtrInitialHalfExons +
+      allExons->nUtrInternalExons +
+      allExons->nUtr5InternalHalfExons +
+      allExons->nUtr3InternalHalfExons +
+      allExons->nUtrTerminalExons +
+      allExons->nUtrTerminalHalfExons;
+
+    sprintf(mess,"---------\t\t%8ld", allExons->nExons);
+    printRes(mess); 
+  }
+}
 ```
 
 <br></p>
