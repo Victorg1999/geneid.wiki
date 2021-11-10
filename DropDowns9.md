@@ -7223,6 +7223,3836 @@ void  manager(char *Sequence,
 <br>
 <details close>
 <summary>Description</summary>
+<p>
+<table width="700" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+Output management: according to the options selected by the user, display the
+results, information about processing (if verbose), and errors.
+</font>
+</div>
+</td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void printMess(char* s)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Display information about geneid running (if verbose).
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void printRes(char* s)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Display information about geneid results and statistics (if verbose).
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void printError(char* s)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Display errors happened during geneid running (aborted).
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void printReadingInfo(char* s)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Display number of nucleotides read from input DNA sequence.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void PrintProfile (profile* p, char* signal)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Print Position Weight Array parameters: type, offset, dimension,
+Markov order and cutoff.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void OutputHeader(char* locus, long l)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Display information about DNA input sequence loaded (length, locus). Output
+headers depending on the format selected: GFF, XML or geneid.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void Output(packSites* allSites,
+            packSites* allSites_r,
+            packExons* allExons,
+            packExons* allExons_r,
+            exonGFF* exons,
+            long nExons,
+            char* Locus,
+            long l1,
+            long l2,
+            char* Sequence,
+            gparam* gp,
+            dict* dAA)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Display results in the proper format according to user preferences: sites
+and exons (separated strands) and/or the set of predicted (and sorted) exons.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void OutputGene(packGenes* pg,
+                long nExons,
+                char* Locus,
+                char* Sequence,
+                gparam* gp,
+                dict* dAA)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Output the best predicted genes by calling to CookingGenes routine.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void OutputStats(char* Locus)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Display the overall amount of (every type) predicted sites and exons.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void OutputTime()
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Display the total time used to process the input sequence (CPU and user time).
+</font>
+</div>
+</td>
+</tr></tbody></table>
+
+<br></p>
+
+[Back to top](#top)
+</details>
+<details close>
+<summary>Code</summary>
+
+```
+/*************************************************************************
+*                                                                        *
+*   Module: Output                                                       *
+*                                                                        *
+*   Management: displaying results                                       *
+*                                                                        *
+*   This file is part of the geneid 1.4 distribution                     *
+*                                                                        *
+*     Copyright (C) 2006 - Enrique BLANCO GARCIA                         *
+*                          Roderic GUIGO SERRA                           *
+*                          Tyler   ALIOTO                                * 
+*                                                                        *
+*  This program is free software; you can redistribute it and/or modify  *
+*  it under the terms of the GNU General Public License as published by  *
+*  the Free Software Foundation; either version 2 of the License, or     *
+*  (at your option) any later version.                                   *
+*                                                                        *
+*  This program is distributed in the hope that it will be useful,       *
+*  but WITHOUT ANY WARRANTY; without even the implied warranty of        *
+*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
+*  GNU General Public License for more details.                          *
+*                                                                        *
+*  You should have received a copy of the GNU General Public License     *
+*  along with this program; if not, write to the Free Software           * 
+*  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.             *
+*************************************************************************/
+
+/*  $Id: Output.c,v 1.20 2011-01-13 11:06:16 talioto Exp $  */
+
+#include "geneid.h"
+extern int U12GTAG;
+extern int U12ATAC;
+extern int VRB;
+
+extern int SFP, SDP, SAP, STP,
+           EFP, EIP, ETP, EXP, ESP,EOP,
+           FWD, RVS, EVD, UTR,
+           GENAMIC, GENEID,
+           GFF, GFF3, XML;
+
+extern account *m;
+
+/* Printing messages (information) */
+void printMess(char* s)
+{
+  if (VRB)
+    fprintf (stderr, "> %s\n",s);
+}
+
+/* Printing stats and results (information) */
+void printRes(char* s)
+{
+  if (VRB)
+    fprintf (stderr, "\t%s\n",s);
+}
+
+/* Printing error messages */
+void printError(char* s)
+{
+  fprintf(stderr,"Error: %s\n",s);
+  exit(1);
+}
+
+/* Printing messages (nucleotides read) */
+void printReadingInfo(char* s)
+{
+  if (VRB)
+    fprintf (stderr, "%s\n",s);
+}
+
+/* Printing messages (parameters read for PWA - signal prediction) */
+void PrintProfile (profile* p, char* signal)
+{
+  char mess[MAXSTRING];
+
+  sprintf(mess, 
+		  "Reading... %s:\t%d\t%d\t%d\t(%ld)\t%5.2f", 
+		  signal,
+		  p->dimension, 
+		  p->offset, 
+		  p->order,
+		  p->dimensionTrans,
+		  p->cutoff);
+  
+  printMess(mess);
+}
+
+/* Output: header for results displayed immediately */
+void OutputHeader(char* locus, long l)
+{
+  char* s;
+  char mess[MAXSTRING];
+
+  /* 0. Size checkpoint and information */
+  if (!l)
+     {
+	   sprintf(mess,"%s: sequence is empty",locus);     
+	   printError(mess);
+     }
+  else
+	{
+	  sprintf(mess,"%s: %ld nucleotides\n",locus,l);     
+	  printMess(mess);
+	}
+  
+  /* 1. Extract the starting time to display */
+  s = ctime(&m->tStart);
+  
+  /* 2. Output headers: gff, geneid or xml format */
+  
+  if (GFF3){
+    printf("##gff-version 3\n");
+  } else {
+  	if (GFF)
+    printf("## gff-version 2\n");
+  }
+  
+  if (XML)
+    {
+      /* XML format header */
+      printf("<?xml version=\"1.0\" ?>\n");  
+      printf("<!DOCTYPE prediction SYSTEM \"geneid.dtd\">\n");
+      s[strlen(s)-1] = '\0';  
+      printf("<prediction locus=\"%s\" length=\"%ld\" source=\"%s\" date=\"%s\"",
+			 locus,l,VERSION,s);
+    }   
+  else
+    {
+      /* gff and geneid formats */
+      s[strlen(s)-1] = '\n';
+      if (GFF3){  
+	  	printf("# date %s",s);
+      	printf("# source-version: %s -- geneid@crg.es\n",VERSION);
+      	printf("##sequence-region %s 1 %ld\n",locus,l);
+	  } else {
+	  	printf("## date %s",s);
+      	printf("## source-version: %s -- geneid@crg.es\n",VERSION);
+      	printf("# Sequence %s - Length = %ld bps\n",locus,l);
+	  }
+    }
+}
+
+/* Display some predictions results according to the options selected */
+void Output(packSites* allSites,
+            packSites* allSites_r,
+            packExons* allExons,
+            packExons* allExons_r,
+            exonGFF* exons,
+            long nExons,
+            char* Locus,
+            long l1,
+            long l2,
+            long lowerlimit,
+            char* Sequence,
+            gparam* gp,
+            dict* dAA, 
+	    char* GenePrefix)
+{
+  /* 1. Printing Forward */
+  if (FWD)
+    {
+      printMess("Printing forward selected elements");
+	  
+      /* sites */
+      if (SFP) 
+		PrintSites(allSites->StartCodons, allSites->nStartCodons,
+				   STA, Locus, FORWARD, l1, l2, lowerlimit, Sequence, gp->StartProfile);
+      if (SAP){
+		PrintSites(allSites->AcceptorSites, allSites->nAcceptorSites,
+				   ACC, Locus, FORWARD, l1, l2, lowerlimit, Sequence, gp->AcceptorProfile);
+	  }
+      if (SDP){
+		PrintSites(allSites->DonorSites, allSites->nDonorSites,
+				   DON, Locus, FORWARD, l1, l2, lowerlimit, Sequence, gp->DonorProfile);	   
+	  }
+      if (STP){
+		PrintSites(allSites->StopCodons, allSites->nStopCodons,
+				   STO, Locus, FORWARD, l1, l2, lowerlimit, Sequence, gp->StopProfile);
+      }
+      if (UTR && SFP){
+		PrintSites(allSites->TS, allSites->nTS,
+				   TSS, Locus, FORWARD, l1, l2, lowerlimit, Sequence, gp->DonorProfile);
+      }
+      if (UTR && STP){
+		PrintSites(allSites->TE, allSites->nTE,
+				   TES, Locus, FORWARD, l1, l2, lowerlimit, Sequence, gp->AcceptorProfile);
+      }
+      /* exons */
+      if (EFP){
+		PrintExons(allExons->InitialExons,allExons->nInitialExons,
+				   FIRST, Locus, l1, l2, Sequence, dAA, GenePrefix);
+      }
+	  if (EIP){
+		PrintExons(allExons->InternalExons,allExons->nInternalExons,
+				   INTERNAL, Locus, l1, l2, Sequence, dAA, GenePrefix);
+		PrintExons(allExons->ZeroLengthExons,allExons->nZeroLengthExons,
+				   ZEROLENGTH, Locus, l1, l2, Sequence, dAA, GenePrefix);
+      }
+	  if (ETP){
+		PrintExons(allExons->TerminalExons,allExons->nTerminalExons,
+				   TERMINAL, Locus, l1, l2, Sequence, dAA, GenePrefix);
+      }
+	  if (ESP)
+		PrintExons(allExons->Singles,allExons->nSingles,
+				   SINGLE, Locus, l1, l2, Sequence, dAA, GenePrefix);
+      if (EOP)
+		PrintExons(allExons->ORFs,allExons->nORFs,
+				   ORF, Locus, l1, l2, Sequence, dAA, GenePrefix);
+    }
+  
+  /* 2. Printing Reverse */
+  if (RVS)
+    {
+      printMess("Printing reverse selected elements\n");
+	  
+      /* sites */ 
+      if (SFP)
+		PrintSites(allSites_r->StartCodons,allSites_r->nStartCodons,STA,
+				   Locus,REVERSE, l1, l2, lowerlimit, Sequence, gp->StartProfile);
+      if (SAP){
+		PrintSites(allSites_r->AcceptorSites, allSites_r->nAcceptorSites,
+				   ACC, Locus, REVERSE, l1, l2, lowerlimit, Sequence, gp->AcceptorProfile);
+	  }
+      if (SDP){
+		PrintSites(allSites_r->DonorSites, allSites_r->nDonorSites,
+				   DON, Locus, REVERSE, l1, l2, lowerlimit, Sequence, gp->DonorProfile);
+	  }
+      if (STP){
+		PrintSites(allSites_r->StopCodons,allSites_r->nStopCodons,STO,
+				   Locus,REVERSE, l1, l2, lowerlimit, Sequence, gp->StopProfile);
+      }
+      if (UTR && SFP){
+		PrintSites(allSites_r->TS, allSites_r->nTS,
+				   TSS, Locus, REVERSE, l1, l2, lowerlimit, Sequence, gp->StartProfile);
+      }
+      if (UTR && STP){
+		PrintSites(allSites_r->TE, allSites_r->nTE,
+				   TES, Locus, REVERSE, l1, l2, lowerlimit, Sequence, gp->StopProfile);
+      }
+      /* exons */
+      if (EFP){
+		PrintExons(allExons_r->InitialExons,allExons_r->nInitialExons,
+				   FIRST, Locus, l1, l2, Sequence, dAA, GenePrefix);
+      }
+	  if (EIP){
+		PrintExons(allExons_r->InternalExons,allExons_r->nInternalExons,
+				   INTERNAL, Locus, l1, l2, Sequence, dAA, GenePrefix);
+		PrintExons(allExons_r->ZeroLengthExons,allExons_r->nZeroLengthExons,
+				   ZEROLENGTH, Locus, l1, l2, Sequence, dAA, GenePrefix);
+      }
+	  if (ETP){
+		PrintExons(allExons_r->TerminalExons,allExons_r->nTerminalExons,
+				   TERMINAL, Locus, l1, l2, Sequence, dAA, GenePrefix);
+      }
+      if (ESP)
+		PrintExons(allExons_r->Singles,allExons_r->nSingles,
+				   SINGLE, Locus, l1, l2, Sequence, dAA, GenePrefix);
+      if (EOP)
+		PrintExons(allExons_r->ORFs,allExons_r->nORFs,
+				   ORF, Locus, l1, l2, Sequence, dAA, GenePrefix);
+    }
+  
+  /* 3. Print all exons */
+  if (EXP) 
+    {
+      printMess("Printing all predicted Exons of current split\n");   
+      PrintExons(exons, nExons, FIRST + INTERNAL + TERMINAL + SINGLE + ORF, 
+				 Locus, l1, l2, Sequence, dAA, GenePrefix);
+    }
+}
+
+/* Print best genes using selected format */
+void OutputGene(packGenes* pg,
+                long nExons,
+                char* Locus,
+                char* Sequence,
+                gparam* gp,
+                dict* dAA,
+		char* GenePrefix)
+{
+  /* Retrieving the best predicted genes recursively */
+  if (nExons>0)
+    {
+      printMess("Recovering gene-solution...");
+      CookingGenes(pg->GOptim, Locus, Sequence, gp, dAA, GenePrefix);
+      if (XML)
+		printf("</prediction>\n");
+    }
+  else
+	if (XML)
+	  printf(" genes=\"0\" score =\"0.00\">\n</prediction>\n");	
+}
+
+/* Display information about stats of predicted sites and exons */
+void OutputStats(char* Locus)
+{
+  char mess[MAXSTRING];
+  
+  if (GENEID)
+    {
+      sprintf(mess,"\n\tStats (Sequence %s)",Locus);
+      printRes(mess);
+      
+      printRes("___________________________________________________________________________________________________________\n");
+	  
+      sprintf(mess,"%8s\t%8s\t%8s\t%8s\t%8s\t%8s\t%8s",
+	      sFIRST,sINTERNAL,sTERMINAL,sSINGLE,sORF,sZEROLENGTH,"UTR");
+      
+      printRes(mess);
+      printRes("___________________________________________________________________________________________________________\n");
+	  
+      sprintf(mess,"%8ld\t%8ld\t%8ld\t%8ld\t%8ld\t%8ld\t%8ld\n",      
+	      m->first, 
+	      m->internal, 
+	      m->terminal,
+	      m->single,
+	      m->orf,
+	      m->zle,
+	      m->utr); 
+      printRes(mess);
+	  
+      sprintf(mess,"%8ld\t%8ld\t%8ld\t%8ld\t%8ld\t%8ld\t%8ld\n",      
+	      m->first_r, 
+	      m->internal_r, 
+	      m->terminal_r,
+	      m->single_r,
+	      m->orf_r,
+	      m->zle_r,
+	      m->utr_r);      
+      printRes(mess);
+	  
+      sprintf(mess,"TOTAL: %ld predicted exons\n",
+			  m->totalExons);
+      
+      printRes(mess);
+    }
+}
+
+/* Computing running time by using accounting information */
+void OutputTime()
+{
+  time_t tEnd;
+  int t;
+  float caux;
+  char mess[MAXSTRING];
+
+  /* Final time */
+  /* Real time */
+  (void) time(&tEnd);
+  /* CPU time */
+  caux = (float)clock() / (float)CLOCKS_PER_SEC;
+
+  t = (int) tEnd - m->tStart;
+
+  /* Correction */
+  if (t < caux)
+    t++;
+
+  printRes("___________________________________________________________________________________________________________\n");
+  
+  sprintf(mess,"CPU time: \t%.3f secs",caux);
+  printRes(mess);
+  
+  sprintf(mess,"Total time: \t%d secs(%.2f mins)\n\n",t,(float)t/MINUTE);
+  printRes(mess);
+}
+```
+
+<br></p>
+[Back to top](#top)
+</details>
+
+[Back to top](#top)
+
+</details>
+
+---
+
+<details close>
+<summary>PrintExons.c</summary>
+<br>
+<details close>
+<summary>Description</summary>
+<p>
+<table width="700" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+Output predicted exons, selecting the proper format according to the
+setup options and whether the exon is part of a gene (gff/xml/geneid)
+or not (gff/geneid).
+</font>
+</div>
+</td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void PrintExon(exonGFF *e, char Name[], char* s, dict* dAA)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Print a exon, previously translated into amino acids, using the proper
+output format taking into account the positions plus offsets (corrections),
+if exon is not an annotation.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void PrintExons (exonGFF *e,
+                 long ne,
+                 int type,
+                 char Name[],
+                 long l1, long l2,
+                 char* Sequence,
+                 dict* dAA)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Print a list of exons by using the proper output format.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void PrintGExon(exonGFF *e,
+                char Name[],
+                char* s,
+                dict* dAA,
+                long ngen,
+                int AA1,
+                int AA2,
+                int nAA)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Print an exon which is part of a gene (identifer, amino acid positions) in
+gff/geneid format. For annotations, type field is different.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void PrintXMLExon(exonGFF *e,
+                  char Name[],
+                  long ngen,
+                  long nExon,
+                  int type1,
+                  int type2,
+                  int nExons) 
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Print an exon which is part of a gene by using the XML format.
+</font>
+</div>
+</td>
+</tr></tbody></table>
+
+<br></p>
+
+[Back to top](#top)
+</details>
+<details close>
+<summary>Code</summary>
+
+```
+/*************************************************************************
+*                                                                        *
+*   Module: PrintExons                                                   *
+*                                                                        *
+*   Formatted printing of predicted exons                                *
+*                                                                        *
+*   This file is part of the geneid 1.4 distribution                     *
+*                                                                        *
+*     Copyright (C) 2006 - Enrique BLANCO GARCIA                         *
+*                          Roderic GUIGO SERRA                           *
+*                          Tyler   ALIOTO                                * 
+*                                                                        *
+*  This program is free software; you can redistribute it and/or modify  *
+*  it under the terms of the GNU General Public License as published by  *
+*  the Free Software Foundation; either version 2 of the License, or     *
+*  (at your option) any later version.                                   *
+*                                                                        *
+*  This program is distributed in the hope that it will be useful,       *
+*  but WITHOUT ANY WARRANTY; without even the implied warranty of        *
+*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
+*  GNU General Public License for more details.                          *
+*                                                                        *
+*  You should have received a copy of the GNU General Public License     *
+*  along with this program; if not, write to the Free Software           * 
+*  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.             *
+*************************************************************************/
+
+/*  $Id: PrintExons.c,v 1.27 2011-01-13 11:06:16 talioto Exp $  */
+
+#include "geneid.h"
+
+extern int GFF;
+extern int GFF3;
+extern int BP;
+extern int PPT;
+extern int U12;
+extern int SRP;
+extern int UTR;
+extern float EvidenceFactor;
+extern float EvidenceEW;
+extern float MRM;
+
+
+
+/* Print a predicted exon from a list of exons */
+void PrintExon(exonGFF *e, char Name[], char* s, dict* dAA, char* GenePrefix)
+{
+  char sAux[MAXAA];
+  char* rs;
+  long p1, p2;
+  float kb = 1000.000;
+  int nAA = 0;
+  char attribute[MAXSTRING] = "";
+  char tmpstr[MAXSTRING] = "";
+/*   char saux[MAXTYPE]; */
+/*   char saux2[MAXTYPE]; */
+  
+  /* Acquiring real positions of exon */
+  p1 = e->Acceptor->Position + e->offset1 - COFFSET;
+  p2 = e->Donor->Position + e->offset2 - COFFSET;
+  
+  /* Translation of exon nucleotides into amino acids */
+  strcpy(sAux,"\0");
+  if((e->Donor->Position >= e->Acceptor->Position)&&(!strcmp(e->Type,sSINGLE)||!strcmp(e->Type,sFIRST)||!strcmp(e->Type,sINTERNAL)||!strcmp(e->Type,sTERMINAL))){
+    if (e->Strand == '+')
+      /* Translate codons to amino acids */
+      nAA = Translate(p1,p2,
+		      e->Frame,
+		      (3 - e->Remainder)%3,
+		      s, dAA, sAux);
+    else
+      {
+	/* Reverse strand exon */
+	if ((rs = (char*) calloc(p2-p1+2,sizeof(char))) == NULL)
+	  printError("Not enough memory: translating reverse exon");
+      
+	/* Reversing and complementing the exon sequence */
+	ReverseSubSequence(p1, p2, s, rs);
+      
+	/* Translate codons to aminoacids */
+	nAA = Translate(0,p2-p1,
+			e->Frame,
+			(3 - e->Remainder)%3,
+			rs, dAA, sAux);
+	free(rs);
+      }
+  }
+  /* According to selected options formatted output */
+
+  if (GFF3)
+    {
+      if (! e->evidence){
+	if (e->Strand == cFORWARD){
+	  if (!strcmp(e->Type,sFIRST)){
+	    sprintf(tmpstr,";start_score=%1.2f;donor_score=%1.2f;donor=%s",e->Acceptor->Score,e->Donor->Score,e->Donor->subtype);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sINTERNAL)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f;acceptor_profile_score=%1.2f;acceptor=%s;donor_score=%1.2f;donor=%s",e->Acceptor->Score,e->Acceptor->ScoreAccProfile,e->Acceptor->subtype,e->Donor->Score,e->Donor->subtype);strcat(attribute,tmpstr);
+	    if (PPT){
+	      sprintf(tmpstr,";ppt_score=%1.2f;ppt_pos=%i",e->Acceptor->ScorePPT,e->Acceptor->PositionPPT);strcat(attribute,tmpstr);
+	    }
+	    if ((BP && e->Donor->class == U2)||(e->Acceptor->class != U2)){
+	      sprintf(tmpstr,";bp_score=%1.2f;bp_pos=%i",e->Acceptor->ScoreBP,e->Acceptor->PositionBP);strcat(attribute,tmpstr);
+	    }
+	  }
+	  if (!strcmp(e->Type,sTERMINAL)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f;acceptor_profile_score=%1.2f;acceptor=%s",e->Acceptor->Score,e->Acceptor->ScoreAccProfile,e->Acceptor->subtype);strcat(attribute,tmpstr);
+	    if (PPT){
+	      sprintf(tmpstr,";ppt_score=%1.2f;ppt_pos=%i",e->Acceptor->ScorePPT,e->Acceptor->PositionPPT);strcat(attribute,tmpstr);
+	    }
+	    if ((BP && e->Donor->class == U2)||(e->Acceptor->class != U2)){
+	      sprintf(tmpstr,";bp_score=%1.2f;bp_pos=%i",e->Acceptor->ScoreBP,e->Acceptor->PositionBP);strcat(attribute,tmpstr);
+	    }
+	  }
+	  if (!strcmp(e->Type,sSINGLE)){
+	    sprintf(tmpstr,";start_score=%1.2f",e->Acceptor->Score);strcat(attribute,tmpstr);
+	  }
+	  
+	}else{
+	  if (!strcmp(e->Type,sFIRST)){
+	    sprintf(tmpstr,";start_score=%1.2f;donor_score=%1.2f;donor=%s",e->Donor->Score,e->Acceptor->Score,e->Acceptor->subtype);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sINTERNAL)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f;acceptor_profile_score=%1.2f;acceptor=%s;donor_score=%1.2f;donor=%s",e->Donor->Score,e->Donor->ScoreAccProfile,e->Donor->subtype,e->Acceptor->Score,e->Acceptor->subtype);strcat(attribute,tmpstr);
+	    if (PPT){
+	      sprintf(tmpstr,";ppt_score=%1.2f;ppt_pos=%i",e->Donor->ScorePPT,e->Donor->PositionPPT);strcat(attribute,tmpstr);
+	    }
+	    if ((BP && e->Donor->class == U2)||(e->Donor->class != U2)){
+	      sprintf(tmpstr,";bp_score=%1.2f;bp_pos=%i",e->Donor->ScoreBP,e->Donor->PositionBP);strcat(attribute,tmpstr);
+	    }
+	  }
+	  if (!strcmp(e->Type,sTERMINAL)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f;acceptor_profile_score=%1.2f;acceptor=%s",e->Donor->Score,e->Donor->ScoreAccProfile,e->Donor->subtype);strcat(attribute,tmpstr);
+	    if (PPT){
+	      sprintf(tmpstr,";ppt_score=%1.2f;ppt_pos=%i",e->Donor->ScorePPT,e->Donor->PositionPPT);strcat(attribute,tmpstr);
+	    }
+	    if ((BP && e->Donor->class == U2)||(e->Donor->class != U2)){
+	      sprintf(tmpstr,";bp_score=%1.2f;bp_pos=%i",e->Donor->ScoreBP,e->Donor->PositionBP);strcat(attribute,tmpstr);
+	    }
+	  }
+	  if (!strcmp(e->Type,sSINGLE)){
+	    sprintf(tmpstr,";start_score=%1.2f",e->Donor->Score);strcat(attribute,tmpstr);
+	  }
+	  
+	}
+	sprintf(tmpstr,";coding_potential=%1.2f",e->PartialScore);strcat(attribute,tmpstr);
+	if (SRP){sprintf(tmpstr,";homology_score=%1.2f",e->HSPScore);strcat(attribute,tmpstr);}
+	if (UTR){sprintf(tmpstr,";rpkm=%1.2f",((e->R)/((p2 - p1 + 1)/kb))/MRM);strcat(attribute,tmpstr);}
+      }
+      printf ("%s\t%s%s%s\t%s\t%ld\t%ld\t%1.2f\t%c\t%hd\tID=%s_%s_%ld_%ld%s\n",
+	      /* correct stop codon position, Terminal- & Terminal+ */ 
+	      Name,
+	      (e->evidence)? EVIDENCE : EXONS,
+	      strlen(GenePrefix)>0?"-" : "",
+	      GenePrefix,
+	      e->Type,
+	      (e->evidence)? e->Acceptor->Position : e->Acceptor->Position + e->offset1,
+	      (e->evidence)? e->Donor->Position : e->Donor->Position + e->offset2,
+	      (e->Score==MAXSCORE)? 0.0: e->Score,
+	      e->Strand,
+	      e->Frame,
+	      e->Type,
+	      Name,
+	      (e->evidence)? e->Acceptor->Position : e->Acceptor->Position + e->offset1,
+	      (e->evidence)? e->Donor->Position : e->Donor->Position + e->offset2,
+	      attribute);
+    }
+  else
+    {
+    if (GFF)
+      {
+	/* GFF format */
+	printf ("%s\t%s%s%s\t%s\t%ld\t%ld\t%1.2f\t%c\t%hd\t%s_%s_%ld_%ld\n",
+		/* correct stop codon position, Terminal- & Terminal+ */ 
+		Name,
+		(e->evidence)? EVIDENCE : EXONS,
+		strlen(GenePrefix)>0?"-" : "",
+		GenePrefix,
+		e->Type,
+		(e->evidence)? e->Acceptor->Position : e->Acceptor->Position + e->offset1,
+		(e->evidence)? e->Donor->Position : e->Donor->Position + e->offset2,
+		(e->Score==MAXSCORE)? 0.0: e->Score,
+		e->Strand,
+		e->Frame,
+		e->Type,
+		Name,
+		(e->evidence)? e->Acceptor->Position : e->Acceptor->Position + e->offset1,
+		(e->evidence)? e->Donor->Position : e->Donor->Position + e->offset2 );
+      }
+    else
+      {
+	/* Default format */
+	printf ("%8s %8ld %8ld\t%5.2f\t%c %hd %hd\t%5.2f\t%5.2f\t%5.2f\t%5.2f\t%d\t%s\n",
+		/* correct stop codon position, Terminal- & Terminal+ */ 
+		/* saux2,  */
+		e->Type,
+		(e->evidence)? e->Acceptor->Position: e->Acceptor->Position + e->offset1,
+		(e->evidence)? e->Donor->Position : e->Donor->Position + e->offset2,
+		(e->Score==MAXSCORE)? 0.0:e->Score,
+		e->Strand,
+		e->Frame,
+		(3 - e->Remainder)%3,
+		e->Acceptor->Score,
+		e->Donor->Score,
+		e->PartialScore,
+		e->HSPScore,
+		nAA,
+		sAux);
+      }
+  }
+}
+
+/* Print a list of exons of the same type */
+void PrintExons (exonGFF *e,
+                 long ne,
+                 int type,
+                 char Name[],
+                 long l1, long l2,
+                 char* Sequence,
+                 dict* dAA,
+		 char* GenePrefix)
+{
+  long i;
+  char Type[MAXTYPE];
+  char strand;
+  
+  strand = (ne>0)? e->Strand : 'x'; 
+  
+  Type[0] = '\0';
+  switch(type)
+    {
+    case FIRST: strcpy(Type,sFIRST);
+	  break;
+    case INTERNAL:strcpy(Type,sINTERNAL);
+      break;
+    case ZEROLENGTH:strcpy(Type,sZEROLENGTH);
+      break;
+    case TERMINAL:strcpy(Type,sTERMINAL);
+      break;
+    case SINGLE:strcpy(Type,sSINGLE);
+      break;  
+    case ORF:strcpy(Type,sORF);
+      break; 
+    case UTRFIRST:strcpy(Type,sUTRFIRST);
+      break;   
+    case UTRFIRSTHALF:strcpy(Type,sUTRFIRSTHALF);
+      break;   
+    case UTRINTERNAL:strcpy(Type,sUTRINTERNAL);
+      break;   
+    case UTR5INTERNALHALF:strcpy(Type,sUTR5INTERNALHALF);
+      break;   
+    case UTR3INTERNALHALF:strcpy(Type,sUTR3INTERNALHALF);
+      break;   
+    case UTRTERMINALHALF:strcpy(Type,sUTRTERMINALHALF);
+      break;   
+    case UTRTERMINAL:strcpy(Type,sUTRTERMINAL);
+      break;   
+    default: strcpy(Type,sEXON);
+      strand = 'x'; 
+      break;
+    }
+  
+  /* Output header for the following output */
+  printf("# %ss(%c) predicted in sequence %s: [%ld,%ld]\n",
+		 Type,
+		 strand,
+		 Name, l1, l2);
+  
+  /* Print list of exons (type) predicted in the current fragment */
+  for (i=0;i<ne;i++)
+    PrintExon((e+i), Name, Sequence, dAA,GenePrefix);   
+}
+
+/* Print a predicted exon from a assembled gene: gff/geneid format */
+void PrintGCDS(exonGFF *e,
+                char Name[],
+                char* s,
+                dict* dAA,
+                long ngen,
+                int AA1,
+                int AA2,
+                int nAA,
+		int nExon,
+		char* GenePrefix
+		)
+{
+/*   float onekb = 1000; */
+  long p1,p2;
+  float kb=1000.000;
+  p1 = e->Acceptor->Position + e->offset1 - COFFSET;
+  p2 = e->Donor->Position + e->offset2 - COFFSET;
+
+  if (e->Donor->Position == e->Acceptor->Position - 1){return;}
+  char attribute[MAXSTRING] = "";
+  char tmpstr[MAXSTRING] = "";
+  /* Acquiring real positions of exon */
+  
+/*   char mess[MAXSTRING] = ""; */
+/* 	      sprintf(mess,"rpkm: %f",e->R); */
+/* 	      printMess(mess); */
+  if (GFF3)
+    {
+      
+      /* GFF3 format 5_prime_partial=true ???*/
+      if (e->five_prime_partial) { strcpy(attribute,";5_prime_partial=true");}
+      if (e->three_prime_partial) { strcat(attribute,";3_prime_partial=true");}
+      sprintf(tmpstr,";exon_type=%s",e->Type);strcat(attribute,tmpstr);
+      if (! e->evidence){
+	if (e->Strand == cFORWARD){
+	  if (!strcmp(e->Type,sFIRST)){
+	    sprintf(tmpstr,";start_score=%1.2f;donor_score=%1.2f",e->Acceptor->Score,e->Donor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sINTERNAL)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f;donor_score=%1.2f",e->Acceptor->Score,e->Donor->Score);strcat(attribute,tmpstr);
+	    
+	  }
+	  if (!strcmp(e->Type,sTERMINAL)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f",e->Acceptor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sSINGLE)){
+	    sprintf(tmpstr,";start_score=%1.2f",e->Acceptor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sUTRFIRST)){
+	    sprintf(tmpstr,";donor_score=%1.2f",e->Donor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sUTRINTERNAL)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f;donor_score=%1.2f",e->Acceptor->Score,e->Donor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sUTR5INTERNALHALF)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f",e->Acceptor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sUTR3INTERNALHALF)){
+	    sprintf(tmpstr,";donor_score=%1.2f",e->Donor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sUTRTERMINAL)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f",e->Acceptor->Score);strcat(attribute,tmpstr);
+	  }
+
+	}else{
+	  if (!strcmp(e->Type,sFIRST)){
+	    sprintf(tmpstr,";start_score=%1.2f;donor_score=%1.2f",e->Donor->Score,e->Acceptor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sINTERNAL)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f;donor_score=%1.2f",e->Donor->Score,e->Acceptor->Score);strcat(attribute,tmpstr); 
+	  }
+	  if (!strcmp(e->Type,sTERMINAL)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f",e->Donor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sSINGLE)){
+	    sprintf(tmpstr,";start_score=%1.2f",e->Donor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sUTRFIRST)){
+	    sprintf(tmpstr,";donor_score=%1.2f",e->Acceptor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sUTRINTERNAL)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f;donor_score=%1.2f",e->Donor->Score,e->Acceptor->Score);strcat(attribute,tmpstr); 
+	  }
+	  if (!strcmp(e->Type,sUTR5INTERNALHALF)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f",e->Donor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sUTR3INTERNALHALF)){
+	    sprintf(tmpstr,";donor_score=%1.2f",e->Acceptor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sUTRTERMINAL)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f",e->Donor->Score);strcat(attribute,tmpstr);
+	  }
+	}
+	if (!strcmp(e->Type,sFIRST)||!strcmp(e->Type,sINTERNAL)||!strcmp(e->Type,sTERMINAL)||!strcmp(e->Type,sSINGLE)){
+	  sprintf(tmpstr,";coding_potential=%1.2f",e->PartialScore);strcat(attribute,tmpstr);
+	}
+	if (SRP){sprintf(tmpstr,";homology_score=%1.2f",e->HSPScore);strcat(attribute,tmpstr);}
+/* 	if (UTR){sprintf(tmpstr,";rpk=%1.2f",(exp(e->HSPScore/((e->Donor->Position + e->offset2) - (e->Acceptor->Position + e->offset1) +1))-1) * 1000);strcat(attribute,tmpstr);} */
+	if (UTR){sprintf(tmpstr,";rpkm=%1.2f",((e->R)/((p2 - p1 + 1)/kb))/MRM);strcat(attribute,tmpstr);}
+
+      }
+      /* It's really not necessary to print out exons unless we can predict UTR exons (leave this commented for now) */
+/*       printf ("%s\t%s\t%s\t%ld\t%ld\t%1.2f\t%c\t%hd\tID=exon_%s%s_%ld.%i;Parent=mRNA_%s%s_%ld;type=%s\n", */
+/* 	      /\* correct stop codon position, Terminal- & Terminal+ *\/  */
+/* 	      Name, */
+/* 	      (e->evidence)? EVIDENCE : VERSION,      */
+/* 	      "exon", */
+/* 	      (e->evidence)? e->Acceptor->Position : e->Acceptor->Position + e->offset1, */
+/* 	      (e->evidence)? e->Donor->Position : e->Donor->Position + e->offset2, */
+/* 	      (e->Score==MAXSCORE)? 0.0:e->Score, */
+/* 	      e->Strand, */
+/* 	      e->Frame, */
+/* 	      GenePrefix, */
+/* 	      Name, */
+/* 	      ngen, */
+/* 	      nExon, */
+/* 	      GenePrefix, */
+/* 	      Name, */
+/* 	      ngen, */
+/* 	      e->Type); */
+      if (!strcmp(e->Type,sFIRST)||!strcmp(e->Type,sINTERNAL)||!strcmp(e->Type,sTERMINAL)||!strcmp(e->Type,sSINGLE)){
+      printf ("%s\t%s%s%s\t%s\t%ld\t%ld\t%1.2f\t%c\t%hd\tID=cds_%s%s%s_%ld;Parent=mRNA_%s%s%s_%ld;Target=%s_predicted_protein_%s%s%s_%ld %d %d%s\n",
+	      /* correct stop codon position, Terminal- & Terminal+ */ 
+	      Name,
+	      (e->evidence)? EVIDENCE : VERSION,
+	      strlen(GenePrefix)>0?"-" : "",
+	      GenePrefix,     
+	      "CDS",
+	      (e->evidence)? e->Acceptor->Position : e->Acceptor->Position + e->offset1,
+	      (e->evidence)? e->Donor->Position : e->Donor->Position + e->offset2,
+	      (e->Score==MAXSCORE)? 0.0:e->Score,
+	      e->Strand,
+	      e->Frame,
+	      GenePrefix,
+	      strlen(GenePrefix)>0?"-" : "",
+	      Name,
+	      ngen,
+	      /*nExon,*/
+	      GenePrefix,
+	      strlen(GenePrefix)>0?"-" : "",
+	      Name,
+	      ngen,
+	      VERSION,
+	      GenePrefix,
+	      strlen(GenePrefix)>0?"-" : "",
+	      Name,
+	      ngen,
+	      (e->Strand=='+')? nAA-AA2+COFFSET : AA1,
+	      (e->Strand=='+')? nAA-AA1+COFFSET : AA2,
+	      attribute);
+      }else{
+	printf ("%s\t%s%s%s\t%s\t%ld\t%ld\t%1.2f\t%c\t%hd\tID=utr_%s%s%s_%ld.%i;Parent=mRNA_%s%s%s_%ld%s\n",
+	      /* correct stop codon position, Terminal- & Terminal+ */ 
+		Name,
+		(e->evidence)? EVIDENCE : VERSION,
+		strlen(GenePrefix)>0?"-" : "",
+		GenePrefix,     
+		"UTR",
+		(e->evidence)? e->Acceptor->Position : e->Acceptor->Position + e->offset1,
+		(e->evidence)? e->Donor->Position : e->Donor->Position + e->offset2,
+		(e->Score==MAXSCORE)? 0.0:e->Score,
+		e->Strand,
+		e->Frame,
+		GenePrefix,
+		strlen(GenePrefix)>0?"-" : "",
+		Name,
+		ngen,
+		nExon,
+		GenePrefix,
+		strlen(GenePrefix)>0?"-" : "",
+		Name,
+		ngen,
+		attribute);
+      }
+    }
+  else
+    {
+      if (GFF){
+	/* GFF format */
+	printf ("%s\t%s%s%s\t%s\t%ld\t%ld\t%1.2f\t%c\t%hd\t%s%s%s_%ld\n",
+		/* correct stop codon position, Terminal- & Terminal+ */ 
+		Name,
+		(e->evidence)? EVIDENCE : VERSION,
+		strlen(GenePrefix)>0?"-" : "",
+		GenePrefix,     
+		e->Type,
+		(e->evidence)? e->Acceptor->Position : e->Acceptor->Position + e->offset1,
+		(e->evidence)? e->Donor->Position : e->Donor->Position + e->offset2,
+		(e->Score==MAXSCORE)? 0.0:e->Score,
+		e->Strand,
+		e->Frame,
+		GenePrefix,
+		strlen(GenePrefix)>0?"-" : "",
+		Name,
+		ngen);
+      } else {
+	/* Default format for genes */
+	printf ("%8s %8ld %8ld\t%5.2f\t%c %hd %hd\t%5.2f\t%5.2f\t%5.2f\t%5.2f\tAA %3d:%3d %s%s%s_%ld\n",
+		/* correct stop codon position, Terminal- & Terminal+ */ 
+		e->Type,
+		(e->evidence)? e->Acceptor->Position :e->Acceptor->Position + e->offset1,
+		(e->evidence)? e->Donor->Position : e->Donor->Position + e->offset2,
+		(e->Score==MAXSCORE)? 0.0:e->Score,
+		e->Strand,
+		e->Frame,
+		(3 - e->Remainder)%3,
+		e->Acceptor->Score,
+		e->Donor->Score,
+		e->PartialScore,
+		e->HSPScore,
+		(e->Strand=='+')? nAA-AA2+COFFSET : AA1,
+		(e->Strand=='+')? nAA-AA1+COFFSET : AA2,
+		GenePrefix,
+		strlen(GenePrefix)>0?"-" : "",
+		Name,
+		ngen);
+      }
+    }
+}
+/* Print a predicted exon from a assembled gene: gff/geneid format */
+void PrintGUTR(exonGFF *e,
+                char Name[],
+                char* s,
+                long ngen,
+		int nExon,
+		char* GenePrefix
+		)
+{
+  if (e->Donor->Position == e->Acceptor->Position - 1){return;}
+  long p1,p2;
+  float kb=1000.000;
+  p1 = e->Acceptor->Position + e->offset1 - COFFSET;
+  p2 = e->Donor->Position + e->offset2 - COFFSET;
+
+  char attribute[MAXSTRING] = "";
+  char tmpstr[MAXSTRING] = "";
+/*   char mess[MAXSTRING] = ""; */
+  if (GFF3)
+    {
+      
+      /* GFF3 format 5_prime_partial=true ???*/
+      if (e->five_prime_partial) { strcpy(attribute,";5_prime_partial=true");}
+      if (e->three_prime_partial) { strcat(attribute,";3_prime_partial=true");}
+      sprintf(tmpstr,";exon_type=%s",e->Type);strcat(attribute,tmpstr);
+      if (! e->evidence){
+	if (e->Strand == cFORWARD){
+	  
+	  if (!strcmp(e->Type,sUTRFIRST)){
+	    sprintf(tmpstr,";donor_score=%1.2f",e->Donor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sUTRINTERNAL)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f;donor_score=%1.2f",e->Acceptor->Score,e->Donor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sUTR5INTERNALHALF)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f",e->Acceptor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sUTR3INTERNALHALF)){
+	    sprintf(tmpstr,";donor_score=%1.2f",e->Donor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sUTRTERMINAL)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f",e->Acceptor->Score);strcat(attribute,tmpstr);
+	  }
+
+	}else{
+	  
+	  if (!strcmp(e->Type,sUTRFIRST)){
+	    sprintf(tmpstr,";donor_score=%1.2f",e->Acceptor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sUTRINTERNAL)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f;donor_score=%1.2f",e->Donor->Score,e->Acceptor->Score);strcat(attribute,tmpstr); 
+	  }
+	  if (!strcmp(e->Type,sUTR5INTERNALHALF)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f",e->Donor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sUTR3INTERNALHALF)){
+	    sprintf(tmpstr,";donor_score=%1.2f",e->Acceptor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sUTRTERMINAL)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f",e->Donor->Score);strcat(attribute,tmpstr);
+	  }
+	}
+	if (!strcmp(e->Type,sFIRST)||!strcmp(e->Type,sINTERNAL)||!strcmp(e->Type,sTERMINAL)||!strcmp(e->Type,sSINGLE)){
+	  sprintf(tmpstr,";coding_potential=%1.2f",e->PartialScore);strcat(attribute,tmpstr);
+	}
+	if (SRP){sprintf(tmpstr,";homology_score=%1.2f",e->HSPScore);strcat(attribute,tmpstr);}
+	if (UTR){sprintf(tmpstr,";rpkm=%1.2f",((e->R)/((p2 - p1 + 1)/kb))/MRM);strcat(attribute,tmpstr);}
+
+      }
+
+	printf ("%s\t%s%s%s\t%s\t%ld\t%ld\t%1.2f\t%c\t%hd\tID=utr_%s%s%s_%ld.%i;Parent=mRNA_%s%s%s_%ld%s\n",
+	      /* correct stop codon position, Terminal- & Terminal+ */ 
+		Name,
+		(e->evidence)? EVIDENCE : VERSION,
+		strlen(GenePrefix)>0?"-" : "",
+		GenePrefix,     
+		"UTR",
+		(e->evidence)? e->Acceptor->Position : e->Acceptor->Position + e->offset1,
+		(e->evidence)? e->Donor->Position : e->Donor->Position + e->offset2,
+		(e->Score==MAXSCORE)? 0.0:e->Score,
+		e->Strand,
+		e->Frame,
+		GenePrefix,
+		strlen(GenePrefix)>0?"-" : "",
+		Name,
+		ngen,
+		nExon,
+		GenePrefix,
+		strlen(GenePrefix)>0?"-" : "",
+		Name,
+		ngen,
+		attribute);
+      
+    }
+  else
+    {
+      if (GFF){
+	/* GFF format */
+	printf ("%s\t%s%s%s\t%s\t%ld\t%ld\t%1.2f\t%c\t%hd\t%s%s_%ld\n",
+		/* correct stop codon position, Terminal- & Terminal+ */ 
+		Name,
+		(e->evidence)? EVIDENCE : VERSION,
+		strlen(GenePrefix)>0?"-" : "",
+		GenePrefix,     
+		e->Type,
+		(e->evidence)? e->Acceptor->Position : e->Acceptor->Position + e->offset1,
+		(e->evidence)? e->Donor->Position : e->Donor->Position + e->offset2,
+		(e->Score==MAXSCORE)? 0.0:e->Score,
+		e->Strand,
+		e->Frame,
+		GenePrefix,
+		Name,
+		ngen);
+      } else {
+	/* Default format for genes */
+	printf ("%8s %8ld %8ld\t%5.2f\t%c %hd %hd\t%5.2f\t%5.2f\t%5.2f\t%5.2f\t%s%s%s_%ld\n",
+		/* correct stop codon position, Terminal- & Terminal+ */ 
+		e->Type,
+		(e->evidence)? e->Acceptor->Position :e->Acceptor->Position + e->offset1,
+		(e->evidence)? e->Donor->Position : e->Donor->Position + e->offset2,
+		(e->Score==MAXSCORE)? 0.0:e->Score,
+		e->Strand,
+		e->Frame,
+		(3 - e->Remainder)%3,
+		e->Acceptor->Score,
+		e->Donor->Score,
+		e->PartialScore,
+		e->HSPScore,
+		GenePrefix,
+		strlen(GenePrefix)>0?"-" : "",
+		Name,
+		ngen);
+      }
+    }
+}
+
+
+/* Print a predicted gene from a assembled gene: gff/geneid format */
+void PrintGGene(exonGFF *s,
+		exonGFF *e,
+                char Name[],
+                long ngen,
+                float score,
+		char* GenePrefix)
+{
+  if (GFF3)
+    {
+      /* GFF3 format */
+      printf ("%s\t%s%s%s\tgene\t%ld\t%ld\t%.2f\t%c\t.\tID=%s%s%s_%ld;Name=%s%s%s_%ld\n",
+	      /* correct stop codon position, Terminal- & Terminal+ */ 
+	      Name,
+	      (e->evidence)? EVIDENCE : VERSION,
+	      strlen(GenePrefix)>0?"-" : "",
+	      GenePrefix,     
+	      (e->evidence)? e->Acceptor->Position : e->Acceptor->Position + e->offset1,
+	      (e->evidence)? s->Donor->Position : s->Donor->Position + s->offset2,
+	      score,
+	      e->Strand,
+	      GenePrefix,
+	      strlen(GenePrefix)>0?"-" : "",
+	      Name,
+	      ngen,
+	      GenePrefix,
+	      strlen(GenePrefix)>0?"-" : "",
+	      Name,
+	      ngen); 
+    }
+  else
+    {
+      if (GFF){
+	/* GFF format */
+	printf ("%s\t%s%s%s\tgene\t%ld\t%ld\t%.2f\t%c\t.\t%s%s%s_%ld\n",
+		/* correct stop codon position, Terminal- & Terminal+ */ 
+		Name,
+		(e->evidence)? EVIDENCE : VERSION,
+		strlen(GenePrefix)>0?"-" : "",
+		GenePrefix,     
+		(e->evidence)? s->Acceptor->Position : s->Acceptor->Position + e->offset1,
+		(e->evidence)? e->Donor->Position : e->Donor->Position + e->offset2,
+		score,
+		e->Strand,
+		GenePrefix,
+		strlen(GenePrefix)>0?"-" : "",
+		Name,
+		ngen);
+      }
+    }
+}
+/* Print a predicted mRNA from a assembled gene: gff/geneid format */
+void PrintGmRNA(exonGFF *s,
+		exonGFF *e,
+                char Name[],
+                long ngen,
+                float score,
+		char* GenePrefix)
+{
+  if (GFF3)
+    {
+		
+      /* GFF3 format */
+      printf ("%s\t%s%s%s\tmRNA\t%ld\t%ld\t%1.2f\t%c\t.\tID=mRNA_%s%s%s_%ld;Parent=%s%s%s_%ld\n",
+	      /* correct stop codon position, Terminal- & Terminal+ */ 
+	      Name,
+	      (e->evidence)? EVIDENCE : VERSION,
+	      strlen(GenePrefix)>0?"-" : "",
+	      GenePrefix,     
+	      (e->evidence)? e->Acceptor->Position : e->Acceptor->Position + e->offset1,
+	      (e->evidence)? s->Donor->Position : s->Donor->Position + s->offset2,
+	      score,
+	      e->Strand,
+	      GenePrefix,
+	      strlen(GenePrefix)>0?"-" : "",
+	      Name,
+	      ngen,
+	      GenePrefix,
+	      strlen(GenePrefix)>0?"-" : "",
+	      Name,
+	      ngen);
+    }
+  else
+    {
+      if (GFF){
+	/* GFF format */
+	printf ("%s\t%s%s%s\tgene\t%ld\t%ld\t%1.2f\t%c\t.\t%s%s%s_%ld\n",
+		/* correct stop codon position, Terminal- & Terminal+ */ 
+		Name,
+		(e->evidence)? EVIDENCE : VERSION,
+		strlen(GenePrefix)>0?"-" : "",
+		GenePrefix,     
+		(e->evidence)? s->Acceptor->Position : s->Acceptor->Position + e->offset1,
+		(e->evidence)? e->Donor->Position : e->Donor->Position + e->offset2,
+		score,
+		e->Strand,
+		GenePrefix,
+		strlen(GenePrefix)>0?"-" : "",
+		Name,
+		ngen);
+      }
+    }
+}
+
+/* Print a predicted intron from an assembled gene: gff/geneid format */
+void PrintGIntron(exonGFF *d,
+		  exonGFF *a,
+		  char Name[],
+		  long ngen,
+		  int numInt,
+		  char* GenePrefix,
+		  int evidence,
+		  float score,
+		  char* eType)
+{
+  char attribute[MAXSTRING] = "";
+  char tmpstr[MAXSTRING] = "";
+  /* float score = 0.0; */
+  char intronType[MAXTYPE]; 
+  strcpy(intronType,"U2");
+  char intronSubtype[MAXTYPE]; 
+  strcpy(intronSubtype,"GT-AG");
+  short phase = (3 - d->Remainder)%3;
+  /* short phase = MIN(0, 3 - a->Frame); */
+  long start = (a->evidence)? a->Acceptor->Position: d->Donor->Position + 1 + d->offset2;
+  long end = (a->evidence)? a->Donor->Position: a->Acceptor->Position -1 + a->offset1;
+
+  if (evidence){
+    /* score = a->Score; */
+    
+    if(UTR){
+      sprintf(tmpstr,";homology_score=%1.2f;rpj=%1.0f",score,((score/EvidenceFactor) - EvidenceEW));strcat(attribute,tmpstr);
+      /* sprintf(tmpstr,";homology_score=%1.2f",score);strcat(attribute,tmpstr); */
+    }
+  }else{
+    score = (d->Donor->Score + a->Acceptor->Score)/2;
+  }
+  if (!(strcmp(d->Donor->subtype,sU12gtag))||!(strcmp(d->Donor->subtype,sU12atac))){
+    strcpy(intronType,"U12");
+  }
+  if (!(strcmp(d->Donor->subtype,sU12gtag))){
+    strcpy(intronSubtype,"GT-AG");
+  }
+  if (!(strcmp(d->Donor->subtype,sU12atac))){
+    strcpy(intronSubtype,"AT-AC");
+  }
+  if (!(strcmp(d->Donor->subtype,sU2gcag))){
+    strcpy(intronSubtype,"GC-AG");
+  }
+  if (d->Strand == '-'){
+    phase = (3 - a->Remainder)%3;
+  }
+  if (GFF3) {
+    /* GFF3 format */
+      if (! d->evidence && ! a->evidence){
+	if(!strcmp(eType,sINTRON)||!strcmp(eType,sUTRINTRON)||!strcmp(eType,sUTR5INTRON)||!strcmp(eType,sUTR3INTRON)){
+	  sprintf(tmpstr,";etype=%s",eType);strcat(attribute,tmpstr);
+	}
+	if (d->Strand == cFORWARD){
+	  sprintf(tmpstr,";donor_score=%1.2f;acceptor_score=%1.2f;acceptor_profile_score=%1.2f",d->Donor->Score,a->Acceptor->Score,a->Acceptor->ScoreAccProfile);strcat(attribute,tmpstr);
+	    
+	  if (PPT){
+	    sprintf(tmpstr,";ppt_score=%1.2f;ppt_pos=%i",a->Acceptor->ScorePPT,a->Acceptor->PositionPPT);strcat(attribute,tmpstr);
+	    }
+	  if ((BP && a->Acceptor->class == U2)||(a->Acceptor->class != U2)){
+	    sprintf(tmpstr,";bp_score=%1.2f;bp_pos=%i",a->Acceptor->ScoreBP,a->Acceptor->PositionBP);strcat(attribute,tmpstr);
+	  } 
+	}else{
+	  sprintf(tmpstr,";donor_score=%1.2f;acceptor_score=%1.2f;acceptor_profile_score=%1.2f",a->Acceptor->Score,d->Donor->Score,d->Donor->ScoreAccProfile);strcat(attribute,tmpstr);
+	    
+	  if (PPT){
+	    sprintf(tmpstr,";ppt_score=%1.2f;ppt_pos=%i",d->Donor->ScorePPT,d->Donor->PositionPPT);strcat(attribute,tmpstr);
+	    }
+	  if ((BP && d->Donor->class == U2)||(d->Donor->class != U2)){
+	    sprintf(tmpstr,";bp_score=%1.2f;bp_pos=%i",d->Donor->ScoreBP,d->Donor->PositionBP);strcat(attribute,tmpstr);
+	  }
+	}
+      }
+    
+    printf ("%s\t%s%s%s\tintron\t%ld\t%ld\t%1.2f\t%c\t%hd\tID=intron_%s%s%s_%ld.%i;Parent=%s%s%s_%ld;type=%s;subtype=%s%s\n",
+	    /* correct stop codon position, Terminal- & Terminal+ */ 
+	    Name,
+	    evidence? EVIDENCE : VERSION,
+	    strlen(GenePrefix)>0?"-" : "",
+	    GenePrefix,     
+	    start,
+	    end,
+	    (score==MAXSCORE)? 0.0:score,
+	    a->Strand,
+	    phase,
+	    GenePrefix,
+	    strlen(GenePrefix)>0?"-" : "",
+	    Name,
+	    ngen,
+	    numInt,
+	    GenePrefix,
+	    strlen(GenePrefix)>0?"-" : "",
+	    Name,
+	    ngen,
+	    intronType,
+	    intronSubtype,
+	    attribute
+	    );
+  } else {
+    if (GFF){		 
+      /* GFF format */
+      printf ("%s\t%s%s%s\t%s_intron\t%ld\t%ld\t%1.2f\t%c\t%hd\t%s%s%s_%ld\n",
+	      /* correct stop codon position, Terminal- & Terminal+ */ 
+	      Name,
+	      evidence? EVIDENCE : VERSION,
+	      strlen(GenePrefix)>0?"-" : "",
+	      GenePrefix,     
+	      intronType,
+	      start,
+	      end,
+	      (score==MAXSCORE)? 0.0:score,
+	      a->Strand,
+	      phase,
+	      GenePrefix,
+	      strlen(GenePrefix)>0?"-" : "",
+	      Name,
+	      ngen);	  	
+    }
+  }
+
+}
+/* Print a predicted intron from an assembled gene: gff/geneid format */
+void PrintGExon(  exonGFF *a,
+		  int nSegments,
+		  char Name[],
+		  long ngen,
+		  int nExon,
+		  char* GenePrefix,
+		  int evidence,
+		  float score)
+{
+  exonGFF* d =a;
+  exonGFF* e =a;
+  char attribute[MAXSTRING] = "";
+  char tmpstr[MAXSTRING] = "";
+  float kb=1000.000;
+  
+  if (a->Donor->Position == a->Acceptor->Position - 1){return;}
+  float homology_score = 0.0;
+  float rpkm = 0.0;
+  long start = 0;
+  long end = 0;
+  float partialScore = 0.0;
+  if (nSegments == 1){
+    homology_score = (a->HSPScore);
+    score = (a->Score);
+    partialScore = (a->PartialScore);
+    start = (a->evidence)? a->Acceptor->Position: a->Acceptor->Position + a->offset1;
+    end = (a->evidence)? a->Donor->Position: a->Donor->Position + a->offset2;
+    d = a;
+    rpkm = ((a->R)/((end - start + 1)/kb))/MRM; 
+  }
+  if (nSegments == 2){
+    homology_score = (a->PreviousExon->HSPScore + a->HSPScore);
+    score = (a->PreviousExon->Score + a->Score);
+    partialScore = (a->PreviousExon->PartialScore + a->PartialScore);
+    start = (a->PreviousExon->evidence)? a->PreviousExon->Acceptor->Position: a->PreviousExon->Acceptor->Position + a->PreviousExon->offset1;
+    end = (a->evidence)? a->Donor->Position: a->Donor->Position + a->offset2;
+    d = a->PreviousExon;
+    rpkm = ((a->R + a->PreviousExon->R)/((end - start + 1)/kb))/MRM; 
+  }
+  if (nSegments == 3){
+    homology_score = (a->PreviousExon->PreviousExon->HSPScore + a->PreviousExon->HSPScore + a->HSPScore);
+    score = (a->PreviousExon->PreviousExon->Score + a->PreviousExon->Score + a->Score);
+    partialScore = (a->PreviousExon->PreviousExon->PartialScore + a->PreviousExon->PartialScore + a->PartialScore);
+    start = (a->PreviousExon->PreviousExon->evidence)? a->PreviousExon->PreviousExon->Acceptor->Position: a->PreviousExon->PreviousExon->Acceptor->Position + a->PreviousExon->PreviousExon->offset1;
+    end = (a->evidence)? a->Donor->Position: a->Donor->Position + a->offset2;
+    d = a->PreviousExon->PreviousExon;
+    rpkm = ((a->R + a->PreviousExon->PreviousExon->R + a->PreviousExon->R)/((end - start + 1)/kb))/MRM; 
+  }
+    
+  if (GFF3)
+    {
+      /* GFF3 format 5_prime_partial=true ???*/
+      if (e->five_prime_partial) { strcpy(attribute,";5_prime_partial=true");}
+      if (e->three_prime_partial) { strcat(attribute,";3_prime_partial=true");}
+      if (! e->evidence){
+	if (e->Strand == cFORWARD){
+	  if (!strcmp(e->Type,sFIRST)){
+	    sprintf(tmpstr,";donor_score=%1.2f",a->Donor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sINTERNAL)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f;donor_score=%1.2f",d->Acceptor->Score,a->Donor->Score);strcat(attribute,tmpstr);
+	    
+	  }
+	  if (!strcmp(e->Type,sTERMINAL)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f",d->Acceptor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sSINGLE)){
+	    sprintf(tmpstr,";start_score=%1.2f",d->Acceptor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sUTRFIRST)){
+	    sprintf(tmpstr,";donor_score=%1.2f",a->Donor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sUTRINTERNAL)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f;donor_score=%1.2f",d->Acceptor->Score,a->Donor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sUTR5INTERNALHALF)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f",d->Acceptor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sUTR3INTERNALHALF)){
+	    sprintf(tmpstr,";donor_score=%1.2f",a->Donor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sUTRTERMINAL)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f",d->Acceptor->Score);strcat(attribute,tmpstr);
+	  }
+
+	}else{
+	  if (!strcmp(e->Type,sFIRST)){
+	    sprintf(tmpstr,";donor_score=%1.2f",a->Acceptor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sINTERNAL)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f;donor_score=%1.2f",d->Donor->Score,a->Acceptor->Score);strcat(attribute,tmpstr); 
+	  }
+	  if (!strcmp(e->Type,sTERMINAL)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f",d->Donor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sSINGLE)){
+	    sprintf(tmpstr,";start_score=%1.2f",d->Donor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sUTRFIRST)){
+	    sprintf(tmpstr,";donor_score=%1.2f",a->Acceptor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sUTRINTERNAL)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f;donor_score=%1.2f",d->Donor->Score,a->Acceptor->Score);strcat(attribute,tmpstr); 
+	  }
+	  if (!strcmp(e->Type,sUTR5INTERNALHALF)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f",d->Donor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sUTR3INTERNALHALF)){
+	    sprintf(tmpstr,";donor_score=%1.2f",a->Acceptor->Score);strcat(attribute,tmpstr);
+	  }
+	  if (!strcmp(e->Type,sUTRTERMINAL)){
+	    sprintf(tmpstr,";acceptor_score=%1.2f",d->Donor->Score);strcat(attribute,tmpstr);
+	  }
+	}	
+	if (SRP){sprintf(tmpstr,";homology_score=%1.2f",homology_score);strcat(attribute,tmpstr);}
+	if(UTR){
+	  sprintf(tmpstr,";rpkm=%1.2f",rpkm);strcat(attribute,tmpstr);
+	}
+      }
+
+      printf ("%s\t%s%s%s\t%s\t%ld\t%ld\t%1.2f\t%c\t%s\tID=exon_%s%s%s_%ld.%i;Parent=mRNA_%s%s%s_%ld%s\n",
+	      /* correct stop codon position, Terminal- & Terminal+ */ 
+	      Name,
+	      (e->evidence)? EVIDENCE : VERSION,
+	      strlen(GenePrefix)>0?"-" : "",
+	      GenePrefix,     
+	      "exon",
+	      start,
+	      end,
+	      (score==MAXSCORE)? 0.0:score,
+	      e->Strand,
+	      ".",
+	      GenePrefix,
+	      strlen(GenePrefix)>0?"-" : "",
+	      Name,
+	      ngen,
+	      nExon,
+	      GenePrefix,
+	      strlen(GenePrefix)>0?"-" : "",
+	      Name,
+	      ngen,
+	      attribute);
+      
+    }
+  else
+    {
+      if (GFF){
+	/* GFF format */
+	printf ("%s\t%s%s%s\t%s\t%ld\t%ld\t%1.2f\t%c\t%s\t%s%s%s_%ld\n",
+		/* correct stop codon position, Terminal- & Terminal+ */ 
+		Name,
+		(e->evidence)? EVIDENCE : VERSION,
+		strlen(GenePrefix)>0?"-" : "",
+		GenePrefix,     
+		"exon",
+		start,
+		end,
+		(score==MAXSCORE)? 0.0:score,
+		e->Strand,
+		".",
+		GenePrefix,
+		strlen(GenePrefix)>0?"-" : "",
+		Name,
+		ngen);
+      } else {
+	/* Default format for genes */
+	printf ("%8s %8ld %8ld\t%5.2f\t%c %s %s\t%5.2f\t%5.2f\t%5.2f\t%5.2f\n",
+		/* correct stop codon position, Terminal- & Terminal+ */ 
+		"exon",
+		start,
+		end,
+		(score==MAXSCORE)? 0.0:score,
+		e->Strand,
+		".",
+		".",
+		d->Acceptor->Score,
+		a->Donor->Score,
+		partialScore,
+		e->HSPScore);
+      }
+    }
+}
+
+/* Print a predicted exon from a assembled gene: XML format */
+void PrintXMLExon(exonGFF *e,
+                  char Name[],
+                  long ngen,
+                  long nExon,
+                  int type1,
+                  int type2,
+		  char* GenePrefix) 
+{
+  char Type[MAXTYPE];
+  
+  /* XML format */
+  /* exon*/
+  printf("      <exon idExon=\"%s%s.G%ldE%ld\" type=\"%s\" frame=\"%hd\" score=\"%.2f\">\n",
+		 GenePrefix,Name,ngen,nExon,e->Type,e->Frame,e->Score);
+  
+  /* Both sites */
+  Type[0] = '\0';
+  switch(type1)
+    {
+    case ACC: strcpy(Type,sACC); break;
+    case STA: strcpy(Type,sSTA); break;
+    case DON: strcpy(Type,sDON); break;
+    case STO: strcpy(Type,sSTO); break;
+    case POL: strcpy(Type,sPOL); break;
+    case TSS: strcpy(Type,sTSS); break;
+    case TES: strcpy(Type,sTES); break;
+    }
+  
+  printf("         <site idSite=\"%s%s.G%ldE%ldS1\" type=\"%s\" position=\"%ld\" score=\"%.2f\" />\n",
+		 GenePrefix,Name,ngen,nExon,Type,e->Acceptor->Position + e->offset1,e->Acceptor->Score);
+  
+  Type[0] = '\0';
+  switch(type2)
+    {
+    case ACC: strcpy(Type,sACC); break;
+    case STA:strcpy(Type,sSTA); break;
+    case DON:strcpy(Type,sDON); break;
+    case STO:strcpy(Type,sSTO); break;
+    case POL: strcpy(Type,sPOL); break;
+    case TSS: strcpy(Type,sTSS); break;
+    case TES: strcpy(Type,sTES); break;
+    }
+  
+  printf("         <site idSite=\"%s%s.G%ldE%ldS2\" type=\"%s\" position=\"%ld\" score=\"%.2f\" />\n",
+		 GenePrefix,Name,ngen,nExon,Type,e->Donor->Position + e->offset2,e->Donor->Score);
+  
+  printf("      </exon>\n");
+}
+```
+
+<br></p>
+[Back to top](#top)
+</details>
+
+[Back to top](#top)
+
+</details>
+
+---
+
+<details close>
+<summary>PrintSites.c</summary>
+<br>
+<details close>
+<summary>Description</summary>
+<p>
+<table width="700" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+Print lists of predicted signals (motif, score, position) using the selected
+output format. There are some parts of the list which will be not output to
+avoid printing twice the same signal (overlapping of fragments implies
+repeated computing). Before printing, signal limits are modified to display
+the positions of the core (AG, GT, ATG or TGA|TAG|TAA) as pos1 and pos2. Motifs
+are always printed using the correct reading sense (+ or -) as positive.
+</font>
+</div>
+</td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void PrintSite(site* s, int type,
+               char Name[], int Strand,
+               char* seq, profile* p)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Processing information about a signal to print its motif but anchored at the
+core (ATG, AG, GT or TGA|TAA|TAG) by computing the values k and offset (see
+profiles), and taking into account the COFFSET: everything according to the
+signal type and format (gff/geneid). Output motif, score and position of the
+input site.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void PrintSites (site* s,
+                 long ns,
+                 int type,
+                 char Name[],
+                 int Strand,
+                 long l1, long l2,
+                 char* seq,
+                 profile *p)
+
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Print a list of sites, but only the signals between "i" and "printPoint" which
+are values depending on the type of the signals. This is to avoid print the
+same signal twice in two different fragments due to the overlapping.
+</font>
+</div>
+</td>
+</tr></tbody></table>
+
+<br></p>
+
+[Back to top](#top)
+</details>
+<details close>
+<summary>Code</summary>
+
+```
+/*************************************************************************
+*                                                                        *
+*   Module: PrintSites                                                   *
+*                                                                        *
+*   Print predicted signals (motif, score and position)                  *
+*                                                                        *
+*   This file is part of the geneid 1.4 distribution                     *
+*                                                                        *
+*     Copyright (C) 2006 - Enrique BLANCO GARCIA                         *
+*                          Roderic GUIGO SERRA                           *
+*                          Tyler   ALIOTO                                * 
+*                                                                        *
+*  This program is free software; you can redistribute it and/or modify  *
+*  it under the terms of the GNU General Public License as published by  *
+*  the Free Software Foundation; either version 2 of the License, or     *
+*  (at your option) any later version.                                   *
+*                                                                        *
+*  This program is distributed in the hope that it will be useful,       *
+*  but WITHOUT ANY WARRANTY; without even the implied warranty of        *
+*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
+*  GNU General Public License for more details.                          *
+*                                                                        *
+*  You should have received a copy of the GNU General Public License     *
+*  along with this program; if not, write to the Free Software           * 
+*  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.             *
+*************************************************************************/
+
+/*  $Id: PrintSites.c,v 1.15 2011-01-13 11:06:16 talioto Exp $  */
+
+#include "geneid.h"
+
+extern int GFF;
+extern int GFF3;
+extern int BP;
+extern int PPT;
+extern int U12;
+
+/* Print a individual signal according to the selected format */
+void PrintSite(site* s, int type,
+               char Name[], int Strand,
+               char* seq, profile* p)
+{
+  int k;
+  char Type[MAXTYPE];
+  char strand;
+  int offset;
+  char sAux[MAXSTRING];
+  char attribute[MAXSTRING] = "";
+  char tmpstr[MAXSTRING] = "";
+  int i;
+  int acc_context;
+  acc_context = 0;
+  
+  /* Corrections because of geneid works with coding (useful) positions */
+  /* position + k means "real beginning of the signal" */
+  /* position + offset means "real end of the signal" */
+  Type[0] = '\0';
+  switch(type)
+    {
+    case ACC: strcpy(Type,sACC);
+      k = -1;
+      offset = 1;
+      break;
+    case DON:strcpy(Type,sDON);
+      k = 0;      
+      offset = 1;
+      break;
+    case STO:strcpy(Type,sSTO);
+      k = 1;
+      offset = 2;
+      break;
+    case STA:strcpy(Type,sSTA);
+      k = 0;
+      offset = 2;
+      break;
+    case TSS: strcpy(Type,sTSS);
+      k = 0;
+      offset = 0;
+      break;
+    case TES: strcpy(Type,sTES);
+      k = 0;
+      offset = 0;
+      break;
+	default:
+	  /* It will be supposed to be an acceptor splice site */
+	  strcpy(Type,sACC);
+      k = -1;
+      offset = 1;
+      break;
+    }
+  
+  /* Depending on the strand: exchange k and offset */
+  /* Incomplete signals are filled in with "*" */
+  if(type == ACC){acc_context = ACCEPTOR_CONTEXT - p->offset + 3;} /*The 3 is to make sure the full length of the branch profile is included*/
+  switch(Strand)
+    {
+    case FORWARD: strand = '+';
+      for(i=0; i < p->dimension + acc_context; i++)
+		if (s->Position - p->offset - acc_context + i >= 0)
+		  sAux[i] = seq[s->Position - p->offset - acc_context + i];
+		else
+		  sAux[i] = '*';
+      sAux[i] = '\0';
+      break; 
+    case REVERSE: strand = '-';
+      k = -k;
+      offset = -offset;
+      ReverseSubSequence(s->Position - (p->dimension - p->offset - 1), 
+						 s->Position + (p->offset + acc_context ), seq, sAux);    
+      sAux[p->dimension + acc_context] = '\0'; 
+      break;
+	default: 
+	  /* It will supposed to be forward */
+	  strand = '+';
+      for(i=0; i < p->dimension + acc_context; i++)
+		if (s->Position - p->offset - acc_context - p->order + i >= 0)
+		  sAux[i] = seq[s->Position - p->offset - acc_context + i];
+		else
+		  sAux[i] = '*';
+      sAux[i] = '\0';
+      break;
+    }
+  
+  /* Effective output for this signal */
+  if (GFF3)
+    {
+      if(type == ACC){
+	sprintf(tmpstr,";acceptor_profile_score=%1.2f",s->ScoreAccProfile);strcat(attribute,tmpstr);
+	    if (PPT){
+	      sprintf(tmpstr,";ppt_score=%1.2f;ppt_pos=%i",s->ScorePPT,s->PositionPPT);strcat(attribute,tmpstr);
+	    }
+	    if ((BP && s->class == U2)||(s->class != U2)){
+	      sprintf(tmpstr,";bp_score=%1.2f;bp_pos=%i",s->ScoreBP,s->PositionBP);strcat(attribute,tmpstr);
+	    }
+	}
+	sprintf(tmpstr,";type=%s;subtype=%s",s->type,s->subtype);strcat(attribute,tmpstr);
+      
+      /* Print site: gff format */
+      printf("%s\t%s\t%s\t%ld\t%ld\t%5.2f\t%c\t.\tseq=%s%s\n",
+	     Name,
+	     SITES,
+	     Type,
+	     (offset>0)? 
+	     s->Position+k+COFFSET : 
+	     s->Position+k+offset+COFFSET,
+			 
+	     (offset>0)? 
+	     s->Position+k+offset+COFFSET : 
+	     s->Position+k+COFFSET,
+			 
+	     s->Score,
+	     strand,
+	     sAux,
+	     attribute);
+    }
+  else
+    {
+      if (GFF)
+	{
+	  /* Print site: gff format */
+	  printf("%s\t%s\t%s:%s\t%ld\t%ld\t%5.2f\t%c\t.\t# %s\n",
+		 Name,
+		 SITES,
+		 Type,
+		 s->subtype,
+		 (offset>0)? 
+		 s->Position+k+COFFSET : 
+		 s->Position+k+offset+COFFSET,
+			 
+		 (offset>0)? 
+		 s->Position+k+offset+COFFSET : 
+		 s->Position+k+COFFSET,
+			 
+		 s->Score,
+		 strand,
+		 sAux);
+	}
+      else
+	{
+	  if (type != ACC)
+	    /* Print site: default format */
+	    printf("%8s %8ld %8ld\t%5.2f\t%c\t%s\t%s\n",
+		   Type,
+		   (offset>0)? 
+		   s->Position+k+COFFSET : 
+		   s->Position+k+offset+COFFSET,
+			   
+		   (offset>0)? 
+		   s->Position+k+offset+COFFSET : 
+		   s->Position+k+COFFSET,
+			   
+		   s->Score,
+		   strand,
+		   sAux,
+		   s->subtype);
+			   
+	  else
+	    /* Print site: default format */
+	    printf("%8s %8ld %8ld\t%5.2f\t%5.2f\t%5.2f\t%3d\t%5.2f\t%3d\t%c\t%s\t%s\n",
+		   Type,
+		   (offset>0)? 
+		   s->Position+k+COFFSET : 
+		   s->Position+k+offset+COFFSET,
+			   
+		   (offset>0)? 
+		   s->Position+k+offset+COFFSET : 
+		   s->Position+k+COFFSET,
+			   
+		   s->Score,
+		   s->ScoreAccProfile,
+		   s->ScorePPT,
+		   s->PositionPPT,
+		   s->ScoreBP,
+		   s->PositionBP,
+		   strand,
+		   sAux,
+		   s->subtype);
+	}
+    }
+}
+
+/* Print a list of signals according to the selected format */
+void PrintSites (site* s,
+                 long ns,
+                 int type,
+                 char Name[],
+                 int Strand,
+                 long l1, long l2,
+                 long lowerlimit,
+                 char* seq,
+                 profile *p)
+{
+  long i;
+  char Type[MAXTYPE];
+  char strand;
+  long limit;
+  long printPoint;
+  
+  /* Skip repeated sites because of overlapping fragments */
+  /* depending on the type of the output signals */
+  limit = l1 + OVERLAP;
+  i = 0;
+  printPoint = ns;
+  Type[0] = '\0';
+  switch(type)
+    {
+    case ACC: strcpy(Type,sACC);
+      if ((Strand == REVERSE) && (l1 != lowerlimit))
+		{
+		  i = ns-1;
+		  while(i>=0 && ((s+i)->Position < limit))
+			i--;
+		  printPoint = i+1;
+		  i = 0;
+		}
+      break;
+	  
+    case STA:strcpy(Type,sSTA);
+      if ((Strand == REVERSE) && (l1 != lowerlimit))
+		{
+		  i = ns-1;
+		  while(i>=0 && ((s+i)->Position < limit))
+			i--;
+		  printPoint = i+1;
+		  i = 0;
+		}
+      break;
+	  
+    case DON:strcpy(Type,sDON);
+      if ((Strand == FORWARD) && (l1 != lowerlimit))
+		{
+		  i = 0;
+		  while(i<ns && ((s+i)->Position < limit))
+			i++;
+		}
+      break;
+      
+    case STO:strcpy(Type,sSTO);
+      if ((Strand == FORWARD) && (l1 != lowerlimit))
+		{
+		  i = 0;
+		  while(i<ns && ((s+i)->Position < limit))
+			i++;
+		}
+      if ((Strand == REVERSE) && (l1 != lowerlimit))
+		{
+		  i = ns-1;
+		  while(i>=0 && ((s+i)->Position < limit))
+			i--;
+		  printPoint = i+1;
+		  i = 0;
+		}
+      break;
+
+    case TSS:strcpy(Type,sTSS);
+      if ((Strand == FORWARD) && (l1 != lowerlimit))
+		{
+		  i = 0;
+		  while(i<ns && ((s+i)->Position < limit))
+			i++;
+		}
+      break;
+
+    case TES:strcpy(Type,sTES);
+      if ((Strand == FORWARD) && (l1 != lowerlimit))
+		{
+		  i = 0;
+		  while(i<ns && ((s+i)->Position < limit))
+			i++;
+		}
+      break;
+    }
+  
+  strand = (Strand == FORWARD)? '+' : '-';
+  
+  /* Output header for the input (list, fragment) */
+  printf("# %ss(%c) predicted in sequence %s: [%ld,%ld]\n",
+		 Type,
+		 strand,
+		 Name, l1, l2);
+  
+  /* Print part of the list by computing the values i and printPoint */
+  for (; i < printPoint; i++)
+    PrintSite((s+i),type,Name,Strand,seq,p);
+}
+```
+
+<br></p>
+[Back to top](#top)
+</details>
+
+[Back to top](#top)
+
+</details>
+
+---
+
+<details close>
+<summary>readargv.c</summary>
+<br>
+<details close>
+<summary>Description</summary>
+<p>
+<table width="700" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+Read the command line options selected by the user, checking incompatibilities
+among options or problems with the number of input filenames. Every chosen
+option is represented by raising the corresponding flag (global var).
+</font>
+</div>
+</td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void printHelp()
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Output the list of available options.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void printDTD()
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Output the Document Type Definition to validate the XML output (only for best
+predicted genes).
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void readargv (int argc,char* argv[],
+               char* ParamFile, char* SequenceFile,
+               char* ExonsFile, char* HSPFile) 
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Read the options selected by the user watching incompatibilities (among
+different options and about number of input filenames), setting the proper
+global vars (geneid.c) and acquiring the name of different external
+but optional filenames: parameter, exons (evidences) and similarity to
+protein regions.
+</font>
+</div>
+</td>
+</tr></tbody></table>
+
+<br></p>
+
+[Back to top](#top)
+</details>
+<details close>
+<summary>Code</summary>
+
+```
+/*************************************************************************
+*                                                                        *
+*   Module: readargv                                                     *
+*                                                                        *
+*   Read set up options and filenames from user input                    *
+*                                                                        *
+*   This file is part of the geneid 1.4 distribution                     *
+*                                                                        *
+*     Copyright (C) 2006 - Enrique BLANCO GARCIA                         *
+*                          Roderic GUIGO SERRA                           *
+*                          Tyler   ALIOTO                                * 
+*                                                                        *
+*  This program is free software; you can redistribute it and/or modify  *
+*  it under the terms of the GNU General Public License as published by  *
+*  the Free Software Foundation; either version 2 of the License, or     *
+*  (at your option) any later version.                                   *
+*                                                                        *
+*  This program is distributed in the hope that it will be useful,       *
+*  but WITHOUT ANY WARRANTY; without even the implied warranty of        *
+*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
+*  GNU General Public License for more details.                          *
+*                                                                        *
+*  You should have received a copy of the GNU General Public License     *
+*  along with this program; if not, write to the Free Software           * 
+*  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.             *
+*************************************************************************/
+
+/*  $Id: readargv.c,v 1.23 2011-01-13 11:06:16 talioto Exp $  */
+
+#include "geneid.h"
+
+/* geneid.c external vars */
+extern int  SFP,SDP,SAP,STP,
+            EFP,EIP,ETP,EXP,ESP,EOP,
+            U12, PRINTINT,RSS,
+            VRB,
+            FWD,RVS,
+            GENEID, GENAMIC,
+            GFF, GFF3, X10,
+            EVD, SRP, BEG, UTR,
+            scanORF, XML, cDNA, PSEQ, tDNA,
+            SGE;
+extern float EW,EvidenceEW,MRM;
+extern long LOW,HI;
+
+/* required by getopts */
+extern char* optarg;
+extern int optind;
+
+char* USAGE="NAME\n\tgeneid - a program to annotate genomic sequences\nSYNOPSIS\n\tgeneid\t[-bdaefitnxszru]\n\t\t[-TDAZU]\n\t\t[-p gene_prefix]\n\t\t[-G] [-3] [-X] [-M] [-m]\n\t\t[-WCF] [-o]\n\t\t[-j lower_bound_coord]\n\t\t[-k upper_bound_coord]\n\t\t[-N numer_nt_mapped]\n\t\t[-O <gff_exons_file>]\n\t\t[-R <gff_annotation-file>]\n\t\t[-S <gff_homology_file>]\n\t\t[-P <parameter_file>]\n\t\t[-E exonweight]\n\t\t[-V evidence_exonweight]\n\t\t[-Bv] [-h]\n\t\t<locus_seq_in_fasta_format>\nRELEASE\n\tgeneid v 1.4\n";
+
+void printHelp()
+{
+  printf(USAGE);
+
+  printf ("OPTIONS\n");
+  
+  printf("\t-b: Output Start codons\n");
+  printf("\t-d: Output Donor splice sites\n");
+  printf("\t-a: Output Acceptor splice sites\n");
+  printf("\t-e: Output Stop codons\n");
+  
+  printf("\t-f: Output Initial exons\n");
+  printf("\t-i: Output Internal exons\n");
+  printf("\t-t: Output Terminal exons\n");
+  printf("\t-n: Output introns\n");
+  printf("\t-s: Output Single genes\n");
+  printf("\t-x: Output all predicted exons\n");
+  printf("\t-z: Output Open Reading Frames\n\n");
+  
+  printf("\t-T: Output genomic sequence of exons in predicted genes\n");
+  printf("\t-D: Output genomic sequence of CDS in predicted genes\n");
+  printf("\t-A: Output amino acid sequence derived from predicted CDS\n\n");
+  printf("\t-p: Prefix this value to the names of predicted genes, peptides and CDS\n\n");
+
+  printf("\t-G: Use GFF format to print predictions\n");
+  printf("\t-3: Use GFF3 format to print predictions\n");
+  printf("\t-X: Use extended-format to print gene predictions\n");
+  printf("\t-M: Use XML format to print gene predictions\n");
+  printf("\t-m: Show DTD for XML-format output \n\n");
+
+  printf("\t-j  <coord>: Begin prediction at this coordinate\n");
+  printf("\t-k  <coord>: End prediction at this coordinate\n");  
+  printf("\t-N  <num_reads>: Millions of reads mapped to genome\n");  
+  printf("\t-W: Only Forward sense prediction (Watson)\n");
+  printf("\t-C: Only Reverse sense prediction (Crick)\n");
+  printf("\t-U: Allow U12 introns (Requires appropriate U12 parameters to be set in the parameter file)\n");
+  printf("\t-r: Use recursive splicing\n");
+  printf("\t-F: Force the prediction of one gene structure\n");
+  printf("\t-o: Only running exon prediction (disable gene prediction)\n");
+  printf("\t-O  <exons_filename>: Only running gene prediction (not exon prediction)\n");
+  printf("\t-Z: Activate Open Reading Frames searching\n\n");
+  
+  printf("\t-R  <exons_filename>: Provide annotations to improve predictions\n");
+  printf("\t-S  <HSP_filename>: Using information from protein sequence alignments to improve predictions\n\n");
+  printf("\t-u: Turn on UTR prediction. Only valid with -S option: HSP/EST/short read ends are used to determine UTR ends\n");
+  
+  printf("\t-E: Add this value to the exon weight parameter (see parameter file)\n");
+  printf("\t-V: Add this value to the score of evidence exons \n");
+  printf("\t-P  <parameter_file>: Use other than default parameter file (human)\n\n");
+  
+  printf("\t-B: Display memory required to execute geneid given a sequence\n");
+  printf("\t-v: Verbose. Display info messages\n");
+  printf("\t-h: Show this help\n");
+
+  printf ("AUTHORS\n");
+  printf("\t%s has been developed by Enrique Blanco, Tyler Alioto and Roderic Guigo.\n\tParameter files have been created by Genis Parra and Tyler Alioto. Any bug or suggestion\n\tcan be reported to geneid@crg.es\n",VERSION);
+
+  printf("\n\n\n");
+}
+
+void printDTD()
+{
+  printf("<?xml version=\"1.0\" ?>");
+  printf("<!-- DTD for XML format in geneid output -->");
+
+   printf("<!-- Element declarations -->");
+   printf("<!ELEMENT prediction (gene*)>");
+   printf("<!ELEMENT gene ((exon+),cDNA,protein)>");
+   printf("<!ELEMENT exon (site,site)>");
+   printf("<!ELEMENT cDNA (#PCDATA)>");
+   printf("<!ELEMENT protein (#PCDATA)>");
+
+   printf("<!-- Attribute declarations -->");
+   printf("<!ATTLIST prediction");
+        printf("\tlocus    CDATA   #REQUIRED");
+        printf("\tlength   CDATA   #IMPLIED");
+        printf("\tsource   CDATA   #IMPLIED");
+        printf("\tdate     CDATA   #IMPLIED");
+        printf("\tgenes    CDATA   #REQUIRED");
+	    printf("\tscore    CDATA   #REQUIRED>");
+
+   printf("<!ATTLIST gene");
+        printf("\tidGene   ID      #REQUIRED");
+        printf("\tstrand   (fwd|rvs)   #IMPLIED");
+        printf("\tnExons   CDATA   #IMPLIED");
+        printf("\tscore    CDATA   #REQUIRED>");
+
+   printf("<!ATTLIST exon");  
+        printf("\tidExon   ID      #REQUIRED");
+        printf("\ttype     (First | Internal | Terminal | Single) #REQUIRED");
+	printf("frame    (0|1|2) #REQUIRED");
+        printf("\tscore    CDATA   #REQUIRED>");
+
+   printf("<!ATTLIST site");
+        printf("\tidSite   ID      #REQUIRED");
+        printf("\ttype     (Acceptor | Donor | Start | Stop) #REQUIRED");
+	printf("position CDATA   #REQUIRED");
+        printf("\tscore    CDATA   #REQUIRED>\n\n");
+}
+
+void readargv (int argc,char* argv[],
+			   char* ParamFile, char* SequenceFile,
+	       char* ExonsFile, char* HSPFile, char* GenePrefix) 
+{
+  int c;
+  int error=0;
+  int geneidOpts = 0;
+  int genamicOpts = 0;
+  int printOptions =0;
+  int NOpt =0;
+  char mess[MAXSTRING];
+  char *dummy1;
+  char *dummy2;
+  char *dummy3;
+  /* Reading setup options */
+  while ((c = getopt(argc,argv,"oO:bdaefitnsrxj:k:N:p:UDATzZXmMG3BvE:V:R:S:WCFP:hu")) != -1)
+    switch(c)
+      {
+      case 'B': BEG++; 
+		break;
+	  case 'C': FWD--;
+		/* geneidOpts++; */
+		break;
+	  case 'T': tDNA++;
+		genamicOpts++;
+		break;
+	  case 'D': cDNA++;
+		genamicOpts++;
+		break;
+	  case 'A': PSEQ++;
+		genamicOpts++;
+		break;
+	  case 'p': strcpy (GenePrefix,optarg);
+		genamicOpts++;
+		break;
+	  case 'E': EW = atof(optarg);
+		geneidOpts++;
+		break;
+	  case 'V': EvidenceEW = atof(optarg);
+		genamicOpts++;
+		break;
+	  case 'F': SGE++;
+		geneidOpts++;
+		break;
+	  case 'G': GFF++;
+		break;
+	  case '3': GFF3++;
+	  	GFF++;
+		break;
+	  case 'M': XML++;
+	        genamicOpts++;
+		break;
+	  case 'O': GENEID--;
+		strcpy (ExonsFile,optarg);
+		break;
+	  case 'P': strcpy (ParamFile,optarg); 
+		break;
+          case 'R': EVD++;
+		strcpy (ExonsFile,optarg);
+		geneidOpts++;
+		break;
+          case 'S': SRP++;
+		strcpy (HSPFile,optarg);
+		geneidOpts++;
+		break;
+          case 'u': UTR++;
+		geneidOpts++;
+		break;
+	  case 'W': RVS--;
+		/* geneidOpts++; */
+		break; 
+          case 'X': X10++;
+		genamicOpts++;
+		break;
+          case 'Z': scanORF++;
+		geneidOpts++;
+		break;      
+	  case 'a': SAP++;
+		geneidOpts++;
+		printOptions++;
+		break;
+          case 'b': SFP++;
+		geneidOpts++;
+		printOptions++;
+		break;
+      case 'd': SDP++;
+		geneidOpts++;
+		printOptions++;
+		break;
+	  case 'e': STP++;
+		geneidOpts++;
+		printOptions++;
+		break;
+      case 'f': EFP++;
+		geneidOpts++;
+		printOptions++;
+		break;
+	  case 'h': printHelp();
+		exit(0);
+		break;
+      case 'i': EIP++;
+		geneidOpts++;
+		printOptions++;
+		break;
+	  case 'j': LOW = strtol(optarg,&dummy1,0);
+		/* geneidOpts++; */
+		break;
+	  case 'k': HI = strtol(optarg,&dummy2,0);
+		/* geneidOpts++; */
+		break;
+	  case 'N': MRM = strtof(optarg,&dummy3);
+		geneidOpts++;
+		NOpt++;
+		break;
+	  case 'U': U12++;
+		geneidOpts++;
+		break;
+	  case 'r': RSS++;
+		geneidOpts++;
+		break;
+	  case 'm': printDTD();
+		exit(0);
+		break;
+	  case 'o': GENAMIC--;
+		break;
+      case 's': ESP++;
+		geneidOpts++;
+		printOptions++;
+		break;
+	  case 't': ETP++;
+		printOptions++;
+		geneidOpts++;
+		break;
+	  case 'n': PRINTINT++;
+		printOptions++;
+		/* geneidOpts++; */
+		break;
+      case 'v': VRB++;
+		break;
+	  case 'x': EXP++;
+		geneidOpts++;
+		printOptions++;
+		break;
+      case 'z': EOP++;
+		geneidOpts++;
+		printOptions++;
+		break;
+      }
+  
+  /* Setup Errors (a): Incompatible options selected */
+  if (!GENEID && geneidOpts)
+    printError("Incompatible options (with -O)");
+  
+  if (!GENAMIC && genamicOpts)
+    printError("Incompatible options (with -o)");
+  
+  if (!GENAMIC && !GENEID)
+    printError("Incompatible options (-o | -O)");
+ 
+  if (XML && printOptions)
+    printError("Incompatible options (-M | print gene features)"); 
+
+  if (XML && (GFF || X10))
+    printError("Incompatible options (XML and other output formats)");
+
+  if (cDNA && GFF && !GFF3)
+    printError("Incompatible options( -D | -G)");
+  
+  if (PSEQ && GFF && !GFF3)
+    printError("Incompatible options( -A | -G)");
+
+  if (UTR && !SRP)
+    printError("UTR option ( -u )selected without required SR file ( -S <HSP_filename>)");
+  if (NOpt && !UTR)
+    printError("N option requires UTR option ( -u )");
+  if (error)
+	{
+	  sprintf(mess,"Wrong usage of options\n%s",USAGE);
+	  printError(mess);
+	}
+
+  /* Setup Errors (b): Wrong number of filenames */
+  /* Read the name of the input fasta file */
+  if (optind < argc)
+    {
+      strcpy(SequenceFile,argv[optind]);
+      optind++;
+      if (optind < argc)
+		{ 
+          sprintf(mess,"Input contains more than one file but only one is required\n%s",USAGE);
+		  printError(mess);
+		}
+    }
+  else
+    if (GENEID)
+      {
+        sprintf(mess,"One filename is required (DNA sequence, Fasta format)\n%s",USAGE);
+		printError(mess);
+      }
+  
+  /* Default parameter file selected if option -P not used */
+  if (!strcmp(ParamFile,""))
+    strcpy(ParamFile,PARAMETERFILE);
+}
+```
+
+<br></p>
+[Back to top](#top)
+</details>
+
+[Back to top](#top)
+
+</details>
+
+---
+
+<details close>
+<summary>ReadExonsGFF.c</summary>
+<br>
+<details close>
+<summary>Description</summary>
+<p>
+<table width="700" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+Read an external file of exons. These annotations will be added in the
+final gene prediction either forcing to include them or mixing with the
+ab initio predictions (depending on the existence of value in the group
+field (gff) of annotations to preserve or not the complete annotated gene).
+<br><p>
+<tt>GFF</tt> format line (<i>tab</i> as field separator):
+</p><ul>
+<li>Name: locusname of the input sequence.
+</li><li>Source: program used to produce the output.
+</li><li>Type: biological feature described here.
+</li><li>Begin: left position in the sequence.
+</li><li>End right position in the sequence.
+</li><li><font color="red">Score</font>: probability to be a real prediction.
+</li><li>Strand: forward or reverse reading sense.
+</li><li><font color="red">Frame</font>: number of nucleotides of the left non complete codon.
+</li><li><font color="red">[group]</font>: The way to group a set of exons forming a gene. 
+</li></ul>
+<font color="green">
+<tt>geneid</tt> wildcards: represented with a dot '<font size="+2" color="green">.</font>'
+<ul>
+<li>Score: maximum score will be assigned to the annotation.
+</li><li>Frame: three exons will be created from this one (3 reading frames).
+</li><li>Group: If is present, the set of annotations (exons) with the same group
+will be preserved as a complete gene as long as they match the gene assembling
+rules. If not, annotations will be mixed with ab initio predictions as long
+as they might contribute to be part of the best genes.
+</li></ul>
+</font>
+<center><font color="red">-- Annotations MUST be ordered by left position (beginning) --</font></center>
+</font>
+</div>
+</td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>long ReadExonsGFF (char *FileName,
+                   packEvidence* pv,
+                   dict* d)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Input exons from an external file. They must be sorted by the left position
+(increasing order). It returns the number of created annotations. Exons
+with unknown (not in gene model) features are skipped, displaying one warning
+for every one.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="2" face="courier" color="red">
+<pre>packEvidence* SelectEvidence(packExternalInformation* external, 
+                             char* Locus)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Select the group of annotations to be integrated into the predictions according 
+to current Locus name (using a hash table - dictionary of locus). 
+</font>
+</div>
+</td>
+</tr></tbody></table>
+
+<br></p>
+
+[Back to top](#top)
+</details>
+<details close>
+<summary>Code</summary>
+
+```
+/*************************************************************************
+*                                                                        *
+*   Module: ReadExonsGFF                                                 *
+*                                                                        *
+*   Reading exons (GFF format) from file                                 *
+*                                                                        *
+*   This file is part of the geneid 1.4 distribution                     *
+*                                                                        *
+*     Copyright (C) 2006 - Enrique BLANCO GARCIA                         *
+*                          Roderic GUIGO SERRA                           *
+*                          Tyler   ALIOTO                                * 
+*                                                                        *
+*  This program is free software; you can redistribute it and/or modify  *
+*  it under the terms of the GNU General Public License as published by  *
+*  the Free Software Foundation; either version 2 of the License, or     *
+*  (at your option) any later version.                                   *
+*                                                                        *
+*  This program is distributed in the hope that it will be useful,       *
+*  but WITHOUT ANY WARRANTY; without even the implied warranty of        *
+*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
+*  GNU General Public License for more details.                          *
+*                                                                        *
+*  You should have received a copy of the GNU General Public License     *
+*  along with this program; if not, write to the Free Software           * 
+*  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.             *
+*************************************************************************/
+
+/*  $Id: ReadExonsGFF.c,v 1.14 2011-01-13 11:06:16 talioto Exp $  */
+
+#include "geneid.h"
+extern float EvidenceEW;
+extern float EvidenceFactor;
+extern int FWD;
+extern int RVS;
+extern long LOW;
+extern long HI;
+
+/* According to Locusname, select a group of annotations */
+packEvidence* SelectEvidence(packExternalInformation* external, 
+			     char* Locus)
+{
+  int a;
+  packEvidence* p;
+  
+  /* 1. Select the position in the array corresponding to Locus */
+  a = getkeyDict(external->locusNames, Locus);
+  if (a == NOTFOUND)
+    p = NULL;
+  else
+    {
+      p = external->evidence[a];
+
+      /* 2. Init counters */
+      external->i1vExons = 0;
+      external->i2vExons = 0;
+      external->ivExons = 0;
+    }
+  
+  return(p);
+}
+
+/* Read annotations (exons) to improve or fixed some gene prediction */
+/* GFF format: tab "\t" is the field separator and # for comments */
+/* Name  Source  Type  Begin  End  Score  Strand  Frame  [group] */
+long ReadExonsGFF (char *FileName, 
+		   packExternalInformation* external, 
+		   dict* d)
+{
+  /* File handle */
+  FILE *file;
+  
+  /* Final number of exons loaded from file (including copies) */
+  long i,j;
+  
+  /* Split every input line into several tokens (gff records) */
+  char line[MAXLINE];
+  char lineCopy[MAXLINE];
+  char *line1;
+  char *line2;
+  char *line3;
+  char *line4;
+  char *line5;
+  char *line6;
+  char *line7;
+  char *line8;
+  char *line9;
+  
+  /* Control of good sorting property: starting position, increasing */
+  long lastAcceptor[MAXNSEQUENCES];
+  long currAcceptor;
+
+  /* If frame = '.' then make three copies of current exon (3 frames) */
+  int three;
+
+  /* Identifier for a sequence (from dictionary) */
+  int a;
+
+  char Locusname[LOCUSLENGTH];
+  char saux[MAXTYPE];
+  char c;
+  int slen;
+  char mess[MAXSTRING];
+  
+  int acceptorclass = U2;
+  int donorclass = U2;
+  char groupCopy[MAXLINE];
+  char *k;
+  char *v;
+
+  char *utrintrontypes[] = {sUTR5INTRON,sUTR3INTRON};
+  int introncopy;
+  int isIntron = 0;
+  exonGFF *original;
+  /* 0. Open exons file to read the information */
+  if ((file=fopen(FileName, "r"))==NULL)
+    printError("The exonsGFF file can not be opened to read");
+  
+  /* 1. Reset counters */
+  i = 0;
+  three = 0; 
+  for(i=0; i<MAXNSEQUENCES; i++) 
+    lastAcceptor[i] = -INFI;
+  
+  /* 2. Read while there are exons left in the input file */
+  while(fgets(line,MAXLINE,file)!=NULL)
+    {
+      /* 2.a. Comment or empty line: forget it */
+      if (line[0]=='#' || line[0]=='\n')
+	printMess("Skipping comment line in evidences file");
+      else
+	{
+	  /* 2.b. Processing exon (annotation) */
+	  /* Backup copy of the line to show error messages */
+	  strcpy(lineCopy,line);
+	  
+	  /* Extracting GFF features */
+	  line1 = (char *) strtok(line,"\t");
+	  line2 = (char *) strtok(NULL,"\t");
+	  line3 = (char *) strtok(NULL,"\t"); 
+	  line4 = (char *) strtok(NULL,"\t");
+	  line5 = (char *) strtok(NULL,"\t");
+	  line6 = (char *) strtok(NULL,"\t");
+	  line7 = (char *) strtok(NULL,"\t");
+	  line8 = (char *) strtok(NULL,"\t");
+	  line9 = (char *) strtok(NULL,"\n");
+	  
+	  /* There are 8 mandatory columns and the last one is optional */
+	  if (line1 == NULL || line2 == NULL || line3 == NULL ||
+	      line4 == NULL || line5 == NULL || line6 == NULL ||
+	      line7 == NULL || line8 == NULL)
+	    {
+	      sprintf(mess,"Wrong GFF format in annotations (number of records):\n-->%s\n",lineCopy);
+	      printError(mess);
+	    }
+	  
+	  /* 1. Locusname: leave the exon into the correct array */
+	  if (sscanf(line1,"%s",Locusname) != 1)
+	    {
+	      sprintf(mess,"Wrong GFF format in annotations (locusname):\n-->%s\n",lineCopy);
+	      printError(mess);
+	    }
+	  
+	  /* 2. Look-up the ID for that sequence */
+	  a = setkeyDict(external->locusNames,Locusname);
+	  if (a >= MAXNSEQUENCES)
+	    printError("Too many DNA sequences: increase MAXNSEQUENCES parameter");
+
+	  /* 3. Exon feature: Single, First, Internal, Terminal, ... */
+	  if (sscanf(line3,"%s",
+		     (external->evidence[a]->vExons + external->evidence[a]->nvExons)->Type) != 1)
+	    {
+	      sprintf(mess,"Wrong GFF format in annotations (feature):\n-->%s\n",lineCopy);
+	      printError(mess);
+	    }
+	  
+	  /* 4. Starting position */
+	  if (sscanf(line4,"%ld",
+		     &((external->evidence[a]->vSites + external->evidence[a]->nvSites)->Position)) != 1)
+	    {
+	      sprintf(mess,"Wrong GFF format in annotations (starting position):\n-->%s\n",lineCopy);
+	      printError(mess);
+	    }
+	  
+	  /* 5. Finishing position */
+	  if (sscanf(line5,"%ld",
+		     &((external->evidence[a]->vSites + external->evidence[a]->nvSites + 1)->Position)) != 1)
+	    {
+	      sprintf(mess,"Wrong GFF format in annotations (finishing position):\n-->%s\n",lineCopy);
+	      printError(mess);
+	    }
+	  
+	  /* 6. Score = float value or '.'(infinitum) */
+	  if (sscanf(line6,"%f",&((external->evidence[a]->vExons + external->evidence[a]->nvExons)->Score)) != 1)
+	    {
+	      if ((sscanf(line6,"%c",&c) != 1) || (c != '.'))
+		{
+		  sprintf(mess,"Wrong GFF format in annotations (score):\n-->%s\n",lineCopy);
+		  printError(mess);
+		}
+	      (external->evidence[a]->vExons + external->evidence[a]->nvExons)->Score = MAXSCORE;
+	    }else{
+	    (external->evidence[a]->vExons + external->evidence[a]->nvExons)->Score = ((external->evidence[a]->vExons + external->evidence[a]->nvExons)->Score * EvidenceFactor) + EvidenceEW;
+	  }
+	  
+	  /* 7. Strand (reading sense) [+|-] */
+	  if ((sscanf(line7,"%c",
+		      &((external->evidence[a]->vExons + external->evidence[a]->nvExons)->Strand))!= 1) 
+	      ||
+	      (((external->evidence[a]->vExons + external->evidence[a]->nvExons)->Strand != '+') 
+	       && 
+	       ((external->evidence[a]->vExons + external->evidence[a]->nvExons)->Strand != '-')))
+	    {       
+	      sprintf(mess,"Wrong GFF format in annotations (strand):\n-->%s\n",lineCopy);
+	      printError(mess);
+	    }
+	  if (((((external->evidence[a]->vExons + external->evidence[a]->nvExons)->Strand == '-')&& RVS)||
+	      (((external->evidence[a]->vExons + external->evidence[a]->nvExons)->Strand == '+')&& FWD))
+	    &&(
+	       (LOW?((external->evidence[a]->vSites + external->evidence[a]->nvSites)->Position + 1 >= LOW):1)&&
+	       (HI?((external->evidence[a]->vSites + external->evidence[a]->nvSites + 1)->Position < HI):1)
+	      )){
+	    /* 8. Frame = integer or '.' */
+	    if (sscanf(line8,"%hd",
+		       &((external->evidence[a]->vExons + external->evidence[a]->nvExons)->Frame)) != 1)
+	      {
+		/* Is it a dot? */
+		if ((sscanf(line8,"%c",&c)!= 1) || (c!='.'))
+		  {
+		    sprintf(mess,"Wrong GFF format in annotations (frame):\n-->%s\n",lineCopy);
+		    printError(mess);
+		  }
+		/* make three copies */
+		three = 1;
+	      }
+	    else
+	      {
+		/* Checking input frame between 0..2 */
+		if (((external->evidence[a]->vExons + external->evidence[a]->nvExons)->Frame < 0) 
+		    || 
+		    ((external->evidence[a]->vExons + external->evidence[a]->nvExons)->Frame > 2))
+		  {
+		    sprintf(mess,"Wrong GFF value in annotations (frame not between 0..2):\n-->%s\n",lineCopy);
+		    printError(mess);
+		  }
+	      }
+	  
+	    /* 9. Group: optional, string */
+	    if (line9 != NULL)
+	      {
+		if (sscanf(line9,"%s",
+			   (external->evidence[a]->vExons + external->evidence[a]->nvExons)->Group) != 1)
+		  {
+		    sprintf(mess,"Wrong GFF value in annotations (group):\n-->%s\n",lineCopy);
+		    printError(mess);
+		  }
+		if (!(strcmp((external->evidence[a]->vExons + external->evidence[a]->nvExons)->Group,"."))){
+		  /* strcpy((external->evidence[a]->vExons + external->evidence[a]->nvExons)->Group, ""); */
+		  strcpy((external->evidence[a]->vExons + external->evidence[a]->nvExons)->Group, NOGROUP);
+		}else{
+		  /* Handle GFF3 format here*/
+		  /* Parse group field into tokens delimited by '=;' */
+		  /* copy the field first so as not to screw it up */
+		  strcpy(groupCopy,line9);
+		  k = (char *) strtok(groupCopy,"=");
+		  if(k != NULL){strcpy((external->evidence[a]->vExons + external->evidence[a]->nvExons)->Group, NOGROUP);}
+		    while (k != NULL)
+		    {
+		    
+		      v = (char *) strtok(NULL,";\n");
+/* 		      sprintf(mess,"Tags\n%s-->%s\n",k,v); */
+/* 		      printMess(mess); */
+		      if (!(strcmp(k,"Parent"))){
+			if (!(strcmp(v,".")) || v == NULL){
+			  strcpy((external->evidence[a]->vExons + external->evidence[a]->nvExons)->Group, NOGROUP);
+			}else{
+			  strcpy((external->evidence[a]->vExons + external->evidence[a]->nvExons)->Group, v);
+			}
+		      }
+		      if(
+			  (
+			   (
+			    (external->evidence[a]->vExons + external->evidence[a]->nvExons)->Strand == '+') 
+			   && strcmp((external->evidence[a]->vExons + external->evidence[a]->nvExons)->Type,sINTRON)
+			   && strcmp((external->evidence[a]->vExons + external->evidence[a]->nvExons)->Type,sUTRINTRON)
+			   )
+			  ||
+			  (
+			   (
+			    (external->evidence[a]->vExons + external->evidence[a]->nvExons)->Strand == '-') 
+			   && (!strcmp((external->evidence[a]->vExons + external->evidence[a]->nvExons)->Type,sINTRON)
+			       || !strcmp((external->evidence[a]->vExons + external->evidence[a]->nvExons)->Type,sUTRINTRON)
+			       )
+			   )
+			 ){
+			if (!(strcmp(k,"donor"))){
+			  if (!(strcmp(v,sU2))){
+			    donorclass = U2;
+			  }
+			  if (!(strcmp(v,sU12gtag))){
+			    donorclass = U12gtag;
+			  }
+			  if (!(strcmp(v,sU12atac))){
+			    donorclass = U12atac;
+			  }
+			}
+			if (!(strcmp(k,"acceptor"))){
+			  if (!(strcmp(v,sU2))){
+			    acceptorclass = U2;
+			  }
+			  if (!(strcmp(v,sU12gtag))){
+			    acceptorclass = U12gtag;
+			  }
+			  if (!(strcmp(v,sU12atac))){
+			    acceptorclass = U12atac;
+			  }
+
+			}
+		      }else{
+			if (!(strcmp(k,"acceptor"))){
+			  if (!(strcmp(v,sU2))){
+			    donorclass = U2;
+			  }
+			  if (!(strcmp(v,sU12gtag))){
+			    donorclass = U12gtag;
+			  }
+			  if (!(strcmp(v,sU12atac))){
+			    donorclass = U12atac;
+			  }
+			}
+			if (!(strcmp(k,"donor"))){
+			  if (!(strcmp(v,sU2))){
+			    acceptorclass = U2;
+			  }
+			  if (!(strcmp(v,sU12gtag))){
+			    acceptorclass = U12gtag;
+			  }
+			  if (!(strcmp(v,sU12atac))){
+			    acceptorclass = U12atac;
+			  }
+
+			}
+		      }
+/* 		      sprintf(mess,"Tags\n%s-->%s\n",k,v); */
+/* 		      printMess(mess); */
+		      
+		      k = strtok (NULL, "=");
+
+		    }
+/* 		  sprintf(mess,"donorclass=%i\tacceptorclass=%i\n",donorclass,acceptorclass); */
+/* 		      printMess(mess); */
+		      
+		
+
+		  /* if only one token, then leave it -- it's the group in GFF1 format */
+		  /* process them in pairs, looking for 'Parent', 'donor', 'acceptor' */
+		  /* valid values for donor and acceptor are 'U2', 'U12gtag', and 'U12atac' */
+		  /* later we can add tags for stop codon values to ensure non-creation of stops across splice junctions */
+		}
+	      }
+	    else
+	      {
+		/* This exon will be allowed to join to ab initio predictions */
+		strcpy((external->evidence[a]->vExons + external->evidence[a]->nvExons)->Group, NOGROUP);
+	      }
+	  
+	    /* 2.c. Process current exon */
+	    /* (A). Checking exon feature (gene model): type.strand */
+	    saux[0]='\0';
+	    strcpy (saux, (external->evidence[a]->vExons + external->evidence[a]->nvExons)->Type);
+	    slen = strlen(saux);
+	    saux[slen++] = (external->evidence[a]->vExons + external->evidence[a]->nvExons)->Strand;
+	    saux[slen] = '\0';
+	  
+	    if (getkeyDict(d,saux) == NOTFOUND)
+	      {
+		/* Forget it: exon type is not in current gene model */
+		sprintf(mess,"Wrong GFF feature in annotations (unknown):\n-->%s\n",lineCopy);
+		printMess(mess); 
+	      }
+	    else
+	      {
+		/* (B). Well-sorted (by start position) list of read exons */
+		currAcceptor = (external->evidence[a]->vSites + external->evidence[a]->nvSites)->Position;
+		if (lastAcceptor[a] > currAcceptor)
+		  {
+		    sprintf(mess,"Order violation: annotations (starting position %ld):\n-->%s\n",
+			    lastAcceptor[a],
+			    lineCopy);  
+		    printError(mess);  
+		  }
+
+		else
+		  {
+		    lastAcceptor[a] = currAcceptor;
+		    if (!strcmp((external->evidence[a]->vExons + external->evidence[a]->nvExons)->Type,sINTRON)){
+		      isIntron = 1;
+		    }else{
+		      isIntron = 0;
+		    }
+		    original = external->evidence[a]->vExons + external->evidence[a]->nvExons;
+		    /* (C). Setting evidence splice sites to U2 class */
+		    (external->evidence[a]->vSites + external->evidence[a]->nvSites)->class = acceptorclass;
+		    (external->evidence[a]->vSites + external->evidence[a]->nvSites + 1)->class = donorclass;
+/* 		    sprintf(mess,"donorclass=%i\tacceptorclass=%i\n",(external->evidence[a]->vSites + external->evidence[a]->nvSites + 1)->class,(external->evidence[a]->vSites + external->evidence[a]->nvSites)->class); */
+/* 		      printMess(mess); */
+		    /* (C). Setting dummy sites to this exon */
+		    (external->evidence[a]->vExons + external->evidence[a]->nvExons)->Acceptor 
+		      = (external->evidence[a]->vSites + external->evidence[a]->nvSites);
+		    (external->evidence[a]->vExons + external->evidence[a]->nvExons)->Donor 
+		      = (external->evidence[a]->vSites + external->evidence[a]->nvSites + 1);
+			  
+		    /* Updating information about sites to the range 0..L-1 */
+		    (external->evidence[a]->vExons + external->evidence[a]->nvExons)->offset1 = -COFFSET;
+		    (external->evidence[a]->vExons + external->evidence[a]->nvExons)->offset2 = -COFFSET;
+			  
+		    /* (D). Making three (two more) copies if needed */
+		    if (three)
+		      {
+			/* Creating three exons (3 frames): sharing sites */
+			(external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->Acceptor = 
+			  (external->evidence[a]->vSites + external->evidence[a]->nvSites);
+			(external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->Donor = 
+			  (external->evidence[a]->vSites + external->evidence[a]->nvSites + 1); 
+			(external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->Acceptor = 
+			  (external->evidence[a]->vSites + external->evidence[a]->nvSites);
+			(external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->Donor = 
+			  (external->evidence[a]->vSites + external->evidence[a]->nvSites + 1);
+				  
+			/* Updating information about sites to the range 0..L-1 */
+			(external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->offset1 = -COFFSET;
+			(external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->offset2 = -COFFSET;
+			(external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->offset1 = -COFFSET;
+			(external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->offset2 = -COFFSET;
+				  
+			/* Setting frame values */
+			(external->evidence[a]->vExons + external->evidence[a]->nvExons)->Frame = 0;
+			(external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->Frame = 1;
+			(external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->Frame = 2;
+				  
+			/* Copy some exon attributes */
+			strcpy((external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->Type,
+			       (external->evidence[a]->vExons + external->evidence[a]->nvExons)->Type);
+			strcpy((external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->Type,
+			       (external->evidence[a]->vExons + external->evidence[a]->nvExons)->Type);
+			(external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->Score = original->Score;
+			(external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->Score = original->Score;
+			(external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->Strand = original->Strand;
+			(external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->Strand = original->Strand;
+		      
+			/* Computing remainder from frame value for copies 1,2 */
+			if (!strcmp((external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->Type,sINTRON)){
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->Remainder = (external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->Frame;
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->Frame = 
+			    (3 - (external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->Remainder)%3;
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->Remainder = (external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->Frame;
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->Frame = 
+			    (3 - (external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->Remainder)%3;
+			}else{
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->Remainder = 
+			    ((3 - (((external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->Donor->Position - 
+				    (external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->Acceptor->Position - 
+				    (external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->Frame + 1)%3)) %3);
+				  
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->Remainder = 
+			    ((3 - (((external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->Donor->Position - 
+				    (external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->Acceptor->Position - 
+				    (external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->Frame + 1)%3)) %3);
+			}
+			/* The same group */
+			strcpy((external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->Group,
+			       original->Group);
+			strcpy((external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->Group,
+			       original->Group);
+				  
+			/* Evidence flag activated */
+			(external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->evidence = 1;
+			(external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->evidence = 1;
+				  
+		      } /* End of if(three) */   
+		    /* (E). Doing the same for the original exon: */
+
+		    /* Computing remainder from frame value */
+		    if (!strcmp((external->evidence[a]->vExons + external->evidence[a]->nvExons)->Type,sINTRON)){
+		      (external->evidence[a]->vExons + external->evidence[a]->nvExons)->Remainder = (external->evidence[a]->vExons + external->evidence[a]->nvExons)->Frame;
+		      (external->evidence[a]->vExons + external->evidence[a]->nvExons)->Frame = 
+			(3 - (external->evidence[a]->vExons + external->evidence[a]->nvExons)->Remainder)%3;
+		    }else{
+		    (external->evidence[a]->vExons + external->evidence[a]->nvExons)->Remainder = 
+		      ((3 - (((external->evidence[a]->vExons + external->evidence[a]->nvExons)->Donor->Position - 
+			      (external->evidence[a]->vExons + external->evidence[a]->nvExons)->Acceptor->Position - 
+			      (external->evidence[a]->vExons + external->evidence[a]->nvExons)->Frame + 1)%3)) %3);
+		    }
+		    /* Evidence flag activated */
+		    (external->evidence[a]->vExons + external->evidence[a]->nvExons)->evidence = 1;
+			  
+		    /* Updating and checking loop counters */
+		    external->evidence[a]->nvExons = (three)? 
+		      external->evidence[a]->nvExons+3 : 
+		      external->evidence[a]->nvExons+1;
+		    
+		    /* (D). Making necessary intron types */
+		    if (isIntron)
+		      {
+			/* printMess("Making UTR3 and UTR5 Introns"); */
+			for(introncopy = 0;introncopy<2;introncopy++){
+			if (three){
+			  /* Creating three exons (3 frames): sharing sites */
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->Acceptor = 
+			    (external->evidence[a]->vSites + external->evidence[a]->nvSites);
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->Donor = 
+			    (external->evidence[a]->vSites + external->evidence[a]->nvSites + 1); 
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->Acceptor = 
+			    (external->evidence[a]->vSites + external->evidence[a]->nvSites);
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->Donor = 
+			    (external->evidence[a]->vSites + external->evidence[a]->nvSites + 1);
+				  
+			  /* Updating information about sites to the range 0..L-1 */
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->offset1 = -COFFSET;
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->offset2 = -COFFSET;
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->offset1 = -COFFSET;
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->offset2 = -COFFSET;
+				  
+			  /* Setting frame values */
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons)->Frame = 0;
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->Frame = 1;
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->Frame = 2;
+				  
+			  /* Copy some exon attributes */
+			  strcpy((external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->Type,utrintrontypes[introncopy]);
+			  strcpy((external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->Type,utrintrontypes[introncopy]);
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->Score = original->Score;
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->Score = original->Score;
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->Strand = original->Strand;
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->Strand = original->Strand;
+		      
+			  /* Computing remainder from frame value for copies 1,2 */
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->Remainder = (external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->Frame;
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->Frame = 
+			    (3 - (external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->Remainder)%3;
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->Remainder = (external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->Frame;
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->Frame = 
+			    (3 - (external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->Remainder)%3;
+						
+			  
+				  
+			  /* The same group */
+			  strcpy((external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->Group,original->Group);
+			  strcpy((external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->Group,original->Group);
+				  
+			  /* Evidence flag activated */
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons + 1)->evidence = 1;
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons + 2)->evidence = 1;
+			}
+			/* (E). Doing the same for the original exon: */
+			/* Creating copy exon: sharing sites */
+			(external->evidence[a]->vExons + external->evidence[a]->nvExons)->Acceptor = 
+			    (external->evidence[a]->vSites + external->evidence[a]->nvSites);
+			  (external->evidence[a]->vExons + external->evidence[a]->nvExons)->Donor = 
+			    (external->evidence[a]->vSites + external->evidence[a]->nvSites + 1);
+				  
+			/* Updating information about sites to the range 0..L-1 */
+			(external->evidence[a]->vExons + external->evidence[a]->nvExons)->offset1 = -COFFSET;
+			(external->evidence[a]->vExons + external->evidence[a]->nvExons)->offset2 = -COFFSET;
+				  
+			/* Setting frame values */
+			(external->evidence[a]->vExons + external->evidence[a]->nvExons)->Frame = 0;
+				  
+			/* Copy some exon attributes */
+			strcpy((external->evidence[a]->vExons + external->evidence[a]->nvExons)->Type,utrintrontypes[introncopy]);
+			(external->evidence[a]->vExons + external->evidence[a]->nvExons)->Score = original->Score;
+			(external->evidence[a]->vExons + external->evidence[a]->nvExons)->Strand = original->Strand;		      
+	
+			/* The same group */
+			strcpy((external->evidence[a]->vExons + external->evidence[a]->nvExons)->Group,original->Group);
+
+			/* Computing remainder from frame value */
+			(external->evidence[a]->vExons + external->evidence[a]->nvExons)->Remainder = (external->evidence[a]->vExons + external->evidence[a]->nvExons)->Frame;
+			(external->evidence[a]->vExons + external->evidence[a]->nvExons)->Frame = 
+			    (3 - (external->evidence[a]->vExons + external->evidence[a]->nvExons)->Remainder)%3;
+			
+			/* Evidence flag activated */
+			(external->evidence[a]->vExons + external->evidence[a]->nvExons)->evidence = 1;
+			/* Updating and checking loop counters */
+			external->evidence[a]->nvExons = (three)? 
+			  external->evidence[a]->nvExons+3 : 
+			  external->evidence[a]->nvExons+1;
+			}
+		      } /* End of if(Intron) */      
+				  
+		    
+		    external->evidence[a]->nvSites = external->evidence[a]->nvSites + 2;
+		    three = 0;
+			  
+		    if ((i + FRAMES) > MAXEVIDENCES)
+		      printError("Too many annotations: increase MAXEVIDENCES definition");
+			  
+		    if ((external->evidence[a]->nvSites + (2*FRAMES)) > MAXSITESEVIDENCES)
+		      printError("Too many site annotations: increase MAXEVIDENCES definition");
+			  
+		  } /* End of sorting checkpoint */
+	      } /* End of feature_in_gene_model checkpoint */
+	  }/* End of Strand checkpoint */
+	} /* End of checkpoint for comments (#) */
+    } /* End of while (input exons) */
+  fclose(file);
+  
+  /* Obtain the number of different sequences */
+  external->nSequences = external->locusNames->nextFree;
+
+  /* Return the number of created exons (including replications) */
+  for(i=0,j=0; j < external->nSequences; j++){ 
+/*     sprintf(mess,"nvExons: %ld",external->evidence[j]->nvExons);printMess(mess); */
+    i = i + external->evidence[j]->nvExons;
+  }
+
+  return(i);
+}
+```
+
+<br></p>
+[Back to top](#top)
+</details>
+
+[Back to top](#top)
+
+</details>
+
+---
+
+<details close>
+<summary>ReadGeneModel.c</summary>
+<br>
+<details close>
+<summary>Description</summary>
+<p>
+<table width="700" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+Acquiring the information to establish the allowed connections between
+exon types, from the parameter file. Gene model might therefore be modified
+by the user, changing/adding features, distances or switch group restriction on.
+<br><p>
+Gene model rules have this form: 
+<br></p><p>
+</p><center>
+<table cellpadding="10" border="1">
+<tbody><tr>
+<td><font color="red">U<sub>1</sub> : U<sub>2</sub> : ... : U<sub>n</sub></font></td>
+<td><font color="orange">D<sub>1</sub> : D<sub>2</sub> : ... : D<sub>m</sub></font></td>
+<td><font color="blue">dmin : dmax  [block]</font></td>
+</tr></tbody></table>
+</center>
+
+where <br>
+<ul>
+<li>
+the list <font color="blue">(Upstream Compatible)</font> of types
+U<sub>1</sub> : U<sub>2</sub> : ... : U<sub>n</sub> are features allowed to
+connect in front of features in the list <font color="blue"> (Downstream Equivalent)</font>
+D<sub>1</sub> : D<sub>2</sub> : ... : D<sub>m</sub>, as long as they match the
+distances [dmin,dmax] requirement.
+<br><p>
+</p></li><li>
+block flag in a rule means the restriction of having the same group is
+switch on for 2 candidates to connect by using this assembly class.
+</li><li>
+Maximum distance may be skipped by using the keyword <font color="red">"Infinity"</font>.
+</li></ul>
+</font>
+</div>
+</td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void shareGeneModel(gparam** isochores, int nIsochores)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+To share the gene model information between several isochores by using
+the same pointers to the dictionary of features and other arrays and
+copying extra information.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>long ReadGeneModel (FILE *file, dict *d,
+                    int nc[], int ne[],
+                    int UC[][MAXENTRY],
+                    int DE[][MAXENTRY],
+                    long md[], long Md[],
+                    int block[])
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Parsing the gene model rules to extract for every feature this information:
+lines (rules) where it was at the left part (upstream), at the right
+(downstream). For every rule (class or line), to save the range of distances
+allowed to connect and whether the restriction of having the same group
+is raised or not. This information is stored at the dictionary data structure
+and some extra structures such as UC, DE, nc, ne and distances arrays. If the option -F is activated, a couple of artificial rules with feature <tt>sGHOST</tt>
+are introduced to force one complete gene prediction.
+</font>
+</div>
+</td>
+</tr></tbody></table>
+
+<br></p>
+
+[Back to top](#top)
+</details>
+<details close>
+<summary>Code</summary>
+
+```
+/*************************************************************************
+*                                                                        *
+*   Module: ReadGeneModel                                                *
+*                                                                        *
+*   Reading the rules used to assemble best predicted genes              *
+*                                                                        *
+*   This file is part of the geneid 1.4 distribution                     *
+*                                                                        *
+*     Copyright (C) 2006 - Enrique BLANCO GARCIA                         *
+*                          Roderic GUIGO SERRA                           *
+*                          Tyler   ALIOTO                                * 
+*                                                                        *
+*  This program is free software; you can redistribute it and/or modify  *
+*  it under the terms of the GNU General Public License as published by  *
+*  the Free Software Foundation; either version 2 of the License, or     *
+*  (at your option) any later version.                                   *
+*                                                                        *
+*  This program is distributed in the hope that it will be useful,       *
+*  but WITHOUT ANY WARRANTY; without even the implied warranty of        *
+*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
+*  GNU General Public License for more details.                          *
+*                                                                        *
+*  You should have received a copy of the GNU General Public License     *
+*  along with this program; if not, write to the Free Software           * 
+*  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.             *
+*************************************************************************/
+
+/*  $Id: ReadGeneModel.c,v 1.9 2011-01-13 11:06:16 talioto Exp $  */
+
+#include "geneid.h"
+
+/* Replicating the gene model rules for every isochore */
+void shareGeneModel(gparam** isochores, int nIsochores)
+{ 
+  int i,j,k;
+  int nTypes;
+  
+  /* Original gene model is loaded in the first isochore */
+  nTypes = isochores[0]->D->nextFree; 
+  
+  /* Sharing global parameters for any isochore: i */
+  for(i=1; i < nIsochores; i++)
+    {
+      isochores[i]->D      = isochores[0]->D; 
+      isochores[i]->nc     = isochores[0]->nc; 
+      isochores[i]->ne     = isochores[0]->ne; 
+      isochores[i]->md     = isochores[0]->md;
+      isochores[i]->Md     = isochores[0]->Md;
+      isochores[i]->nclass = isochores[0]->nclass;
+      
+      /* Copying info for every feature/exon type */
+      for(j=0; j < nTypes; j++)
+		{
+		  /* Frequency as left part on a rule (id. rule) */
+		  for(k=0; k < isochores[i]->nc[j]; k++)
+			isochores[i]->UC[j][k] = isochores[0]->UC[j][k];
+		  
+		  /* Frequency as right part on a rule (id. rule) */
+		  for(k=0; k < isochores[i]->ne[j]; k++)
+			isochores[i]->DE[j][k] = isochores[0]->DE[j][k];
+		}
+	  
+      /* Copy info for every class: rules requiring group checkpoint */
+      for(j=0; j < isochores[0]->nclass; j++)
+		isochores[i]->block[j]  = isochores[0]->block[j];
+    }
+}
+
+/* Loading the gene model rules to build correct genes */
+/* Every rule is identified by the gm line where it has been found */
+/* Returns how many rules have been loaded right */
+long ReadGeneModel (FILE* file, dict* d,
+                    int nc[], int ne[],
+                    int UC[][MAXENTRY],
+                    int DE[][MAXENTRY],
+                    long md[], long Md[],
+                    int block[])
+{
+  char line[MAXLINE];
+  char lineCopy[MAXLINE];
+  char *line1;
+  char *line2;
+  char *line3;
+  char *line4;
+  
+  /* Identifier for feature (from dictionary) */
+  int a;
+  
+  /* Identifier for class (assembling rule) */
+  int nlines;
+  
+  char mess[MAXSTRING];
+  char *t1;
+  
+  /* Format for gene model rules: 
+     F1:F2:(...):Fn   F1:F2:(...):Fm dmin:dMax  [block] */
+  
+  /* Input lines from parameter file */
+  nlines=0;
+  while(fgets(line,MAXLINE,file)!=NULL)
+    {
+      /* For every line extracting features (upstream/downstream), */
+      /* the minMax distances and the (optional) block */
+      /* line number is the class/rule identifier */
+      if (line[0] !='#' && line[0] !='\n')
+	{
+	  /* 0. Backup the line to display errors */
+	  strcpy(lineCopy,line);
+		  
+	  /* 1. Splitting line into 4 parts: UC DE Dist block */
+	  line1 = (char *) strtok(line," ");
+	  line2 = (char *) strtok(NULL," ");
+	  line3 = (char *) strtok(NULL," "); 
+	  line4 = (char *) strtok(NULL," ");
+	  	  
+	    /* Three first columns are mandatory, last one is optional */
+	    if (line1 == NULL || line2 == NULL || line3 == NULL)
+	      {
+		sprintf(mess,"Wrong format in gene model rule:\n%s",lineCopy);
+		printError(mess);
+	      }
+		  
+	    /* 2. Processing upstream compatible features list */
+	    for ( t1 =(char *) strtok(line1,":");
+		  t1 != NULL;
+		  t1 = (char *) strtok(NULL, ":") )
+	      { 
+		/* Extracting and adding to the dictionary of types */
+		a = setkeyDict(d,t1);
+		/* Save: this feature appeared in the UC list of this rule */
+		UC[a][nc[a]++] = nlines;
+	      }
+		  
+	    /* 3. Processing downstream equivalent features list */
+	    for ( t1 =(char *) strtok(line2,":");
+		  t1 != NULL;
+		  t1 = (char *) strtok(NULL, ":") )
+	      { 
+		/* Extracting and adding to the dictionary of types */
+		a = setkeyDict(d,t1);
+		/* Save: this feature appeared in the DE list of this rule */
+		DE[a][ne[a]++]=nlines;
+	      } 
+		  
+	    /* 4. Read the distances xx:yy [block] */
+	    /* a) minimum distance */
+	    t1 =(char *) strtok(line3,":");      
+	    if (t1 == NULL)
+	      {
+		sprintf(mess,"Wrong distance range (min) in gene model rule:\n%s",lineCopy);
+		printError(mess);
+	      }     
+	    md[nlines] = atol(t1); 
+		  
+	    /* b) maximum distance */
+	    t1 = (char *) strtok(NULL, ":");      
+	    if (t1 == NULL)
+	      {
+		sprintf(mess,"Wrong distance range (max) in gene model rule:\n%s",lineCopy);
+		printError(mess);
+	      }          
+	    /* To forget the DMAX requirement use the string SINFI */
+	    /* Extracting \n in case there aren't block word behind */
+	    if (t1[strlen(t1)-1] == '\n') 
+	      t1[strlen(t1)-1] = '\0';      
+	    if (!(strcmp(t1,SINFI)))
+	      Md[nlines] = INFI;
+	    else
+	      Md[nlines] = atol(t1); 
+		  
+	    /* 5. Read the block record (to preserve group)... if exists */
+	    if (line4 != NULL) 
+	      block[nlines] = BLOCK;
+	    else 
+	      block[nlines] = NONBLOCK;
+		  
+	    nlines++;
+	  
+	} /* End of if-comment */
+    } /* Next rule to read */
+  
+  return(nlines);
+}
+
+/* Fill in the Gene Model with artificial lines to build only one gene */
+/* Every rule is identified by the gm line where it has been found */
+/* Returns how many rules have been loaded right */
+long ForceGeneModel (dict* d,
+                    int nc[], int ne[],
+                    int UC[][MAXENTRY],
+                    int DE[][MAXENTRY],
+                    long md[], long Md[],
+                    int block[])
+{
+  /* Identifier for feature (from dictionary) */
+  int a;
+  
+  /* Identifier for class (assembling rule) */
+  int nlines;
+  
+  printMess("Force one gene prediction");
+
+  nlines = 0;
+ 
+  /* 1. First+:Internal+     Internal+:Terminal+       20:40000 block */
+  a = setkeyDict(d,"First+");
+  UC[a][nc[a]++] = nlines;
+  a = setkeyDict(d,"Internal+");
+  UC[a][nc[a]++] = nlines;
+
+  a = setkeyDict(d,"Internal+");
+  DE[a][ne[a]++]=nlines;
+  a = setkeyDict(d,"Terminal+");
+  DE[a][ne[a]++]=nlines;
+
+  md[nlines] = 20;
+  Md[nlines] = 40000;
+  block[nlines] = BLOCK;
+  nlines++;
+
+  /* 2. Terminal-:Internal-  First-:Internal-          20:40000 blockr */
+  a = setkeyDict(d,"Terminal-");
+  UC[a][nc[a]++] = nlines;
+  a = setkeyDict(d,"Internal-");
+  UC[a][nc[a]++] = nlines;
+
+  a = setkeyDict(d,"First-");
+  DE[a][ne[a]++]=nlines;
+  a = setkeyDict(d,"Internal-");
+  DE[a][ne[a]++]=nlines;
+
+  md[nlines] = 20;
+  Md[nlines] = 40000;
+  block[nlines] = BLOCK;
+  nlines++;
+  
+  /* 3. BEGIN+:BEGIN-      First+:Terminal-:Single+:Single-     0:Infinity */
+  a = setkeyDict(d,sBEGINFWD);
+  UC[a][nc[a]++] = nlines;
+  a = setkeyDict(d,sBEGINRVS);
+  UC[a][nc[a]++] = nlines;
+  
+  a = setkeyDict(d,"First+");
+  DE[a][ne[a]++]=nlines;
+  a = setkeyDict(d,"Terminal-");
+  DE[a][ne[a]++]=nlines;
+  a = setkeyDict(d,"Single+");
+  DE[a][ne[a]++]=nlines;
+  a = setkeyDict(d,"Single-");
+  DE[a][ne[a]++]=nlines;
+  
+  md[nlines] = 0;
+  Md[nlines] = INFI;
+  nlines++;
+  
+  /* 4. Terminal+:First-:Single+:Single-     END+:END-      0:Infinity*/
+  a = setkeyDict(d,"Terminal+");
+  UC[a][nc[a]++] = nlines;
+  a = setkeyDict(d,"First-");
+  UC[a][nc[a]++] = nlines;
+  a = setkeyDict(d,"Single+");
+  UC[a][nc[a]++] = nlines;
+  a = setkeyDict(d,"Single-");
+  UC[a][nc[a]++] = nlines;
+  
+  a = setkeyDict(d,sENDFWD);
+  DE[a][ne[a]++]=nlines;
+  a = setkeyDict(d,sENDRVS);
+  DE[a][ne[a]++]=nlines;
+  
+  md[nlines] = 0;
+  Md[nlines] = INFI;
+  nlines++;
+ 
+  return(nlines);
+}
+```
+
+<br></p>
+[Back to top](#top)
+</details>
+
+[Back to top](#top)
+
+</details>
+
+---
+
+<details close>
+<summary>ReadParam.c</summary>
+<br>
+<details close>
+<summary>Description</summary>
+<p>
+<table width="700" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+Reading the statistical model to predict both signals and exons (scoring
+functions) and the gene model rules which allowed connections between
+exons according to their type and the distance between. Data is input from
+a separate file (parameter file) to an array of isochore data structure.
+</font>
+</div>
+</td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void readLine(FILE *File, char* line)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Read one line of numerical values (maximum MAXLINE characters). Skip
+comment lines (begin by '#') and empty lines.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void readHeader(FILE *File, char* line)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Read one line (name of some parameter) (maximum MAXLINE characters). Skip
+comment lines (begin by '#') and empty lines. Headers are textual labels,
+so user may modify them without being verified the changes.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void ReadProfile(FILE *RootFile, profile* p, char* signal)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Acquire statistics about signal prediction: definition of the position
+weight array (length, offset, cutoff and Markov chain order profile)
+and transition probabilities.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void ReadIsochore(FILE *RootFile, gparam* gp)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Read and save the information about signal/exon prediction in an specific isochore
+(DNA region with a well-defined and biased G+C content):
+<ul>
+<li> C+G min/max percentages
+</li><li> cutoff score for every type of exon
+</li><li> coding potential score for every type of exon
+</li><li> weight of coding potential score against signal score in the total score 
+for every type of exon (from 0 to 1)
+</li><li> exon weight parameter (correct the length of predicted genes) for every type of exon
+</li><li> profiles (PWAs) to discover splicing and translation signals
+</li><li> information about Markov chains measuring the coding potential
+property in predicted exons (biased distribution of some oligonucleotides
+in protein coding DNA) (Initial and transition matrices).
+</li><li> Max number of donors per acceptor (building exons).
+</li></ul>
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>int readparam (char *name, gparam** isochores) 
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Main routine for the management of reading parameter file:
+<ol>
+<li> identifying the source<br>
+(command line option P, enviroment var GENEID, default)
+</li><li> number of isochores to read
+</li><li> loading isochores information
+</li><li> read the gene model rules for the assembly of predicted exons
+</li></ol>
+</font>
+</div>
+</td>
+</tr></tbody></table>
+
+<br></p>
+
+[Back to top](#top)
 
 </details>
 <details close>
