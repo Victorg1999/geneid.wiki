@@ -8,6 +8,19 @@
 | BuildInternalExons.c | [Description](#buildinternalexons) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/BuildInternalExons.c) |
 | BuildORFs.c | [Description](#buildorfs) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/BuildORFs.c) |
 | BuildSingles.c | [Description](#buildsingles) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/BuildSingles.c) |
+| BuildSort.c | [Description](#buildsort) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/BuildSort.c) |
+| BuildTerminalExons.c | [Description](#buildterminalexons) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/BuildTerminalExons.c) |
+| CookingGenes.c | [Description](#cookinggenes) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/CookingGenes.c) |
+| ComputeStopInfo.c | [Description](#computestopinfo) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/ComputeStopInfo.c) |
+| CorrectExon.c | [Description](#correctexon) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/CorrectExon.c) |
+| Dictionary.c | [Description](#dictionary) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/Dictionary.c) |
+| DumpHash.c | [Description](#dumphash) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/DumpHash.c) |
+| FetchSequence.c | [Description](#fetchsequence) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/FetchSequence.c) |
+| genamic.c | [Description](#genamic) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/genamic.c) |
+| geneid.c | [Description](#geneid) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/geneid.c) |
+| GetSitesWithProfile.c | [Description](#getsiteswithprofile) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/GetSitesWithProfile.c) |
+| GetStopCodons.c | [Description](#getstopcodons) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/GetStopCodons.c) |
+| manager.c | [Description](#manager) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/manager.c) |
 
 # account
 
