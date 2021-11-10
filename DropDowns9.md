@@ -28,17 +28,20 @@
 | ReadExonsGFF.c | [Description](#readexonsgff) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/ReadExonsGFF.c) |
 | ReadGeneModel.c | [Description](#readgenemodel) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/ReadGeneModel.c) |
 | ReadParam.c | [Description](#readparam) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/readparam.c) |
-| account.c | [Description](#account) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/account.c) |
-| account.c | [Description](#account) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/account.c) |
-| account.c | [Description](#account) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/account.c) |
-| account.c | [Description](#account) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/account.c) |
-| account.c | [Description](#account) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/account.c) |
-| account.c | [Description](#account) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/account.c) |
-| account.c | [Description](#account) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/account.c) |
-| account.c | [Description](#account) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/account.c) |
-| account.c | [Description](#account) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/account.c) |
-| account.c | [Description](#account) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/account.c) |
-
+| ReadSequence.c | [Description](#readsequence) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/ReadSequence.c) |
+| ReadHSP.c | [Description](#readhsp) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/ReadHSP.c) |
+| RecomputePositions.c | [Description](#recomputepositions) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/RecomputePositions.c) |
+| RequestMemory.c | [Description](#requestmemory) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/RequestMemory.c) |
+| ScoreExons.c | [Description](#scoreexons) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/ScoreExons.c) |
+| SearchEvidenceExons.c | [Description](#searchevidenceexons) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/SearchEvidenceExons.c) |
+| Setratios.c | [Description](#setratios) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/SetRatios.c) |
+| SortExons.c | [Description](#sortexons) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/SortExons.c) |
+| SortHSPs.c | [Description](#sorthsps) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/SortHSPs.c) |
+| SwitchFrames.c | [Description](#switchframes) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/SwitchFrames.c) |
+| SwitchPositions.c | [Description](#switchpositions) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/SwitchPositions.c) |
+| Translate.c | [Description](#translate) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/Translate.c) |
+| geneid.c | [Description](#geneidc) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/geneid.c) |
+| geneidh.c | [Description](#geneidh) | [Code](https://github.com/Victorg1999/geneid/blob/master/include/geneid.h) |
 
 # account
 
@@ -1152,7 +1155,7 @@ the temporary best gene according to class and frame, right now:
 
 [Back to top](#top)
 
-# geneid
+# geneidc
 
 <p>
 <table width="700" cellpadding="10" border="0">
