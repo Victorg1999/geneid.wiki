@@ -11059,6 +11059,4059 @@ Main routine for the management of reading parameter file:
 <summary>Code</summary>
 
 ```
+/*************************************************************************
+*                                                                        *
+*   Module: readparam                                                    *
+*                                                                        *
+*   Reading statistic parameters and gene construction model             *
+*                                                                        *
+*   This file is part of the geneid 1.4 distribution                     *
+*                                                                        *
+*     Copyright (C) 2006 - Enrique BLANCO GARCIA                         *
+*                          Roderic GUIGO SERRA                           *
+*                          Tyler   ALIOTO                                * 
+*                                                                        *
+*  This program is free software; you can redistribute it and/or modify  *
+*  it under the terms of the GNU General Public License as published by  *
+*  the Free Software Foundation; either version 2 of the License, or     *
+*  (at your option) any later version.                                   *
+*                                                                        *
+*  This program is distributed in the hope that it will be useful,       *
+*  but WITHOUT ANY WARRANTY; without even the implied warranty of        *
+*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
+*  GNU General Public License for more details.                          *
+*                                                                        *
+*  You should have received a copy of the GNU General Public License     *
+*  along with this program; if not, write to the Free Software           * 
+*  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.             *
+*************************************************************************/
+
+/*  $Id: readparam.c,v 1.17 2011-01-13 11:06:16 talioto Exp $  */
+
+#include "geneid.h"
+
+extern float NO_SCORE;
+extern int PPT;
+extern int BP;
+extern int U12GTAG;
+extern int U12ATAC;
+extern int U2GCAG;
+extern int U2GTA;
+extern int U2GTG;
+extern int U2GTY;
+extern int SGE;
+extern int PAS;
+extern int BKGD_SUBTRACT_FLANK_LENGTH;
+extern short SPLICECLASSES;
+extern float U12_SPLICE_SCORE_THRESH;
+extern float U12_EXON_SCORE_THRESH;
+extern float U12EW;
+extern float RSSMARKOVSCORE;
+extern float RSSDON;
+extern float RSSACC;
+extern float EvidenceEW;
+extern float EvidenceFactor;
+
+/* Numeric values: read one line skipping comments and empty lines */
+void readLine(FILE *File, char* line)
+{
+  char* res;
+ 
+  res = fgets(line,MAXLINE,File);
+  while((res !=NULL) && ((line[0]=='#')|| (line[0]=='\n')))
+    res = fgets(line,MAXLINE,File);
+
+  if (res == NULL)
+    printError("Parameter file: unexpected end of reading");
+}
+
+/* Headers of values: read one line skipping comments and empty lines */
+void readHeader(FILE* File, char* line)
+{
+  char* res;
+
+  res = fgets(line,MAXLINE,File);
+  while((res !=NULL) && ((line[0]=='#') || (line[0]=='\n')))
+	res = fgets(line,MAXLINE,File);
+  
+  if (res == NULL)
+    printError("Parameter file: unexpected end of reading");
+}
+
+void SetProfile(profile* p, FILE* RootFile, char* signal)
+{
+  int i,j,x,y;
+  char line[MAXLINE];
+  char mess[MAXSTRING];
+
+  /* According to the order of Markov chain, select a different method */
+  /* Position weight array: transition probabilities in every position */
+  switch(p->order)
+	{
+	case 0:
+	  /* 5 combinations / pos */
+	  for(i=0; i < p->dimension; i++)  
+		{
+		  j = 0;
+
+		  /* Reading A,C,G and T: creating N transition */
+		  readLine(RootFile,line);
+		  if ((sscanf(line,"%*d %*s %f", &(p->transitionValues[i][j])))!=1)
+			{
+			  sprintf(mess,"Wrong format: Transition values in %s profile",
+					  signal);
+			  printError(mess);
+			}
+		  readLine(RootFile,line);
+		  if ((sscanf(line,"%*d %*s %f", &(p->transitionValues[i][j+1])))!=1)
+			{
+			  sprintf(mess,"Wrong format: Transition values in %s profile",signal);
+			  printError(mess);
+			}
+		  readLine(RootFile,line);
+		  if ((sscanf(line,"%*d %*s %f", &(p->transitionValues[i][j+2])))!=1)
+			{
+			  sprintf(mess,"Wrong format: Transition values in %s profile",signal);
+			  printError(mess);
+			}
+		  readLine(RootFile,line);
+		  if ((sscanf(line,"%*d %*s %f", &(p->transitionValues[i][j+3])))!=1)
+			{
+			  sprintf(mess,"Wrong format: Transition values in %s profile",signal);
+			  printError(mess);
+			}
+		  /* Generating the N value */
+		  p->transitionValues[i][j+4] = 
+			(p->transitionValues[i][j] +
+			p->transitionValues[i][j+1] +
+			p->transitionValues[i][j+2] +
+			p->transitionValues[i][j+3]) / 4;
+		}
+	  break;
+	case 1:
+	  /* 25 combinations / pos */
+	  for(i=0; i < p->dimension; i++)  
+		{
+		  /* Reading AX,CX,GX and TX: creating XN */
+		  for(j=0; j < p->dimensionTrans-5; j=j+5)
+			{
+			  readLine(RootFile,line);
+			  if ((sscanf(line,"%*d %*s %f", &(p->transitionValues[i][j])))!=1)
+				{
+				  sprintf(mess,"Wrong format: Transition values in %s profile",signal);
+				  printError(mess);
+				}
+			  readLine(RootFile,line);
+			  if ((sscanf(line,"%*d %*s %f", &(p->transitionValues[i][j+1])))!=1)
+				{
+				  sprintf(mess,"Wrong format: Transition values in %s profile",signal);
+				  printError(mess);
+				}
+			  readLine(RootFile,line);
+			  if ((sscanf(line,"%*d %*s %f", &(p->transitionValues[i][j+2])))!=1)
+				{
+				  sprintf(mess,"Wrong format: Transition values in %s profile",signal);
+				  printError(mess);
+				}
+			  readLine(RootFile,line);
+			  if ((sscanf(line,"%*d %*s %f", &(p->transitionValues[i][j+3])))!=1)
+				{
+				  sprintf(mess,"Wrong format: Transition values in %s profile",signal);
+				  printError(mess);
+				}
+			  /* Generating the XN value every iteration: AN,CN,GN,TN */
+			  p->transitionValues[i][j+4] = 
+				(p->transitionValues[i][j] +
+				 p->transitionValues[i][j+1] +
+				 p->transitionValues[i][j+2] +
+				 p->transitionValues[i][j+3]) / 4;
+			}
+		  
+		  /* Creating NA,NC,NG,NT transition values */
+		  for(x=0; x < 4; x++)
+			{
+			   p->transitionValues[i][j+x] =  
+				 (p->transitionValues[i][x] +
+				  p->transitionValues[i][5+x] +
+				  p->transitionValues[i][10+x] +
+				  p->transitionValues[i][15+x]) / 4;
+			}
+
+		  /* Creating the value NN */
+		  p->transitionValues[i][j+4] =
+			(p->transitionValues[i][j] +
+			 p->transitionValues[i][j+1] +
+			 p->transitionValues[i][j+2] +
+			 p->transitionValues[i][j+3]) / 4;
+		}
+	  break;
+	case 2:
+	  /* 125 combinations / pos: there are "dimension" positions */
+	  for(i=0; i < p->dimension; i++) 
+		{
+		  /* Reading AXX,CXX,GXX,TXX and creating ANX,CNX,GNX,TNX */
+		  for(j=0; j < p->dimensionTrans-25; j=j+25)
+			{
+			  /* 20 = 5^order - 5 */
+			  for(y=0; y < 20; y=y+5)
+				{
+				  readLine(RootFile,line);
+				  if ((sscanf(line,"%*d %*s %f", &(p->transitionValues[i][j+y])))!=1)
+					{
+					  sprintf(mess,"Wrong format: Transition values in %s profile",signal);
+					  printError(mess);
+					}
+				  readLine(RootFile,line);
+				  if ((sscanf(line,"%*d %*s %f", &(p->transitionValues[i][j+1+y])))!=1)
+					{
+					  sprintf(mess,"Wrong format: Transition values in %s profile",signal);
+					  printError(mess);
+					}
+				  readLine(RootFile,line);
+				  if ((sscanf(line,"%*d %*s %f", &(p->transitionValues[i][j+2+y])))!=1)
+					{
+					  sprintf(mess,"Wrong format: Transition values in %s profile",signal);
+					  printError(mess);
+					}
+				  readLine(RootFile,line);
+				  if ((sscanf(line,"%*d %*s %f", &(p->transitionValues[i][j+3+y])))!=1)
+					{
+					  sprintf(mess,"Wrong format: Transition values in %s profile",signal);
+					  printError(mess);
+					}
+				  /* Generating the XXN value (5th value): XAN,XCN,XGN,XTN */
+				  p->transitionValues[i][j+4+y] = 
+					(p->transitionValues[i][j+y] +
+					 p->transitionValues[i][j+1+y] +
+					 p->transitionValues[i][j+2+y] +
+					 p->transitionValues[i][j+3+y]) / 4;
+				}
+			  
+			  /* Creating XNA,XNC,XNG,XNT */
+			  for(x=0; x < 4; x++)
+				{
+				  p->transitionValues[i][j+y+x] =  
+					(p->transitionValues[i][j+x] +
+					 p->transitionValues[i][j+5+x] +
+					 p->transitionValues[i][j+10+x] +
+					 p->transitionValues[i][j+15+x]) / 4;
+				}
+			  
+			  /* Creating the value XNN */
+			  p->transitionValues[i][j+4+y] =
+				(p->transitionValues[i][j+y] +
+				 p->transitionValues[i][j+1+y] +
+				 p->transitionValues[i][j+2+y] +
+				 p->transitionValues[i][j+3+y]) / 4;			  
+			}
+		  
+		  /* Creating NAX,NCX,NGX,NTX (j=100)*/
+		  for(y=0; y < 20; y=y+5)
+			{
+			  /* Creating NAX... */
+			  for(x=0; x < 4; x++)
+				{
+				  p->transitionValues[i][j+y+x] =  
+					(p->transitionValues[i][y+x] +
+					 p->transitionValues[i][25+y+x] +
+					 p->transitionValues[i][50+y+x] +
+					 p->transitionValues[i][75+y+x]) / 4;
+				}
+			  /* Computing NAN (x=4)*/
+			  p->transitionValues[i][j+y+x] = 
+				(p->transitionValues[i][j+y] + 
+				 p->transitionValues[i][j+y+1] + 
+				 p->transitionValues[i][j+y+2] +
+				 p->transitionValues[i][j+y+3]) / 4;
+			}
+
+		  /* Creating NNX (j=100,y=20)*/
+		  for(x=0; x < 4; x++)
+			{
+			  p->transitionValues[i][j+y+x] = 
+				(p->transitionValues[i][j+x] +
+				 p->transitionValues[i][j+5+x] +
+				 p->transitionValues[i][j+10+x] +
+				 p->transitionValues[i][j+15+x]) /4;
+			}
+
+		  /* Finally, creating NNN (j=100,y=20,x=4) */
+		  p->transitionValues[i][j+y+x] = 
+			(p->transitionValues[i][j+y] +
+			 p->transitionValues[i][j+y+1] +
+			 p->transitionValues[i][j+y+2] +
+			 p->transitionValues[i][j+y+3]) /4;
+		}
+	  break;
+	default:
+	  printError("Sorry, Markov order higher than 2 not implemented yet");
+	  break;
+	}
+}
+
+/* Read information useful to predict Start codons, donors, stop codons */
+/* H parameter: 0 for not reading header, 1 for reading the header */
+void ReadProfile(FILE* RootFile, profile* p, char* signal, int H)
+{
+  char line[MAXLINE];
+  char mess[MAXSTRING];
+  int numProfileParams = 0;
+  p->afactor = 0;
+  p->bfactor = 1;
+  p->acc_context = ACCEPTOR_CONTEXT;
+  p->dist = MIN_U12BPACC_DIST;
+  p->opt_dist = OPT_U12BP_DIST;
+  p->penalty_factor = (float) U12BP_PENALTY_SCALING_FACTOR;
+
+  /* Definition parameters: Length, offset, cutoff and order (Markov chain) */
+  if (H==1)
+	readHeader(RootFile,line);
+
+  readLine(RootFile,line);
+  numProfileParams = sscanf(line,"%d %d %f %d %f %f %d %d %d %f", 
+			    &(p->dimension),
+			    &(p->offset), 
+			    &(p->cutoff),
+			    &(p->order),
+			    &(p->afactor),
+			    &(p->bfactor),
+			    &(p->acc_context),
+			    &(p->dist),
+			    &(p->opt_dist),
+			    &(p->penalty_factor)
+			    );
+  if (numProfileParams<4)
+	{
+	  sprintf(mess,"Wrong format: Definition parameters in %s profile",signal);
+	  printError(mess);
+	}
+  if (numProfileParams<6)
+	{
+	  p->afactor = 0;
+	  p->bfactor = 1;
+	}
+   if (numProfileParams<6)
+	{
+	  p->afactor = 0;
+	  p->bfactor = 1;
+	}
+   if (numProfileParams<6)
+	{
+	  p->afactor = 0;
+	  p->bfactor = 1;
+	}
+
+  /* Memory to allocate the data with these fixed dimensions */
+  RequestMemoryProfile(p);
+  
+  /* Useful to check everything is OK */
+  PrintProfile(p,signal);
+  
+  /* Prepare and read values */
+  SetProfile(p,RootFile,signal);
+}
+
+/* Read information useful to predict Acceptor splice sites */
+void ReadProfileSpliceSites(FILE* RootFile, gparam* gp)
+{
+  char line[MAXLINE];
+  char mess[MAXSTRING];
+  char header[MAXSTRING];
+  profile* p;
+  int u12bp=0;
+  int u12gtagAcc=0;
+  int u12atacAcc=0;
+  int u12gtagDon=0;
+  int u12atacDon=0;
+
+
+  /* A. Optional profiles: U12GTAG, U12ATAC Donor, acceptor and branch points 
+  and U2 branch points and Poly Pyrimidine Tract */
+  
+  readHeader(RootFile,line);
+  if ((sscanf(line,"%s",header))!=1)
+	{
+	  sprintf(mess,"Wrong format: header in optional profile for splice sites");
+	  printError(mess);
+	}
+
+  while(strcasecmp(header,sprofileACC))
+	{ 
+	
+	/* Read optional profiles: sprofilePPT,sprofileBP,sprofileU12BP,sprofileU12gtagACC,sprofileU12atacACC */ 
+
+	  if (!strcasecmp(header,sprofileU12BP))
+		{
+		  	u12bp++;
+
+		  	/* Reading the U12 Branch Point profile */
+		  	p = gp->U12BranchPointProfile;
+		  	ReadProfile(RootFile, p, sBP, 0);
+		}
+	  	else
+		  {
+		  	if (!strcasecmp(header,sprofileU12gtagACC))
+			  {
+			  	u12gtagAcc++;
+
+			  	/* Reading the U12gtag acceptor profile */
+			  	p = gp->U12gtagAcceptorProfile;
+			  	ReadProfile(RootFile, p, sACC, 0);
+			  }
+			  else
+				{
+			  	  if (!strcasecmp(header,sprofileU12atacACC))
+					{	
+				  	  u12atacAcc++;
+
+				  	  /* Reading the U12atac acceptor profile */
+				  	  p = gp->U12atacAcceptorProfile;
+				  	  ReadProfile(RootFile, p, sACC, 0);
+					}
+					else
+					  {
+						if (!strcasecmp(header,sprofilePPT))
+						  {
+					  		/* Switch on the acceptor prediction using PPTs */
+					  		PPT++;
+
+					  		/* Reading the Poly Pyrimidine Tract profile */
+					  		p = gp->PolyPTractProfile;
+					  		ReadProfile(RootFile, p, sPPT, 0);
+						  }
+				  		  else
+							{
+					   		  if (!strcasecmp(header,sprofileBP))
+								{
+						  		  /* Switch on the acceptor prediction using BPs */
+						  		  BP++;
+
+						  		  /* Reading the Branch Point profile */
+						  		  p = gp->BranchPointProfile;
+						  		  ReadProfile(RootFile, p, sBP, 0);
+								}
+					  			else
+								  {
+						  			sprintf(mess,"Wrong format: profile name %s \n\tis not admitted for acceptors [only %s, %s, %s, %s, %s or %s]",
+								  	header, sprofileACC, sprofilePPT, sprofileBP, sprofileU12BP, sprofileU12gtagACC, sprofileU12atacACC);
+						  			printError(mess);
+								  }
+							}
+					  }
+				}
+		  }
+
+	  /* Next profile for acceptor site */
+	  readHeader(RootFile,line);
+	  if ((sscanf(line,"%s",header))!=1)
+		{
+		  sprintf(mess,"Wrong format: header in optional profile for acceptor sites");
+		  printError(mess);
+		}
+	}
+
+  /* Reading the Acceptor site profile */
+  p = gp->AcceptorProfile;
+  ReadProfile(RootFile, p, sACC, 0);
+  
+  readHeader(RootFile,line);
+  if ((sscanf(line,"%s",header))!=1)
+    {
+      sprintf(mess,"Wrong format: header in optional profile for splice sites");
+      printError(mess);
+    }
+
+  /* Read optional profiles: sprofileU12gtagDON,sprofileU12atacDON */
+  
+  while(strcasecmp(header,sprofileDON))
+    { 
+
+      if (!strcasecmp(header,sprofileU12gtagDON))
+	{
+
+	  u12gtagDon++;
+
+	  /* Reading the U12gtag donor profile */
+	  p = gp->U12gtagDonorProfile;
+	  ReadProfile(RootFile, p, sDON, 0);
+	}
+      else
+	{
+	  if (!strcasecmp(header,sprofileU12atacDON))
+	    {
+
+	      u12atacDon++;
+
+	      /* Reading the U12atac donor profile */
+	      p = gp->U12atacDonorProfile;
+	      ReadProfile(RootFile, p, sDON, 0);
+	    }
+	  else
+	    {
+	      if (!strcasecmp(header,sprofileU2gcagDON))
+		{
+
+		  U2GCAG++;
+
+		  /* Reading the U2gcag donor profile */
+		  p = gp->U2gcagDonorProfile;
+		  ReadProfile(RootFile, p, sDON, 0);
+		}
+	      else
+		{
+		  if (!strcasecmp(header,sprofileU2gtaDON))
+		    {
+
+		      U2GTA++;
+
+		      /* Reading the U2gta donor profile */
+		      p = gp->U2gtaDonorProfile;
+		      ReadProfile(RootFile, p, sDON, 0);
+		    }
+		  else
+		    {
+		      if (!strcasecmp(header,sprofileU2gtgDON))
+			{
+
+			  U2GTG++;
+
+			  /* Reading the U2gtg donor profile */
+			  p = gp->U2gtgDonorProfile;
+			  ReadProfile(RootFile, p, sDON, 0);
+			}
+		      else
+			{
+		  	  if (!strcasecmp(header,sprofileU2gtyDON))
+			    {
+
+			      U2GTY++;
+
+			      /* Reading the U2gty donor profile */
+			      p = gp->U2gtyDonorProfile;
+			      ReadProfile(RootFile, p, sDON, 0);
+			    }
+			  else
+			    {		  
+			      sprintf(mess,"Wrong format: profile name %s \n\tis not admitted for donors [only %s, %s, %s, %s, %s, %s or %s]",
+				      header, sprofileDON, sprofileU12gtagDON, sprofileU12atacDON,sprofileU2gcagDON,sprofileU2gtaDON,sprofileU2gtgDON,sprofileU2gtyDON);
+			      printError(mess);		
+			    }
+	  		}
+		    }
+		}
+	    }
+	}
+      /* Next profile for donor site */
+      readHeader(RootFile,line);
+      if ((sscanf(line,"%s",header))!=1)
+	{
+	  sprintf(mess,"Wrong format: header in optional profile for donor sites");
+	  printError(mess);
+	}
+    }
+
+  /* Reading the Donor site profile */
+  p = gp->DonorProfile;
+  ReadProfile(RootFile, p, sDON, 0);
+  
+  /* Switch on the site prediction of U12gtag and U12atac introns */
+  if (u12bp && u12gtagAcc && u12gtagDon){ U12GTAG++;SPLICECLASSES++;}
+  if (u12bp && u12atacAcc && u12atacDon){ U12ATAC++;SPLICECLASSES++;}
+  
+}
+
+/* Read information about signal and exon prediction in one isochore */
+/* - isochores are specific DNA regions according to the G+C content - */
+void ReadIsochore(FILE* RootFile, gparam* gp)
+{
+  float lscore;       
+  int OligoLength_1;
+  int i,j,f;
+  char line[MAXLINE];
+  char mess[MAXSTRING];
+  char header[MAXSTRING];
+  
+  /* 1. read boundaries of isochores */
+  readHeader(RootFile,line);
+  readLine(RootFile,line);
+
+  if ((sscanf(line,"%d %d\n", 
+			  &(gp->leftValue),
+			  &(gp->rightValue)))!=2)
+    printError("Wrong format: isochore boundaries (G+C percent)");
+
+  sprintf(mess,"Isochores boundaries(min/max percentage): %d,%d", 
+		  gp->leftValue,
+		  gp->rightValue);
+  printMess(mess); 
+
+  /* 2. read cutoff (final score) to accept one predicted exon */
+  readHeader(RootFile,line);
+  readLine(RootFile,line);
+
+  if ((sscanf(line,"%f %f %f %f %f\n",
+			  &(gp->Initial->ExonCutoff),
+			  &(gp->Internal->ExonCutoff),
+			  &(gp->Terminal->ExonCutoff),
+	                  &(gp->Single->ExonCutoff),
+			  &(gp->utr->ExonCutoff)))< 4)
+    printError("Wrong format: exon score cutoffs (number/type)");  
+
+  sprintf(mess,"Exon cutoffs: \t%9.3f\t%9.3f\t%9.3f\t%9.3f\t%9.3f",
+		  gp->Initial->ExonCutoff,
+		  gp->Internal->ExonCutoff,
+		  gp->Terminal->ExonCutoff,
+	          gp->Single->ExonCutoff,
+	          gp->utr->ExonCutoff);
+  printMess(mess); 
+
+  /* 3. read cutoff (potential coding score) to accept one predicted exon */
+  readHeader(RootFile,line);
+  readLine(RootFile,line);
+  if ((sscanf(line,"%f %f %f %f\n",     
+			  &(gp->Initial->OligoCutoff),
+			  &(gp->Internal->OligoCutoff),
+			  &(gp->Terminal->OligoCutoff),
+			  &(gp->Single->OligoCutoff)))!=4)
+    printError("Wrong format: potential coding score cutoffs (number/type)");  
+  
+  sprintf(mess,"Oligo cutoffs: \t%9.3f\t%9.3f\t%9.3f\t%9.3f",
+		  gp->Initial->OligoCutoff,
+		  gp->Internal->OligoCutoff,
+		  gp->Terminal->OligoCutoff,
+		  gp->Single->OligoCutoff);
+  printMess(mess); 
+
+  /* 4. Weight of signals in final exon score */
+  readHeader(RootFile,line);
+  readLine(RootFile,line);
+  if ((sscanf(line,"%f %f %f %f %f\n",
+			  &(gp->Initial->siteFactor),
+			  &(gp->Internal->siteFactor),
+			  &(gp->Terminal->siteFactor),
+			  &(gp->Single->siteFactor),
+			  &(gp->utr->siteFactor)))<4)
+	printError("Wrong format: weight of signal scores (number/type)");  
+  
+  sprintf(mess,"Site factors: \t%9.2f\t%9.2f\t%9.2f\t%9.2f\t%9.2f",
+		  gp->Initial->siteFactor,
+		  gp->Internal->siteFactor,
+		  gp->Terminal->siteFactor,
+	          gp->Single->siteFactor,
+	          gp->utr->siteFactor);
+  printMess(mess); 
+
+  /* 5. Weight of coding potential in final exon score */
+  readHeader(RootFile,line);
+  readLine(RootFile,line);
+  if ((sscanf(line,"%f %f %f %f\n",
+			  &(gp->Initial->exonFactor),
+			  &(gp->Internal->exonFactor),
+			  &(gp->Terminal->exonFactor),
+			  &(gp->Single->exonFactor)))<4)
+	printError("Wrong format: weight of coding potential scores (number/type)");  
+  
+  sprintf(mess,"Exon factors: \t%9.2f\t%9.2f\t%9.2f\t%9.2f",
+		  gp->Initial->exonFactor,
+		  gp->Internal->exonFactor,
+		  gp->Terminal->exonFactor,
+		  gp->Single->exonFactor);
+  printMess(mess); 
+
+  /* 6. Weight of homology information in final exon score */
+  readHeader(RootFile,line);
+  readLine(RootFile,line);
+  if ((sscanf(line,"%f %f %f %f %f\n",
+			  &(gp->Initial->HSPFactor),
+			  &(gp->Internal->HSPFactor),
+			  &(gp->Terminal->HSPFactor),
+			  &(gp->Single->HSPFactor),
+			  &(gp->utr->HSPFactor)))<4)
+
+	printError("Wrong format: weight of homology scores (number/type)");  
+  
+  sprintf(mess,"HSP factors: \t\t%9.2f\t%9.2f\t%9.2f\t%9.2f\t%9.2f",
+		  gp->Initial->HSPFactor,
+		  gp->Internal->HSPFactor,
+		  gp->Terminal->HSPFactor,
+		  gp->Single->HSPFactor,
+		  gp->utr->HSPFactor);
+  printMess(mess); 
+
+  /* 7. read weights to correct the score of exons after general cutoff */
+  readHeader(RootFile,line);
+   if ((sscanf(line,"%s",header))!=1)
+		{
+		  sprintf(mess,"Wrong format: header for exon weights and optional U12 score threshold");
+		  printError(mess);
+		}
+  while(strcasecmp(header,sExon_weights)&& strcmp(header,"Exon_weigths"))
+  { 
+	 /* 1. Read RSSMARKOVSCORE for markov score to assign non-exonic recursively spliced elements */
+	if(!strcasecmp(header,sRSSMARKOVSCORE)){
+		  readLine(RootFile,line);
+		  if ((sscanf(line,"%f\n", &(RSSMARKOVSCORE)))!=1)
+			printError("Wrong format: RSSMARKOVSCORE value scores (number/type)");  
+
+		  sprintf(mess,"RSSMARKOVSCORE: \t%9.2f",RSSMARKOVSCORE);
+		  printMess(mess);
+	}
+	 /* 1. Read Evidence Exon Weight */
+	if(!strcasecmp(header,sEVIDENCEW)){
+		  readLine(RootFile,line);
+		  if ((sscanf(line,"%f\n", &(EvidenceEW)))!=1)
+			printError("Wrong format: EvidenceExonWeight value (number/type)");  
+
+		  sprintf(mess,"EvidenceExonWeight: \t%9.2f",EvidenceEW);
+		  printMess(mess);
+	}
+	 /* 1. Read Evidence Exon Factor */
+	if(!strcasecmp(header,sEVIDENCEF)){
+		  readLine(RootFile,line);
+		  if ((sscanf(line,"%f\n", &(EvidenceFactor)))!=1)
+			printError("Wrong format: EvidenceFactor value (number/type)");  
+
+		  sprintf(mess,"EvidenceFactor: \t%9.2f",EvidenceFactor);
+		  printMess(mess);
+	}
+	 /* 1. Read RSS_Donor_Score_Cutoff */
+	if(!strcasecmp(header,sRSS_DONOR_SCORE_CUTOFF)){
+		  readLine(RootFile,line);
+		  if ((sscanf(line,"%f\n", &(RSSDON)))!=1)
+			printError("Wrong format: RSSDON value scores (number/type)");  
+
+		  sprintf(mess,"RSSDON: \t%9.2f",RSSDON);
+		  printMess(mess);
+	}
+	 /* 1. Read RSSMARKOVSCORE for markov score to assign non-exonic recursively spliced elements */
+	if(!strcasecmp(header,sRSS_ACCEPTOR_SCORE_CUTOFF)){
+		  readLine(RootFile,line);
+		  if ((sscanf(line,"%f\n", &(RSSACC)))!=1)
+			printError("Wrong format: RSSACC value scores (number/type)");  
+
+		  sprintf(mess,"RSSACC: \t%9.2f",RSSACC);
+		  printMess(mess);
+	}
+	 /* 1. Read U12_SPLICE_SCORE_THRESH for sum of U12 donor and acceptor splice scores */
+	if(!strcasecmp(header,sU12_SPLICE_SCORE_THRESH)){
+		  readLine(RootFile,line);
+		  if ((sscanf(line,"%f\n", &(U12_SPLICE_SCORE_THRESH)))!=1)
+			printError("Wrong format: U12_SPLICE_SCORE_THRESH value scores (number/type)");  
+
+		  sprintf(mess,"U12_SPLICE_SCORE_THRESH: \t%9.2f",
+				  U12_SPLICE_SCORE_THRESH);
+		  printMess(mess);
+	}
+	 /* 1. Read U12_EXON_SCORE_THRESH for sum of U12 donor and acceptor exon scores */
+	if(!strcasecmp(header,sU12_EXON_SCORE_THRESH)){
+		  readLine(RootFile,line);
+		  if ((sscanf(line,"%f\n", &(U12_EXON_SCORE_THRESH)))!=1)
+			printError("Wrong format: U12_EXON_SCORE_THRESH value scores (number/type)");  
+
+		  sprintf(mess,"U12_EXON_SCORE_THRESH: \t%9.2f",
+				  U12_EXON_SCORE_THRESH);
+		  printMess(mess);
+	}
+	 /* 1. Read U12_EXON_WEIGHT, an additional exon weight that applies to exons flanking U12 introns */
+	if(!strcasecmp(header,sU12_EXON_WEIGHT)){
+		  readLine(RootFile,line);
+		  if ((sscanf(line,"%f\n", &(U12EW)))!=1)
+			printError("Wrong format: U12_EXON_WEIGHT value score (number/type)");  
+
+		  sprintf(mess,"U12_EXON_WEIGHT: \t%9.2f",
+				  U12EW);
+		  printMess(mess);
+	}
+	readHeader(RootFile,line);
+	if ((sscanf(line,"%s",header))!=1)
+		{
+		  sprintf(mess,"Wrong format: header for exon weights");
+		  printError(mess);
+		}
+  }
+  readLine(RootFile,line);
+  if ((sscanf(line,"%f %f %f %f %f\n",
+			  &(gp->Initial->ExonWeight),
+			  &(gp->Internal->ExonWeight),
+			  &(gp->Terminal->ExonWeight),
+			  &(gp->Single->ExonWeight),
+			  &(gp->utr->ExonWeight)))<4)
+    printError("Wrong format: exon weight values (number/type)");  
+
+  sprintf(mess,"Exon weights: \t%9.3f\t%9.3f\t%9.3f\t%9.3f\t%9.3f",
+		  gp->Initial->ExonWeight,
+		  gp->Internal->ExonWeight,
+		  gp->Terminal->ExonWeight,
+		  gp->Single->ExonWeight,
+		  gp->utr->ExonWeight);
+  printMess(mess);
+
+ 
+  /* 8. Read splice site profiles */
+  /* (a).start codon profile */
+  ReadProfile(RootFile, gp->StartProfile , sSTA,1);
+
+  /* (b).acceptor and donor site profiles */
+  ReadProfileSpliceSites(RootFile, gp);
+
+  /* (c).donor site profile */
+  /* ReadProfile(RootFile, gp->DonorProfile , sDON,1); */
+
+  /* (d).stop codon profile */
+  ReadProfile(RootFile, gp->StopProfile , sSTO,1);
+  
+  /* 9. read coding potential log-likelihood values (Markov chains) */
+  readHeader(RootFile,line);   
+  if ((sscanf(line,"%s",header))!=1)
+    {
+      sprintf(mess,"Wrong format: header ");
+      printError(mess);
+      printMess(header);
+    }
+
+
+  while(strcasecmp(header,sMarkov)&&strcasecmp(header,"Markov_oligo_logs_file"))
+    {
+      /* printMess(header); */
+      
+      
+      if (!strcasecmp(header,sprofilePolyA))
+	{
+
+	  PAS++;
+	  printMess("Reading PolyA Signal Profile");
+	  /* Reading the U2gty donor profile */
+	  ReadProfile(RootFile, gp->PolyASignalProfile, sPOL, 0);
+	  
+	}
+      
+      readHeader(RootFile,line);
+      if ((sscanf(line,"%s",header))!=1)
+	{
+	  sprintf(mess,"Wrong format: header ");
+	  printError(mess);
+	  printMess(header);
+	}
+  }      
+  /* Next profile for Markov order */
+  readLine(RootFile,line);
+
+  if ((sscanf(line,"%d", &(gp->OligoLength)))!=1)
+    printError("Wrong format: oligonucleotide length");
+
+  sprintf(mess,"Oligonucleotide (word) length: %d",gp->OligoLength);
+  printMess(mess);
+
+  /* (a). Initial probability matrix */
+  printMess("Reading Markov Initial likelihood matrix");
+
+  /* Computing the right number of initial values to read */      
+  gp->OligoDim=(int)pow((float)4,(float)gp->OligoLength);
+
+  sprintf(mess,"Used oligo array size: %ld",gp->OligoDim * 3);
+  printMess(mess);
+
+  readHeader(RootFile,line);
+  for(j = 0; j < gp->OligoDim * 3; j++)
+    { 
+      readLine(RootFile,line); 
+      if ((sscanf(line, "%*s %d %d %f", &i, &f, &lscore))!=3)
+        {
+          sprintf(mess, "Wrong format/nunber (%s): Initial Markov value", line);
+          printError(mess);
+        }
+      gp->OligoLogsIni[f][i]=lscore;
+    }
+
+  /* (b). Transition probability matrix */
+  printMess("Reading Markov Transition likelihood matrix");
+
+  OligoLength_1= gp->OligoLength + 1;
+  gp->OligoDim_1=(int)pow((float)4,(float)OligoLength_1);
+
+  sprintf(mess,"Used oligo array size: %ld",gp->OligoDim_1 * 3);
+  printMess(mess);
+
+  readHeader(RootFile,line);
+  for(j = 0; j < gp->OligoDim_1 * 3; j++)
+    { 
+      readLine(RootFile,line); 
+      if ((sscanf(line, "%*s %d %d %f", &i, &f, &lscore))!=3)
+        {
+          sprintf(mess, "Wrong format/number (%s): Transition Markov value", line);
+          printError(mess);
+        }
+      gp->OligoLogsTran[f][i]=lscore;
+    }
+
+  /* 10. read maximum number of donors per acceptor site (BuildExons) */
+  readHeader(RootFile,line);
+  readLine(RootFile,line); 
+  
+  if ((sscanf(line,"%d", &(gp->MaxDonors)))!=1)
+    printError("Bad format: MaxDonors value");   
+    
+  sprintf(mess,"Maximum donors by acceptor = %d\n", gp->MaxDonors);
+  printMess(mess);
+}
+
+/* Read the input of statistics data model */
+int readparam (char* name, gparam** isochores)
+{
+  FILE* RootFile;
+  char* Geneid;
+  char ExternalFileName[FILENAMELENGTH];
+
+  int i;
+  char line[MAXLINE];
+  char mess[MAXSTRING];
+  char header[MAXSTRING];
+  int nIsochores;
+
+  /* 0. Select parameters filename for reading it */
+  /* Filename must be: option P, env.var GENEID or default (none) */
+  Geneid=getenv("GENEID");
+
+  /* (a) Using -P option */
+  if (strcmp(PARAMETERFILE,name))
+	{
+	  sprintf(mess,"Loading parameter file by using -P option: %s",name);
+	  if ((RootFile = fopen(name,"rb"))==NULL)
+		printError("Parameter file (-P) can not be open to read");
+	}
+  /* (b) Using GENEID environment var */
+  else
+    if (Geneid)
+      {
+        sprintf(mess,"Loading parameter file by using GENEID (env. var): %s",Geneid);
+		sprintf(ExternalFileName,"%s", Geneid);
+		if ((RootFile = fopen(ExternalFileName,"rb"))==NULL) 
+          printError("Parameter file (GENEID env.var) can not be open to read");
+      }
+  /* (c) Using default parameter file */
+    else
+      {
+        sprintf(mess,"Loading parameter file default");
+		if ((RootFile = fopen(name,"rb"))==NULL)
+          printError("Parameter file (default) can not be open to read");
+      }
+
+  /* rootfile will be the parameter file handle descriptor */
+  printMess(mess);
+
+  /* 1. Read NO_SCORE penalty for nucleotides not supported by homology */
+  readHeader(RootFile,line);
+  readLine(RootFile,line);
+  if ((sscanf(line,"%f\n",
+			  &(NO_SCORE)))!=1)
+	printError("Wrong format: NO_SCORE value scores (number/type)");  
+  
+  sprintf(mess,"NO_SCORE: \t%9.2f",
+		  NO_SCORE);
+  printMess(mess);
+  /* BKGD_SUBTRACT_FLANK_LENGTH */
+
+
+  /* 2. Read the number of isochores */
+  readHeader(RootFile,line);
+  if ((sscanf(line,"%s",header))!=1)
+		{
+		  sprintf(mess,"Wrong format: header for number of isochores");
+		  printError(mess);
+		}
+  while(strcasecmp(header,sNUMISO))
+  { 
+    if(!strcasecmp(header,sBKGD_SUBTRACT_FLANK_LENGTH)){
+		  readLine(RootFile,line);
+		  if ((sscanf(line,"%d\n", &(BKGD_SUBTRACT_FLANK_LENGTH)))!=1)
+			printError("Wrong format: BKGD_SUBTRACT_FLANK_LENGTH value (integer)");  
+
+		  sprintf(mess,"BKGD_SUBTRACT_FLANK_LENGTH: \t%d",
+				  BKGD_SUBTRACT_FLANK_LENGTH);
+		  printMess(mess);
+	}
+	readHeader(RootFile,line);
+	if ((sscanf(line,"%s",header))!=1)
+		{
+		  sprintf(mess,"Wrong format: header for number of isochores");
+		  printError(mess);
+		}
+  }
+  readLine(RootFile,line);
+  if ((sscanf(line,"%d\n", &(nIsochores)))!=1)
+	printError("Wrong format: Number of isochores");
+    
+  sprintf(mess,"Number of isochores: %d", nIsochores);
+  printMess(mess);
+
+  if (nIsochores > MAXISOCHORES || !(nIsochores>0))
+    printError("Wrong value: number of isochores(MAXISOCHORES)");
+
+  /* 3. Reading every one of the isochores */
+  for(i=0; i<nIsochores; i++)
+    {
+      sprintf(mess,"Reading isochore %d", i+1);
+      printMess(mess);
+      ReadIsochore(RootFile,isochores[i]);
+    }
+
+  /* 4. Reading the GeneModel */
+  readHeader(RootFile,line);
+  
+  /* Ready to update dictionary of exon types */
+  resetDict(isochores[0]->D);
+  printMess("Dictionary ready to acquire information");
+   
+  if (SGE)
+	{
+	  printMess("Using an internal Gene Model");
+	  isochores[0]->nclass = ForceGeneModel(isochores[0]->D,
+											isochores[0]->nc,
+											isochores[0]->ne,
+											isochores[0]->UC,
+											isochores[0]->DE,
+											isochores[0]->md,
+											isochores[0]->Md,
+											isochores[0]->block);
+	  
+	  sprintf(mess,"%d Gene Model rules have been read and saved\n",
+			  isochores[0]->nclass);
+	  printMess(mess);   
+	}
+  else
+	{
+	  printMess("Reading Gene Model rules");
+	  isochores[0]->nclass = ReadGeneModel(RootFile,
+										   isochores[0]->D,
+										   isochores[0]->nc,
+										   isochores[0]->ne,
+										   isochores[0]->UC,
+										   isochores[0]->DE,
+										   isochores[0]->md,
+										   isochores[0]->Md,
+										   isochores[0]->block);
+	  
+	  sprintf(mess,"%d Gene Model rules have been read and saved\n",
+			  isochores[0]->nclass);
+	  printMess(mess);   
+	}
+
+  /* Replication of gene model information for each isochore */
+  shareGeneModel(isochores, nIsochores);
+
+  return(nIsochores);
+}
+```
+
+<br></p>
+[Back to top](#top)
+</details>
+
+[Back to top](#top)
+
+</details>
+
+---
+
+<details close>
+<summary>ReadSequence.c</summary>
+<br>
+<details close>
+<summary>Description</summary>
+<p>
+<table width="700" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+Reading DNA sequences, placing them in a previously allocated string which
+will post-processed (reverse and complement) then. More than one sequence
+is allowed to be in the input file but always respecting the FASTA format.
+</font>
+</div>
+</td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>long analizeFile(char* SequenceFile)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Read the size of the input file to estimate the size of its DNA sequence.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>int IniReadSequence(FILE* seqfile, char* line)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Reading the locusname of first DNA sequence in the input file. <font color="red">
+(Remember this file is allowed to contain more than one fasta sequence)</font>
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>int ReadSequence (FILE* seqfile,
+                  char* Sequence,
+                  char* nextLocus)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Reading the current sequence and get the locus name from the next sequence
+until there are not more sequences in the input file. <font color="red">(Multiple
+string locus names and dynamic length of fasta lines are allowed)</font>
+</font>
+</div>
+</td>
+</tr></tbody></table>
+
+<br></p>
+
+[Back to top](#top)
+
+</details>
+<details close>
+<summary>Code</summary>
+
+```
+/*************************************************************************
+*                                                                        *
+*   Module: ReadSequence                                                 *
+*                                                                        *
+*   Reading input sequences of DNA in fasta format                       *
+*                                                                        *
+*   This file is part of the geneid 1.4 distribution                     *
+*                                                                        *
+*     Copyright (C) 2006 - Enrique BLANCO GARCIA                         *
+*                          Roderic GUIGO SERRA                           *
+*                          Tyler   ALIOTO                                * 
+*                                                                        *
+*  This program is free software; you can redistribute it and/or modify  *
+*  it under the terms of the GNU General Public License as published by  *
+*  the Free Software Foundation; either version 2 of the License, or     *
+*  (at your option) any later version.                                   *
+*                                                                        *
+*  This program is distributed in the hope that it will be useful,       *
+*  but WITHOUT ANY WARRANTY; without even the implied warranty of        *
+*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
+*  GNU General Public License for more details.                          *
+*                                                                        *
+*  You should have received a copy of the GNU General Public License     *
+*  along with this program; if not, write to the Free Software           * 
+*  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.             *
+*************************************************************************/
+
+/*  $Id: ReadSequence.c,v 1.8 2011-01-13 11:06:16 talioto Exp $  */
+
+#include "geneid.h"
+
+extern int VRB;
+
+/* Predicting the length of a sequence before loading it */
+long analizeFile(char* SequenceFile)
+{
+  struct stat *buf;
+  long size;
+
+  if ((buf = (struct stat*) malloc(sizeof(struct stat))) == NULL)
+    printError("Not enough memory: analizing input sequence file"); 
+
+  if (stat(SequenceFile,buf) != 0)
+    printError("Impossible to access sequence file");
+
+  /* Size (bytes) of this file */
+  size = (long)buf->st_size;
+  
+  if (size == 0)
+    printError("Empty input sequence file!");
+
+  free(buf);
+
+  return(size);
+}
+
+/* Get the header of the first DNA sequence (Name) */
+/* The sequence file is allowed to contain more than one fasta sequence */
+int IniReadSequence(FILE* seqfile, char* line)
+{
+  int res;
+  char sAux[MAXSTRING];
+  char cAux;
+
+  /* Fasta format: >string1_string2...stringn \n ctacgatcgacg... */
+  /* Searching ">" */
+  res = fscanf(seqfile,"%c",&cAux);
+
+  if ((res == -1) || cAux != '>')
+	printError("Problems reading locusname (>)");
+
+  /* Get locus name */
+  res = fscanf(seqfile,"%s",sAux);
+  if (res==-1)
+	printError("Problems reading locusname");
+  else
+    strcpy(line,sAux);
+
+  /* Jumping to the first fasta line (skipping the \n) */
+  res = fscanf(seqfile,"%c",&cAux);
+
+  while((cAux != '\n') && (res == 1))
+    {
+	  res = fscanf(seqfile,"%c",&cAux);
+      if (res==-1)
+		printError("Problems reading locusname");
+    }
+  
+  if (res == EOF)
+	printError("Problems reading locusname: unexpected end");
+  
+  return(res);
+}
+
+/* Reading content of current DNA sequence and the header of next one */
+int ReadSequence (FILE* seqfile, char* Sequence, char* nextLocus)
+{
+  long pos;
+  int res;
+  char mess[MAXSTRING];
+  char cAux;
+  
+  /* 1. Reading the current fasta sequence */
+  /* fasta format = "atcgata...atta\n" */
+  pos = 0;
+  res = fscanf(seqfile,"%s\n",Sequence);
+  while((res != EOF) && (Sequence[pos] != '>'))
+    { 
+      /* chars read = previous reading + current line */
+      pos = pos + strlen(Sequence + pos);
+      res = fscanf(seqfile,"%s",Sequence + pos);
+      
+      if (VRB && !(pos % MESSAGE_FREQ))
+		{
+          sprintf(mess, "...%ld",pos);
+          printReadingInfo(mess);
+		}
+    }
+  /* Repeat until the beginning of the next sequence is reached ">" */
+
+  /* 2. Starting next Sequence */
+  if (res != EOF)
+    {
+	  /* Forget every position after "pos" */
+	  Sequence[pos]='\0';
+
+      /* Delete '>' from the last read line */
+	  nextLocus[0] = '\0';
+      strcpy(nextLocus,Sequence+pos+1);
+
+      /* Jumping until \n of the first fasta line */
+      res = fscanf(seqfile,"%c",&cAux);
+	  while((cAux != '\n') && (res == 1))
+		{
+		  res = fscanf(seqfile,"%c",&cAux);
+		  if (res==-1)
+			printError("Problems reading locusname");
+		}
+      
+      if (res == EOF)
+		printError("Problems reading locusname: unexpected end");
+    }
+
+  return(res);
+}
+
+```
+
+<br></p>
+[Back to top](#top)
+</details>
+
+[Back to top](#top)
+
+</details>
+
+---
+
+<details close>
+<summary>ReadHSP.c</summary>
+<br>
+<details close>
+<summary>Description</summary>
+<p>
+<table width="700" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+Read the external file containing HSPs from sequence alignments.
+Blast High-scoring Segment Pairs over the input sequence are projected over 
+the input sequence, taking the best value in every position. Positions without
+homology support are assigned the value <tt>NO_SCORE</tt> (parameter file).
+By using these homologous regions to the input DNA sequence, exons overlapping 
+any HSP will be enhancered and better predictions will be obtained. 
+
+<ul>
+<li>HSPs file is in gff format (8 mandatory records plus string group optional).
+</li><li> If blastn (DNA vs DNA) is used to obtain the homologous regions, their frame is unknown, so a dot (".") can be used to make three copies from every one.
+</li></ul>
+
+<center><font size="2" color="red"> -- It is NOT necessary to provide the 
+HSPs records ordered by any position -- </font></center>
+
+</font>
+</div>
+</td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>packHSP* SelectHSP(packExternalInformation* external,
+                   char* Locus,
+                   long LengthSequence)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Select the group of HSPs to be integrated into the predictions according 
+to current Locus name (using a hash table - dictionary of locus). Both FWD and
+RVS HSPs will be sorted using a quicksort routine.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>long ReadHSP (char* FileName, 
+              packExternalInformation* external)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+To place every HSP into the correct array according to their blast frame (1,2,3) and strand. If frame is unknown (blastn), then 3 copies of the same HSP will be produced. (It IS necessary a previous sorting in the HSP file)
+</font>
+</div>
+</td>
+</tr></tbody></table>
+
+<br></p>
+
+[Back to top](#top)
+</details>
+<details close>
+<summary>Code</summary>
+
+```
+/*************************************************************************
+*                                                                        *
+*   Module: ReadHSP                                                      *
+*                                                                        *
+*   Loading High-score Segment Pairs (protein alignment) in GFF format   *
+*                                                                        *
+*   This file is part of the geneid 1.4 distribution                     *
+*                                                                        *
+*     Copyright (C) 2006 - Enrique BLANCO GARCIA                         *
+*                          Roderic GUIGO SERRA                           *
+*                          Tyler   ALIOTO                                * 
+*                                                                        *
+*  This program is free software; you can redistribute it and/or modify  *
+*  it under the terms of the GNU General Public License as published by  *
+*  the Free Software Foundation; either version 2 of the License, or     *
+*  (at your option) any later version.                                   *
+*                                                                        *
+*  This program is distributed in the hope that it will be useful,       *
+*  but WITHOUT ANY WARRANTY; without even the implied warranty of        *
+*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
+*  GNU General Public License for more details.                          *
+*                                                                        *
+*  You should have received a copy of the GNU General Public License     *
+*  along with this program; if not, write to the Free Software           * 
+*  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.             *
+*************************************************************************/
+
+/*  $Id: ReadHSP.c,v 1.6 2011-01-13 11:06:16 talioto Exp $  */
+
+#include "geneid.h"
+
+/* According to Locusname, select a group of HSPs to be sorted */
+packHSP* SelectHSP(packExternalInformation* external,
+				   char* Locus,
+				   long LengthSequence)
+{
+  int a;
+  int frame;
+  long i;
+  long pos1,pos2;
+  packHSP* p;
+  
+  /* 1. Select the position in the array corresponding to Locus */
+  a = getkeyDict(external->locusNames, Locus);
+  if (a == NOTFOUND)
+	p = NULL;
+  else
+	{
+	  p = external->homology[a];
+  
+	  /* Recomputing positions in HSPs from reverse strand */
+	  /* The visited field prevents from repeating the sorting */
+	  if (!p->visited)
+		{
+		  p->visited = 1;
+		  
+		  /* 2. Recompute HSPs positions in reverse strand: frames 3, 4 and 5 */
+		  for (frame=FRAMES; frame < 2*FRAMES; frame++)
+			{
+			  /* Calcule new positions */
+			  for(i=0; i < p->nSegments[frame]; i++)
+				{
+				  pos1 = p->sPairs[frame][i]->Pos1;
+				  pos2 = p->sPairs[frame][i]->Pos2;
+				  
+				  p->sPairs[frame][i]->Pos1 =
+					LengthSequence - pos2 + 1;
+				  
+				  p->sPairs[frame][i]->Pos2 =
+					LengthSequence - pos1 + 1;
+				}
+			}
+
+		  /* 3. Quick-Sorting of FWD HSPs and RVS HSPs */
+		  SortHSPs(p);
+		}
+	  
+	  /* 4. Reset partial counter of used HSPs */
+	  for(i=0; i < STRANDS*FRAMES; i++)
+		external->iSegments[i] = 0;
+	}
+
+  return(p);
+}
+
+/* Input blast HSPs from external file */
+long ReadHSP (char* FileName, packExternalInformation* external)
+{
+  long i,j;
+  FILE* file;
+  char line[MAXLINE];
+  char lineCopy[MAXLINE];
+  char *line1;
+  char *line2;
+  char *line3;
+  char *line4;
+  char *line5;
+  char *line6;
+  char *line7;
+  char *line8;
+  char *line9;
+
+  /* Identifier for a sequence (from dictionary) */
+  int a;
+
+  /* If frame = '.' then make three copies of current SR (3 frames) */
+  int three;
+  char Locusname[LOCUSLENGTH];
+  char mess[MAXSTRING];
+  long pos1, pos2;
+  float score;
+  char strand;
+  short frame;
+  char c;
+  
+  
+  /* Coments: line begins with # */
+  /* gff format = Name  Source  Type  Begin  End  Score  Strand  Frame */
+  /* group is allowed but skipped */
+  
+  /* 0. Opening the HSP file */
+  if ((file=fopen(FileName, "r"))==NULL)
+    printError("The homology file can not be opened to read");
+  
+  /* 1. Read HSPs */
+  i = 0;
+  three = 0;
+  for(i=0; i<MAXNSEQUENCES; i++)
+  
+  while(fgets(line,MAXLINE,file)!=NULL)
+    {
+      /* 2.a. Comment or empty line: forget it */
+      if (line[0]=='#' || line[0]=='\n')
+		printMess("Skipping comment line in HSPs file");
+      else
+		{
+          /* Backup copy of the line to show error messages */
+          strcpy(lineCopy,line);
+		  
+          /* Extracting GFF features */
+          line1 = (char *) strtok(line,"\t");
+          line2 = (char *) strtok(NULL,"\t");
+          line3 = (char *) strtok(NULL,"\t"); 
+          line4 = (char *) strtok(NULL,"\t");
+          line5 = (char *) strtok(NULL,"\t");
+          line6 = (char *) strtok(NULL,"\t");
+          line7 = (char *) strtok(NULL,"\t");
+          line8 = (char *) strtok(NULL,"\t");
+          line9 = (char *) strtok(NULL,"\n");
+		  
+		  /* There are 8 mandatory columns and the last one is optional */
+		  if (line1 == NULL || line2 == NULL || line3 == NULL ||
+			  line4 == NULL || line5 == NULL || line6 == NULL ||
+			  line7 == NULL || line8 == NULL)
+			{
+			  sprintf(mess,"Wrong GFF format in HSPs (number of records):\n-->%s\n",lineCopy);
+			  printError(mess);
+			}
+		  
+		  /* 1. Locusname: leave the exon into the correct array */
+		  if (sscanf(line1,"%s",Locusname) != 1)
+			{
+			  sprintf(mess,"Wrong GFF format in HSPs (locusname):\n-->%s\n",lineCopy);
+			  printError(mess);
+			}
+	  
+		  /* Look-up the ID for that sequence */
+		  a = setkeyDict(external->locusNames,Locusname);
+		  if (a >= MAXNSEQUENCES)
+			printError("Too many DNA sequences: increase MAXNSEQUENCES parameter");
+		  
+		  /* 4. Starting position */
+		  if (sscanf(line4,"%ld",&pos1) != 1)
+			{
+			  sprintf(mess,"Wrong GFF format in HSPs (starting position):\n-->%s\n",lineCopy);
+			  printError(mess);
+			}
+		  
+		  /* 5. Finishing position */
+		  if (sscanf(line5,"%ld",&pos2) != 1)
+			{
+			  sprintf(mess,"Wrong GFF format in HSPs (finishing position):\n-->%s\n",lineCopy);
+			  printError(mess);
+			}
+		  
+		  /* 6. HSP score */
+		  if (sscanf(line6,"%f",&score) != 1)
+			{
+			  sprintf(mess,"Wrong GFF format in HSPs (score):\n-->%s\n",lineCopy);
+			  printError(mess);
+			}
+		  
+		  /* 7. Strand (reading sense) [+|-] */
+		  if ((sscanf(line7,"%c",&strand)!= 1) ||
+			  ((strand != '+') && (strand != '-')))
+			{       
+			  sprintf(mess,"Wrong GFF format in HSPs (strand):\n-->%s\n",lineCopy);
+			  printError(mess);
+			}
+		  
+		  /* 8. Frame = integer or '.' */
+		  if (sscanf(line8,"%hd",&frame) != 1)
+			{
+			  /* Is it a dot? */
+			  if ((sscanf(line8,"%c",&c)!= 1) || (c!='.'))
+				{
+				  sprintf(mess,"Wrong GFF format in HSPs (frame):\n-->%s\n",lineCopy);
+				  printError(mess);
+				}
+			  /* make three copies for this SR */
+			  three = 1;
+			}
+		  else
+			{
+			  /* Checking input frame between 1..3 */
+			  if ((frame < 1) || (frame > 3))
+				{
+				  sprintf(mess,"Wrong GFF value in HSPs frame (must be in [1..3]):\n-->%s\n",
+						  lineCopy);
+				  printError(mess);
+				}
+			}
+
+		  /* Allocating current hsp in packHSP */
+		  /* a) Forward sense */
+		  if (strand == '+')
+			{
+			  /* a1. Unknown frame: 3 copies */
+			  if (three)
+				{
+				  /* Replication: 3 SRs for the same coordinates */
+				  for (frame=0; frame < FRAMES; frame++)
+					{
+					  /* New item HSP */
+					  external->homology[a]->sPairs[frame][external->homology[a]->nSegments[frame]]
+						= (HSP*) RequestNewHSP();
+					  
+					  /* Setting SR data */
+					  external->homology[a]->sPairs[frame][external->homology[a]->nSegments[frame]]->Pos1 = pos1;
+					  external->homology[a]->sPairs[frame][external->homology[a]->nSegments[frame]]->Pos2 = pos2;
+					  external->homology[a]->sPairs[frame][external->homology[a]->nSegments[frame]]->Score = score;
+					  external->homology[a]->nSegments[frame]++;
+					}
+				}
+			  /* a2. Known frame */
+			  else
+				{
+				  /* Convert blast frame 3 into frame 0 to store it */
+				  frame = (frame % 3);
+
+				  /* New item HSP */
+				  external->homology[a]->sPairs[frame][external->homology[a]->nSegments[frame]]
+					= (HSP*) RequestNewHSP();
+				  
+				  /* Setting HSP data */
+				  external->homology[a]->sPairs[frame][external->homology[a]->nSegments[frame]]->Pos1 = pos1;
+				  external->homology[a]->sPairs[frame][external->homology[a]->nSegments[frame]]->Pos2 = pos2;
+				  external->homology[a]->sPairs[frame][external->homology[a]->nSegments[frame]]->Score = score;
+				  
+				  external->homology[a]->nSegments[frame]++;
+				}
+			} /* end FWD */
+		  /* b) Reverse sense */
+		  else
+			{
+			  /* b1. Unknown frame: 3 copies */
+			  if (three)
+				{
+				  /* Replication: 3 HSPs for the same coordinates */
+				  /* Frames 3, 4 and 5 as in 0, 1 and 2 (reverse) */
+				  for (frame=FRAMES; frame < 2*FRAMES; frame++)
+					{
+					  /* New item HSP */
+					  external->homology[a]->sPairs[frame][external->homology[a]->nSegments[frame]]
+						= (HSP*) RequestNewHSP();
+
+					  /* Setting HSP data */
+					  external->homology[a]->sPairs[frame][external->homology[a]->nSegments[frame]]->Pos1 =
+                        pos1;
+					  external->homology[a]->sPairs[frame][external->homology[a]->nSegments[frame]]->Pos2 =
+                        pos2;
+					  external->homology[a]->sPairs[frame][external->homology[a]->nSegments[frame]]->Score = 
+						score;
+					  external->homology[a]->nSegments[frame]++;
+					}
+				}
+			  /* b2. Known frame */
+			  else
+				{
+				  /* Convert blast frame 3 into frame 0 to store it */
+				  /* Frames 3, 4 and 5 equal 0, 1 and 2 (reverse) */
+				  frame = (frame % 3);
+				  frame = FRAMES + frame;
+
+				  /* New item HSP */
+				  external->homology[a]->sPairs[frame][external->homology[a]->nSegments[frame]]
+					= (HSP*) RequestNewHSP();
+				  
+				  /* Setting HSP data */
+				  external->homology[a]->sPairs[frame][external->homology[a]->nSegments[frame]]->Pos1 =
+					pos1;
+				  external->homology[a]->sPairs[frame][external->homology[a]->nSegments[frame]]->Pos2 =
+					pos2;
+				  external->homology[a]->sPairs[frame][external->homology[a]->nSegments[frame]]->Score = 
+					score;
+				  external->homology[a]->nSegments[frame]++;
+				}
+			} /* end RVS */
+  
+		  /* ready for next HSP... */
+		  external->homology[a]->nTotalSegments = (three)? 
+			external->homology[a]->nTotalSegments + 3: 
+			external->homology[a]->nTotalSegments + 1;
+		  three = 0;
+
+		  if ((external->homology[a]->nTotalSegments + FRAMES) >= MAXHSP)
+			printError("Too many HSPs: increase MAXHSP definition");
+
+		} /* end of if-comment */
+    } /* end of while*/
+
+  fclose(file);
+  
+  /* Obtain the number of different sequences */
+  external->nSequences = external->locusNames->nextFree;
+
+  /* Return the number of created HSPs (including replications) */
+  for(i=0,j=0; j < external->nSequences; j++) 
+	i = i + external->homology[j]->nTotalSegments;
+
+
+  return(i);
+}
+```
+
+<br></p>
+[Back to top](#top)
+</details>
+
+[Back to top](#top)
+
+</details>
+
+---
+
+<details close>
+<summary>RecomputePositions.c</summary>
+<br>
+<details close>
+<summary>Description</summary>
+<p>
+<table width="700" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+Position of predicted signals by reading the reverse (negative) sense on
+the original input sequence must be translated (normalised) into coordinates in the
+forward sense (normal) to be mixed with the forward predictions. Reverse
+exons defined with those signals have the strand property "-" (reverse) to
+distinguish from forward exons.
+</font>
+</div>
+</td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void RecomputePositions(packSites* allSites, long l)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Translation from positions (P<sub>-</sub>) in reverse sequence into
+positions (P<sub>+</sub>) in forward sequence by computing:<br>
+<center><font color="red">
+P<sub>+</sub> = L - P<sub>-</sub> - 1<br>
+</font></center>
+where L is the length of the input sequence.
+</font>
+</div>
+</td>
+</tr></tbody></table>
+
+<br></p>
+
+[Back to top](#top)
+</details>
+<details close>
+<summary>Code</summary>
+
+```
+/*************************************************************************
+*                                                                        *
+*   Module: RecomputePositions                                           *
+*                                                                        *
+*   Predicted signals in RVS: translation into FWD sense positions       *
+*                                                                        *
+*   This file is part of the geneid 1.4 distribution                     *
+*                                                                        *
+*     Copyright (C) 2006 - Enrique BLANCO GARCIA                         *
+*                          Roderic GUIGO SERRA                           *
+*                          Tyler   ALIOTO                                * 
+*                                                                        *
+*  This program is free software; you can redistribute it and/or modify  *
+*  it under the terms of the GNU General Public License as published by  *
+*  the Free Software Foundation; either version 2 of the License, or     *
+*  (at your option) any later version.                                   *
+*                                                                        *
+*  This program is distributed in the hope that it will be useful,       *
+*  but WITHOUT ANY WARRANTY; without even the implied warranty of        *
+*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
+*  GNU General Public License for more details.                          *
+*                                                                        *
+*  You should have received a copy of the GNU General Public License     *
+*  along with this program; if not, write to the Free Software           * 
+*  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.             *
+*************************************************************************/
+
+/*  $Id: RecomputePositions.c,v 1.7 2011-01-13 11:06:16 talioto Exp $  */
+
+#include "geneid.h"
+
+/* Normalising positions on the reverse (and complemented) sequence */
+void RecomputePositions(packSites* allSites, long l)
+{
+  long i;
+  
+  for (i=0; i < allSites->nStartCodons; i++)
+    (allSites->StartCodons+i)->Position = 
+      l-(allSites->StartCodons+i)->Position-1;
+
+  for (i=0; i < allSites->nAcceptorSites; i++)
+    (allSites->AcceptorSites+i)->Position = 
+      l-(allSites->AcceptorSites+i)->Position-1;
+
+  for (i=0; i < allSites->nDonorSites; i++)
+    (allSites->DonorSites+i)->Position = 
+      l-(allSites->DonorSites+i)->Position-1;
+
+  for (i=0; i < allSites->nStopCodons; i++)
+    (allSites->StopCodons+i)->Position = 
+      l-(allSites->StopCodons+i)->Position-1;
+
+  for (i=0; i < allSites->nTS; i++)
+    (allSites->TS+i)->Position = 
+      l-(allSites->TS+i)->Position-1;
+
+  for (i=0; i < allSites->nTE; i++)
+    (allSites->TE+i)->Position = 
+      l-(allSites->TE+i)->Position-1;
+}
+```
+
+<br></p>
+[Back to top](#top)
+</details>
+
+[Back to top](#top)
+
+</details>
+
+---
+
+<details close>
+<summary>RequestMemory.c</summary>
+<br>
+<details close>
+<summary>Description</summary>
+<p>
+<table width="700" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+This set of functions are the responsible of memory management, allocating
+main geneid data structures, from predictions to parameters and statistical
+models, as well as temporary structures reset in every fragment of the
+input sequence.
+</font>
+</div>
+</td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>account* RequestMemoryAccounting()
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Memory for account data structure.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>char* RequestMemorySequence(long L)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Memory for a DNA sequence.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>packSites* RequestMemorySites()
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Memory for main structure pack of sites (forward or reverse sense)
+and every type of signal: acceptor and donor splice sites, start and
+stop in translation.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>packExons* RequestMemoryExons()
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Memory for pack of exons and every type of exons:
+NUMEXONS is modified (divided) by RSINGL, RFIRST, RINTER, RTERMI and RORF
+ratios because some type of exons (internal and terminal) appear more
+frequently than others.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>exonGFF* RequestMemorySortExons()
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Memory to sort exons found in the current fragment.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>packEvidence* RequestMemoryEvidence()
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Memory for input annotations (evidences).
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>packHSP* RequestMemoryHomology()
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Memory for input similarity to protein regions (homology).
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>packExternalInformation* RequestMemoryExternalInformation()
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Memory for external information (dictionary of Locus names)
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>packGC* RequestMemoryGC()
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Memory for the precomputed array of G/C's and N's nucleotides on a
+DNA subsequence.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>gparam* RequestMemoryParams()
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Memory for the statistical model of one isochore loading from
+the parameter file: profiles, Markov initial/transition arrays, exon scoring
+parameters. Memory for temporary arrays which compute accumulated sum of
+penta/hexanucleotides in every split.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>gparam ** RequestMemoryIsochoresParams()
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Memory for the array of isochores and their common information:
+gene model dictionary and allowed distances arrays.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void RequestMemoryProfile(profile* p)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Memory for every position containing a Markov chain inside in a Position
+Weight Array (profile).
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>packGenes* RequestMemoryGenes()
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Memory for the main structure, Ghost exon, best partial genes (Ga) and
+sorting by donor functions (d-array) in every gene class, necessary in
+genamic.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>packDump* RequestMemoryDumpster()
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Memory for backup information between two fragments: sites, exons
+and a hash table useful to save only once every exon and avoid
+usual redundancy between best partial genes (they share most exons).
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>dict* RequestMemoryAaDictionary()
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Memory for the genetic code, a hash table to translate from predicted genes
+or exons into proteins.
+</font>
+</div>
+</td>
+</tr></tbody></table>
+
+<br></p>
+
+[Back to top](#top)
+</details>
+<details close>
+<summary>Code</summary>
+
+```
+/*************************************************************************
+*                                                                        *
+*   Module: RequestMemory                                                *
+*                                                                        *
+*   Asking operating system for memory for geneid data structures        *
+*                                                                        *
+*   This file is part of the geneid 1.4 distribution                     *
+*                                                                        *
+*     Copyright (C) 2006 - Enrique BLANCO GARCIA                         *
+*                          Roderic GUIGO SERRA                           *
+*                          Tyler   ALIOTO                                * 
+*                                                                        *
+*  This program is free software; you can redistribute it and/or modify  *
+*  it under the terms of the GNU General Public License as published by  *
+*  the Free Software Foundation; either version 2 of the License, or     *
+*  (at your option) any later version.                                   *
+*                                                                        *
+*  This program is distributed in the hope that it will be useful,       *
+*  but WITHOUT ANY WARRANTY; without even the implied warranty of        *
+*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
+*  GNU General Public License for more details.                          *
+*                                                                        *
+*  You should have received a copy of the GNU General Public License     *
+*  along with this program; if not, write to the Free Software           * 
+*  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.             *
+*************************************************************************/
+
+/*  $Id: RequestMemory.c,v 1.19 2011-01-13 11:06:16 talioto Exp $  */
+
+#include "geneid.h"
+
+/* Predicted amount of sites and exons found in one split */
+extern long NUMSITES, NUMU12SITES, NUMU12EXONS, NUMU12U12EXONS, NUMEXONS, MAXBACKUPSITES, MAXBACKUPEXONS;
+extern int scanORF;
+extern int SRP,EVD,UTR,GENEID, U12GTAG, U12ATAC;
+extern short SPLICECLASSES;
+
+/* Allocating accounting data structure in memory */
+account* RequestMemoryAccounting()
+{
+  account* m; 
+
+  if ((m = (account *) malloc(sizeof(account))) == NULL)
+	printError("Not enough memory: account");
+
+  return(m);
+}
+
+/* Allocating input sequence in memory */
+char* RequestMemorySequence(long L)
+{
+  char* s;
+
+  if ((s = (char*) calloc(L,sizeof(char))) == NULL)
+    printError("Not enough memory: DNA input sequence"); 
+
+  return(s);
+}
+
+/* Allocating pack of sites (only in one sense) in memory */
+packSites* RequestMemorySites()
+{
+  packSites* allSites;
+
+  /* Allocating memory for sites */
+  if ((allSites = 
+       (struct s_packSites *) malloc(sizeof(struct s_packSites))) == NULL)
+    printError("Not enough memory: pack of sites");  
+  
+  /* Start codons */
+  if ((allSites->StartCodons = 
+       (struct s_site *) calloc(NUMSITES, sizeof(struct s_site))) == NULL)
+    printError("Not enough memory: start codons");
+  
+  /* Acceptor sites */
+  if ((allSites->AcceptorSites = 
+       (struct s_site *) calloc(NUMSITES, sizeof(struct s_site))) == NULL)
+    printError("Not enough memory: acceptor sites");
+	      	      
+  /* Donor sites */
+  if ((allSites->DonorSites = 
+       (struct s_site *) calloc(NUMSITES, sizeof(struct s_site))) == NULL)
+    printError("Not enough memory: donor sites");
+
+  /* Stop codons */
+  if ((allSites->StopCodons = 
+       (struct s_site *) calloc(NUMSITES, sizeof(struct s_site))) == NULL)
+    printError("Not enough memory: stop codons");
+
+  if (UTR){
+    /* TSS */
+    if ((allSites->TS = 
+	 (struct s_site *) calloc(NUMSITES, sizeof(struct s_site))) == NULL)
+      printError("Not enough memory: TSS");
+    
+    /* TES */
+    if ((allSites->TE = 
+	 (struct s_site *) calloc(NUMSITES, sizeof(struct s_site))) == NULL)
+      printError("Not enough memory: TES");
+  }
+  return(allSites);
+}
+
+/* Allocating pack of exons (only in one sense) in memory */
+packExons* RequestMemoryExons()
+{
+  packExons* allExons;
+  long HowMany;
+  
+  /* Allocating memory for exons */
+  if ((allExons = 
+       (struct s_packExons *) malloc(sizeof(struct s_packExons))) == NULL)
+    printError("Not enough memory: pack of exons");  
+
+  /* InitialExons */
+  HowMany = (long)(NUMEXONS/RFIRST);
+  if ((allExons->InitialExons = 
+       (exonGFF*) calloc(HowMany, sizeof(exonGFF))) == NULL)
+    printError("Not enough memory: first exons");
+      
+  /* InternalExons */
+  HowMany = (long)(NUMEXONS/RINTER); 
+  if ((allExons->InternalExons = 
+       (exonGFF*) calloc(HowMany, sizeof(exonGFF))) == NULL)
+    printError("Not enough memory: internal exons");
+
+  /* ZeroLengthExons */
+  HowMany = (long)(NUMEXONS/RINTER); 
+  if ((allExons->ZeroLengthExons = 
+       (exonGFF*) calloc(HowMany, sizeof(exonGFF))) == NULL)
+    printError("Not enough memory: zero length exons");
+         
+  /* TerminalExons */
+  HowMany = (long)(NUMEXONS/RTERMI);
+  if ((allExons->TerminalExons = 
+       (exonGFF*) calloc(HowMany, sizeof(exonGFF))) == NULL)
+    printError("Not enough memory: terminal exons");
+
+  /* SingleExons */
+  HowMany = (long)(NUMEXONS/RSINGL);
+  if ((allExons->Singles = 
+       (exonGFF*) calloc(HowMany, sizeof(exonGFF))) == NULL)
+    printError("Not enough memory: single genes");
+  
+  if (UTR){
+    /* UTR Exons */
+    HowMany = (long)(NUMEXONS/RUTR);
+    if ((allExons->UtrInitialExons = 
+	 (exonGFF*) calloc(HowMany, sizeof(exonGFF))) == NULL)
+      printError("Not enough memory: UtrInitialExons");
+
+    HowMany = (long)(NUMEXONS/RUTR);
+    if ((allExons->UtrInitialHalfExons = 
+	 (exonGFF*) calloc(HowMany, sizeof(exonGFF))) == NULL)
+      printError("Not enough memory: UtrInitialhalfExons");
+
+    HowMany = (long)(NUMEXONS/RUTR);
+    if ((allExons->UtrInternalExons = 
+	 (exonGFF*) calloc(HowMany, sizeof(exonGFF))) == NULL)
+      printError("Not enough memory: UtrInternalExons");
+
+    HowMany = (long)(NUMEXONS/RUTR);
+    if ((allExons->Utr5InternalHalfExons = 
+	 (exonGFF*) calloc(HowMany, sizeof(exonGFF))) == NULL)
+      printError("Not enough memory: Utr5InternalHalfExons");
+
+    HowMany = (long)(NUMEXONS/RUTR);
+    if ((allExons->Utr3InternalHalfExons = 
+	 (exonGFF*) calloc(HowMany, sizeof(exonGFF))) == NULL)
+      printError("Not enough memory: Utr3InternalHalfExons");
+
+    HowMany = (long)(NUMEXONS/RUTR);
+    if ((allExons->UtrTerminalHalfExons = 
+	 (exonGFF*) calloc(HowMany, sizeof(exonGFF))) == NULL)
+      printError("Not enough memory: UtrTerminalHalfExons");
+
+    HowMany = (long)(NUMEXONS/RUTR);
+    if ((allExons->UtrTerminalExons = 
+	 (exonGFF*) calloc(HowMany, sizeof(exonGFF))) == NULL)
+      printError("Not enough memory: UtrTerminalExons");
+  }
+ 
+
+  /* IF Scan ORF is switched on... */
+  if (scanORF)
+    {
+	  HowMany = (long)(NUMEXONS/RORF);
+	  if ((allExons->ORFs = 
+		   (exonGFF*) calloc(HowMany, sizeof(exonGFF))) == NULL)
+        printError("Not enough memory: Open Reading Frames");
+    }
+  allExons->nInitialExons = 0;
+  allExons->nInternalExons = 0;
+  allExons->nZeroLengthExons = 0;
+  allExons->nTerminalExons = 0;
+  allExons->nSingles = 0;
+  allExons->nORFs = 0;
+  allExons->nUtrInitialExons = 0;
+  allExons->nUtrInitialHalfExons = 0;
+  allExons->nUtrInternalExons = 0;
+  allExons->nUtr5InternalHalfExons = 0;
+  allExons->nUtr3InternalHalfExons = 0;
+  allExons->nUtrTerminalHalfExons = 0;
+  allExons->nUtrTerminalExons = 0;
+
+  return(allExons);
+}
+
+/* Allocating memory for sorting the set of predicted exons */
+exonGFF* RequestMemorySortExons()
+{
+  exonGFF *exons;
+  long HowMany;
+
+  /* Sorting Exons */
+  HowMany = NUMEXONS * FSORT;
+  if ((exons =
+       (exonGFF*) calloc(HowMany, sizeof(exonGFF)))  == NULL)
+    printError("Not enough memory: table to sort exons");
+
+  return(exons);
+}
+
+/* Allocating memory for sorting the set of predicted sites */
+site* RequestMemorySortSites()
+{
+  site *sites;
+  long HowMany;
+
+  /* Sorting Exons */
+  HowMany = NUMSITES * FSORT;
+  if ((sites =
+       (site*) calloc(HowMany, sizeof(site)))  == NULL)
+    printError("Not enough memory: table to sort sites");
+
+  return(sites);
+}
+
+/* Allocating memory for input evidences (annotations) */
+packEvidence* RequestMemoryEvidence()
+{
+  packEvidence* p;
+
+  /* Allocating memory for structure */
+  if ((p = 
+       (struct s_packEvidence *) malloc(sizeof(struct s_packEvidence))) == NULL)
+    printError("Not enough memory: pack of evidences");    
+
+  /* Evidences sites */
+  if ((p->vSites = 
+       (struct s_site *) calloc(3*MAXEVIDENCES, sizeof(struct s_site))) == NULL)
+    printError("Not enough memory: evidences sites");
+
+  /* Evidences exons (records) */
+  if ((p->vExons =
+       (exonGFF*) calloc(MAXEVIDENCES, sizeof(exonGFF)))  == NULL)
+    printError("Not enough memory: evidences exons");
+
+  /* Set counters */
+  p->nvSites = 0;
+  p->nvExons = 0;
+
+  return(p);
+}
+
+HSP* RequestNewHSP()
+{
+  HSP* p;
+
+  /* New HSP */
+  if ((p = (HSP *) malloc(sizeof(HSP))) == NULL)
+    printError("Not enough space to hold one new HSP");
+
+  return(p);
+}
+
+
+/* Allocating memory for blast HSPs (homology information) */
+packHSP* RequestMemoryHomology()
+{
+  packHSP* p;
+  int i;
+  long HowMany;
+
+  /* TWO senses plus THREE reading frames */
+  HowMany = STRANDS*FRAMES;
+
+  /* Allocating memory for similarity regions structure */
+  if ((p = 
+       (struct s_packHSP *) malloc(sizeof(struct s_packHSP))) == NULL)
+    printError("Not enough memory: pack of homology information");    
+
+  /* For each (strand,frame) a list of HSPs will be used */
+  if ((p->sPairs = 
+       (HSP ***) calloc(HowMany, sizeof(HSP**))) == NULL)
+    printError("Not enough memory: general array of HSPs");
+
+  for(i=0; i<HowMany; i++)
+    if ((p->sPairs[i] = 
+		 (HSP **) calloc(MAXHSP, sizeof(HSP*))) == NULL)
+      printError("Not enough space: individual array of pointers to HSP");  
+  
+  /* Counters */
+  if ((p->nSegments =
+       (long*) calloc(HowMany, sizeof(long)))  == NULL)
+    printError("Not enough memory: HSP global counter (frame/strand)");
+
+  /* Set counters */
+  for(i=0;i<HowMany;i++)
+	p->nSegments[i] = 0;
+      
+  p->nTotalSegments = 0;
+  p->visited = 0;
+
+  return(p);
+}
+
+/* Alocating memory for external information */
+packExternalInformation* RequestMemoryExternalInformation()
+{
+  packExternalInformation* p;
+  int i;
+  long HowMany;
+
+  /* TWO senses plus THREE reading frames */
+  HowMany = STRANDS*FRAMES;
+
+  /* 0. Allocating main structure */
+  /* Allocating memory for similarity regions structure */
+  if ((p = 
+       (struct s_packExternalInformation *) 
+	   malloc(sizeof(struct s_packExternalInformation))) == NULL)
+    printError("Not enough memory: pack of external information");  
+
+  /* 1. Dictionary of exon features */
+  if ((p->locusNames = (dict *)malloc(sizeof(dict))) == NULL)
+    printError("Not enough memory: dictionary of locus names");
+
+  resetDict(p->locusNames);
+
+  /* 2. Arrays of evidence and homology records */
+  if (EVD || !GENEID)
+	{
+	  if ((p->evidence =
+		   (packEvidence**) calloc(MAXNSEQUENCES, sizeof(packEvidence*)))  == NULL)
+		printError("Not enough memory: array of evidence information");
+	  
+	  for(i=0; i<MAXNSEQUENCES; i++)
+		  p->evidence[i] = (packEvidence*) RequestMemoryEvidence();
+	}
+
+  if (SRP)
+	{
+	  if ((p->homology =
+		   (packHSP**) calloc(MAXNSEQUENCES, sizeof(packHSP*)))  == NULL)
+		printError("Not enough memory: array of homology information");
+	  
+	  for(i=0; i<MAXNSEQUENCES; i++)
+		p->homology[i] = (packHSP*) RequestMemoryHomology();
+	}
+  
+  /* 3. Counters for every sequence: evidence */
+  if (EVD)
+	{
+	  p->i1vExons = 0;
+	  p->i2vExons = 0;
+	  p->ivExons = 0;
+	}
+
+  /* 4. Counters for every sequence: homology */
+  if (SRP)
+	{
+	  if ((p->iSegments =
+		   (long*) calloc(HowMany, sizeof(long)))  == NULL)
+		printError("Not enough memory: HSP partial counter (frame/strand)");
+	  
+	  /* Set counters */
+	  for(i=0;i<HowMany;i++)
+		p->iSegments[i] = 0;
+	  
+	  /* Pre-processing array */
+	  if ((p->sr = 
+		   (float **) calloc(HowMany, sizeof(float*))) == NULL)
+		printError("Not enough memory: general preprocessing array of HSPs");
+	  
+	  for(i=0; i<HowMany; i++)
+		if ((p->sr[i] = 
+			 (float *) calloc(LENGTHSi, sizeof(float))) == NULL)
+		  printError("Not enough space: individual preprocessing array of HSPs"); 
+	  if (UTR)
+	    {
+	      /* Pre-processing array (accurate read counts)*/
+	      if ((p->readcount = 
+		   (float **) calloc(HowMany, sizeof(float*))) == NULL)
+		printError("Not enough memory: general preprocessing array of read counts");
+	  
+	      for(i=0; i<HowMany; i++)
+		if ((p->readcount[i] = 
+		     (float *) calloc(LENGTHSi, sizeof(float))) == NULL)
+		  printError("Not enough space: individual preprocessing array of read counts");
+	    }
+	}
+
+  return(p);
+}
+
+
+/* Allocating memory for GCinfo */
+packGC* RequestMemoryGC()
+{
+  packGC*  p;
+
+  /* Allocating memory for GC structure */
+  if ((p = 
+       (struct s_packGC *) malloc(sizeof(struct s_packGC))) == NULL)
+    printError("Not enough memory: GC information");    
+
+  /* GC content array */
+  if ((p->GC = (long *) calloc(LENGTHSi, sizeof(long))) == NULL)
+    printError("Not enough memory: packGC (GC array)");
+
+  /* N's content array */
+  if ((p->N = (long *) calloc(LENGTHSi, sizeof(long))) == NULL)
+    printError("Not enough memory: packGC (N array)");
+
+  return (p);
+}
+
+/* Allocating memory for statistical model parameters of one isochore */
+gparam* RequestMemoryParams()
+{
+  gparam* gp;
+  long OligoDim;
+
+  /* 0. Main structure: gparam */
+  if ((gp = (gparam*) malloc(sizeof(gparam)))  == NULL)
+    printError("Not enough memory: isochore model");
+
+  /* 1. Profiles for signals */
+  if ((gp->PolyASignalProfile = (profile *) malloc(sizeof(profile))) == NULL)  
+    printError("Not enough memory: polyA profile");
+
+  if ((gp->StartProfile = (profile *) malloc(sizeof(profile))) == NULL)  
+    printError("Not enough memory: start profile");
+
+  if ((gp->AcceptorProfile = (profile *) malloc(sizeof(profile))) == NULL)
+    printError("Not enough memory: acceptor profile");
+
+  if ((gp->U12gtagAcceptorProfile = (profile *) malloc(sizeof(profile))) == NULL)
+    printError("Not enough memory: u12gtag acceptor profile");
+
+  if ((gp->U12atacAcceptorProfile = (profile *) malloc(sizeof(profile))) == NULL)
+    printError("Not enough memory: u12atac acceptor profile");
+
+  if ((gp->PolyPTractProfile = (profile *) malloc(sizeof(profile))) == NULL)
+    printError("Not enough memory: acceptor Poly Pyrimidine Tract profile");
+
+  if ((gp->BranchPointProfile = (profile *) malloc(sizeof(profile))) == NULL)
+    printError("Not enough memory: acceptor Branch Point profile");
+
+  if ((gp->U12BranchPointProfile = (profile *) malloc(sizeof(profile))) == NULL)
+    printError("Not enough memory: u12 acceptor Branch Point profile");
+	
+  if ((gp->DonorProfile = (profile *) malloc(sizeof(profile))) == NULL)
+    printError("Not enough memory: U2 donor profile");
+
+  if ((gp->U2gcagDonorProfile = (profile *) malloc(sizeof(profile))) == NULL)
+    printError("Not enough memory: U2 GCAG donor profile");
+	
+  if ((gp->U2gcagDonorProfile = (profile *) malloc(sizeof(profile))) == NULL)
+    printError("Not enough memory: U2 GCAG donor profile");
+	
+  if ((gp->U2gtaDonorProfile = (profile *) malloc(sizeof(profile))) == NULL)
+    printError("Not enough memory: U2 GTA donor profile");
+	
+  if ((gp->U2gtgDonorProfile = (profile *) malloc(sizeof(profile))) == NULL)
+    printError("Not enough memory: U2 GTG donor profile");
+	
+  if ((gp->U2gtyDonorProfile = (profile *) malloc(sizeof(profile))) == NULL)
+    printError("Not enough memory: U2 GTY donor profile");
+
+  if ((gp->U12gtagDonorProfile = (profile *) malloc(sizeof(profile))) == NULL)
+    printError("Not enough memory: U12 GTAG donor profile");
+
+  if ((gp->U12atacDonorProfile = (profile *) malloc(sizeof(profile))) == NULL)
+    printError("Not enough memory: U12 ATAC donor profile");
+
+  if ((gp->StopProfile = (profile *) malloc(sizeof(profile))) == NULL)
+    printError("Not enough memory: stop profile");
+
+  /* 2. Markov model: initial and transition values */
+  OligoDim = (int)pow((float)4,(float)OLIGOLENGTH);
+  
+  if ((gp->OligoLogsIni[0]=(float *) calloc(OligoDim, sizeof(float))) == NULL)
+    printError("Not enough memory: Markov initial pentanucleotides (0)");
+
+  if ((gp->OligoLogsIni[1]=(float *) calloc(OligoDim, sizeof(float))) == NULL)
+    printError("Not enough memory: Markov initial pentanucleotides (1)");
+
+  if ((gp->OligoLogsIni[2]=(float *) calloc(OligoDim, sizeof(float))) == NULL)
+    printError("Not enough memory: Markov initial pentanucleotides (2)");
+
+  if ((gp->OligoLogsTran[0]=(float *) calloc(OligoDim, sizeof(float))) == NULL)
+    printError("Not enough memory: Markov chains - hexanucleotides (0)");
+
+  if ((gp->OligoLogsTran[1]=(float *) calloc(OligoDim, sizeof(float))) == NULL)
+    printError("Not enough memory: Markov chains - hexanucleotides (1)");
+
+  if ((gp->OligoLogsTran[2]=(float *) calloc(OligoDim, sizeof(float))) == NULL)
+    printError("Not enough memory: Markov chains - hexanucleotides (2)"); 
+
+  /* 3. Markov temporary data structures to compute every split: LENGTHSi */
+  if ((gp->OligoDistIni[0] = 
+       (float *) calloc(LENGTHSi, sizeof(float))) == NULL)
+    printError("Not enough memory: temp. initial pentanucleotides sum (0)");
+  
+  if ((gp->OligoDistIni[1] = 
+       (float *) calloc(LENGTHSi, sizeof(float))) == NULL)
+    printError("Not enough memory: temp. initial pentanucleotides sum (1)");
+  
+  if ((gp->OligoDistIni[2] = 
+       (float *) calloc(LENGTHSi, sizeof(float))) == NULL)
+    printError("Not enough memory: temp. initial pentanucleotides sum (2)");
+  
+  if ((gp->OligoDistTran[0] = 
+       (float *) calloc(LENGTHSi, sizeof(float))) == NULL)
+    printError("Not enough memory: temp. Markov hexanucleotides sum (0)");    
+  
+  if ((gp->OligoDistTran[1] = 
+       (float *) calloc(LENGTHSi, sizeof(float))) == NULL)
+    printError("Not enough memory: temp. Markov hexanucleotides sum (1)");    
+  
+  if ((gp->OligoDistTran[2] = 
+       (float *) calloc(LENGTHSi, sizeof(float))) == NULL)
+    printError("Not enough memory: temp. Markov hexanucleotides sum (2)");    
+
+  /* 4. Exons score parameters */
+  if ((gp->Initial = (paramexons *)malloc(sizeof(paramexons))) == NULL)  
+    printError("Not enough memory: exons scoring parameters (first)");
+
+  if ((gp->Internal = (paramexons *)malloc(sizeof(paramexons))) == NULL)  
+    printError("Not enough memory: exons scoring parameters (internal)");
+ 
+  if ((gp->Terminal = (paramexons *)malloc(sizeof(paramexons))) == NULL)  
+    printError("Not enough memory: exons scoring parameters (terminal)");
+
+  if ((gp->Single = (paramexons *)malloc(sizeof(paramexons))) == NULL)  
+    printError("Not enough memory: exons scoring parameters (single)");
+  
+  if ((gp->utr = (paramexons *)malloc(sizeof(paramexons))) == NULL)  
+    printError("Not enough memory: exons scoring parameters (utr)");
+
+  return(gp);
+}
+
+/* Allocating memory (all of the isochores) */
+gparam ** RequestMemoryIsochoresParams()
+{
+  gparam** isochores;
+  int i;
+
+  /* Allocating the array of isochores */
+  if ((isochores = (gparam **) calloc(MAXISOCHORES, sizeof(gparam *))) == NULL)
+    printError("Not enough memory: isochores array");
+
+  /* Allocating every separate isochore */
+  for(i=0; i<MAXISOCHORES; i++)
+    isochores[i] = (gparam *) RequestMemoryParams();
+  
+  /* Allocating space for global parameters (gene model) */
+  if ((isochores[0]->D = (dict *)malloc(sizeof(dict))) == NULL)
+    printError("Not enough memory: dictionary of exon types");
+
+  if ((isochores[0]->nc = (int *) calloc(MAXENTRY, sizeof(int))) == NULL)
+    printError("Not enough memory: nc-array (gene model)");
+
+  if ((isochores[0]->ne = (int *) calloc(MAXENTRY, sizeof(int))) == NULL)
+    printError("Not enough memory: ne-array (gene model)");
+
+  if ((isochores[0]->md = (long *) calloc(MAXENTRY, sizeof(long))) == NULL)
+    printError("Not enough memory: minDist (gene model)");
+
+  if ((isochores[0]->Md = (long *) calloc(MAXENTRY, sizeof(long))) == NULL)
+    printError("Not enough memory: maxDist (gene model)");
+
+  return(isochores);
+}
+
+/* Allocating memory for Markov chain in every position of the profile */
+/* This function is called from readparams.c when dimension is known */
+void RequestMemoryProfile(profile* p)
+{
+  int i;
+  
+  /* Transition probabilities in every position of the PWA */
+  p->dimensionTrans = (int)pow((float)5,(float)(p->order+1));   
+
+  for(i=0; i < p->dimension; i++)
+    if ((p->transitionValues[i] = 
+		 (float *) calloc(p->dimensionTrans, sizeof(float))) == NULL)
+      printError("Not enough memory: signal profile transition values");
+}
+
+/* Allocating memory for the best set of predicted genes and extra info */
+packGenes* RequestMemoryGenes()
+{
+  packGenes* pg;
+  int aux, aux2, aux3;
+
+  /* 0. Allocating memory for pack of genes (main structure) */
+  if ((pg = 
+       (struct s_packGenes *) malloc(sizeof(struct s_packGenes))) == NULL)
+    printError("Not enough memory: pack of genes");  
+
+  /* 1. Allocating memory space for Ghost Exon */
+  if (( pg->Ghost = (exonGFF *) malloc(sizeof(exonGFF))) == NULL)
+    printError("Not enough memory: Ghost Exon");
+
+  if ((pg->Ghost->Acceptor = (site *) malloc(sizeof(site))) == NULL)
+    printError("Not enough memory: Ghost Exon acceptor");
+
+  if ((pg->Ghost->Donor = (site *) malloc(sizeof(site))) == NULL)
+    printError("Not enough memory: Ghost Exon donor");
+
+  /* Mark this exon as Ghost Exon */
+  pg->Ghost->Strand = '*';
+  pg->Ghost->Remainder = 0;
+  pg->Ghost->Frame = 0;
+  pg->Ghost->GeneScore = 0.0;
+  pg->Ghost->Donor->Score = 0;
+  pg->Ghost->Donor->Position = 0;
+  pg->Ghost->Donor->class = U2;
+  pg->Ghost->Acceptor->Score = 0;
+  pg->Ghost->Acceptor->Position = 0;
+  pg->Ghost->Acceptor->class = U2;
+  strcpy(pg->Ghost->Donor->type,sU2type);
+  strcpy(pg->Ghost->Donor->subtype,sU2);
+  strcpy(pg->Ghost->Acceptor->type,sU2type);
+  strcpy(pg->Ghost->Acceptor->subtype,sU2);
+  pg->Ghost->offset1 = 0;
+  pg->Ghost->offset2 = 0;
+  pg->GOptim = pg->Ghost;
+  
+  /* 2. Allocating memory space for Ga */
+  /* Ga is the array of best predicted genes (in every gene class) */ 
+  if ((pg->Ga = (exonGFF* ***)calloc(MAXENTRY, sizeof(exonGFF* **))) == NULL)
+    printError("Not enough memory: Ga array of genes");
+
+  /* Initialize Ga-exons: everybody looking at the Ghost exon */
+  /* MAXENTRY represents the maximum number of gene classes */
+  for(aux=0; aux<MAXENTRY; aux++)
+    {
+      if ((pg->Ga[aux] = (exonGFF* **)calloc(FRAMES, sizeof(exonGFF* *))) == NULL)
+        printError("Not enough memory: 6 frames in Ga array of genes");
+
+      for(aux2=0; aux2 < FRAMES; aux2++){
+      if ((pg->Ga[aux][aux2] = (exonGFF* *)calloc(SPLICECLASSES, sizeof(exonGFF*))) == NULL)
+        printError("Not enough memory: 3 splice classes in Ga array of genes");
+
+	for(aux3=0; aux3 < SPLICECLASSES; aux3++){
+	  pg->Ga[aux][aux2][aux3] = pg->Ghost;
+	}
+      }
+      	
+    }
+
+  /* 3. Allocate memory space for the set of auxiliary arrays */
+  /* Memory for the array of sorting by donor functions (one per class) */
+  if ((pg->d = (exonGFF* **)calloc(MAXENTRY, sizeof(exonGFF* *))) == NULL)
+    printError("Not enough memory: set of d-arrays (sort by donor)");
+  
+  /* Memory for every sorting function (alone) */
+  for(aux=0; aux < MAXENTRY; aux++) 
+    if ((pg->d[aux] = (exonGFF* *)calloc(FDARRAY * NUMEXONS, sizeof(exonGFF*))) == NULL)
+      printError("Not enough memory: sort-by-donor functions");
+  
+  if ((pg->km = (long *)calloc(MAXENTRY, sizeof(long))) == NULL)
+    printError("Not enough memory: total counters of sort-by-donor functions");
+
+  if ((pg->je = (long *)calloc(MAXENTRY, sizeof(long))) == NULL)
+    printError("Not enough memory: partial counters of sort-by-donor functions");
+
+  return(pg);
+}
+
+/* Allocating memory for temporary but necessary backup information */
+/* This information is required to continue the process between 2 splits */
+packDump* RequestMemoryDumpster()
+{
+  packDump* d;
+  long HowMany;
+
+  /* 0. Allocating memory for dumpster */
+  if ((d = 
+       (struct s_packDump *) malloc(sizeof(struct s_packDump))) == NULL)
+    printError("Not enough memory: dumpster");  
+
+  /* 1. Temporary dumpster Sites */
+  if ((d->dumpSites = 
+       (struct s_site *) calloc(MAXBACKUPSITES, sizeof(struct s_site))) == NULL)
+    printError("Not enough memory: backup sites");
+
+  /* 2. Temporary dumpster exons */
+  if ((d->dumpExons = 
+       (exonGFF*) calloc(MAXBACKUPEXONS, sizeof(struct s_exonGFF))) == NULL)
+    printError("Not enough memory: backup exons");  
+
+  /* 3. Dumpster hash to find backup exons quickly */
+  if ((d->h = 
+       (dumpHash*) malloc(sizeof(struct s_dumpHash))) == NULL)
+    printError("Not enough memory: dumpster hash table structure");  
+  
+  HowMany = (long) (MAXBACKUPEXONS / HASHFACTOR);
+
+  if ((d->h->T =
+       (dumpNode**) calloc(HowMany, sizeof(dumpNode*))) == NULL)
+    printError("Not enough memory: dumpster hash table");   
+
+  /* 4. Set counters */
+  d->ndumpSites = 0;
+  d->ndumpExons = 0;
+  resetDumpHash(d->h);
+  
+  return(d);
+}
+
+/* Allocate the genetic code to translate from genes into proteins */
+dict* RequestMemoryAaDictionary()
+{
+  dict* dAA;
+
+  /* 1. Allocating memory for aminoacid dictionary */
+  if ((dAA = (dict *)malloc(sizeof(dict))) == NULL)
+    printError("Not enough memory: aa-dictionary");
+
+  /* 2. Reset dictionary */
+  resetDict(dAA);
+
+  /* 3. Filling it in: amino acids and codons */
+  setAADict(dAA,"GCA",'A');
+  setAADict(dAA,"GCC",'A');
+  setAADict(dAA,"GCG",'A');
+  setAADict(dAA,"GCT",'A');
+  setAADict(dAA,"TGC",'C');
+  setAADict(dAA,"TGT",'C');
+  setAADict(dAA,"GAC",'D');
+  setAADict(dAA,"GAT",'D');
+  setAADict(dAA,"GAA",'E');
+  setAADict(dAA,"GAG",'E');
+  setAADict(dAA,"TTC",'F');
+  setAADict(dAA,"TTT",'F');
+  setAADict(dAA,"GGA",'G');
+  setAADict(dAA,"GGC",'G');
+  setAADict(dAA,"GGG",'G');
+  setAADict(dAA,"GGT",'G');
+  setAADict(dAA,"CAC",'H');
+  setAADict(dAA,"CAT",'H');
+  setAADict(dAA,"ATA",'I');
+  setAADict(dAA,"ATC",'I');
+  setAADict(dAA,"ATT",'I');
+  setAADict(dAA,"AAA",'K');
+  setAADict(dAA,"AAG",'K');
+  setAADict(dAA,"TTA",'L');
+  setAADict(dAA,"TTG",'L');
+  setAADict(dAA,"CTA",'L');
+  setAADict(dAA,"CTC",'L');
+  setAADict(dAA,"CTG",'L');
+  setAADict(dAA,"CTT",'L');
+  setAADict(dAA,"ATG",'M');
+  setAADict(dAA,"AAC",'N');
+  setAADict(dAA,"AAT",'N');
+  setAADict(dAA,"CCA",'P');
+  setAADict(dAA,"CCC",'P');
+  setAADict(dAA,"CCG",'P');
+  setAADict(dAA,"CCT",'P');
+  setAADict(dAA,"CAA",'Q');
+  setAADict(dAA,"CAG",'Q');
+  setAADict(dAA,"AGA",'R');
+  setAADict(dAA,"AGG",'R');
+  setAADict(dAA,"CGA",'R');
+  setAADict(dAA,"CGC",'R');
+  setAADict(dAA,"CGG",'R');
+  setAADict(dAA,"CGT",'R');
+  setAADict(dAA,"AGC",'S');
+  setAADict(dAA,"AGT",'S');
+  setAADict(dAA,"TCA",'S');
+  setAADict(dAA,"TCC",'S');
+  setAADict(dAA,"TCG",'S');
+  setAADict(dAA,"TCT",'S');
+  setAADict(dAA,"ACA",'T');
+  setAADict(dAA,"ACC",'T');
+  setAADict(dAA,"ACG",'T');
+  setAADict(dAA,"ACT",'T');
+  setAADict(dAA,"GTA",'V');
+  setAADict(dAA,"GTC",'V');
+  setAADict(dAA,"GTG",'V');
+  setAADict(dAA,"GTT",'V');
+  setAADict(dAA,"TGG",'W');
+  setAADict(dAA,"TAC",'Y');
+  setAADict(dAA,"TAT",'Y');
+  setAADict(dAA,"TAA",'*');
+  setAADict(dAA,"TAG",'*');
+  setAADict(dAA,"TGA",'*');
+
+  return(dAA);
+}
+```
+
+<br></p>
+[Back to top](#top)
+</details>
+
+[Back to top](#top)
+
+</details>
+
+---
+
+<details close>
+<summary>ScoreExons.c</summary>
+<br>
+<details close>
+<summary>Description</summary>
+<p>
+<table width="700" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+This module is implemented to score (to give a measure of reliability) and
+filter predicted exons. There are 3 different scoring sources which make
+up the final value for a given exon: score from signals (sites), score from
+protein coding potential probability and score from provided homology
+information. Statistical parameters for every type of exon are extracted
+from parameters file. For protein coding potential, a Markov model of order
+5 is employed, supporting different isochores usage for predictions on
+different G+C content sequences. G+C frequencies and Markov transition
+scores are computed by using the accumulated sum technique, with a linear
+cost instead of the usual quadratic value.
+</font>
+</div>
+</td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>int SelectIsochore(float percent, gparam** isochores)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Given a float value (between 0 and 1) representing the G+C value in a DNA
+region, returns the identifier of the isochore whose coding potential
+Markov model is adapted to work under this range. Isochores are not supposed
+to be sorted and range is not verified anywhere so it is strongly recommended
+to be careful when parameter file is modified.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>float ComputeGC(packGC* GCInfo, long inigc, long endgc)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+G+C content (percentage): computing step. For every region, subsequence of
+the original sequence or fragment, the percent of G+C is quickly computed
+by using the accumulated sum technique: instead of scanning the sequence
+whenever is necessary to count the G+C percentage in a subsequence of the
+original input (i.e. exons), it is much more efficient to write down the frequency
+of a given nucleotide until every position, and then, the absolute frequency 
+for that nucleotide between 2 positions is the rest of both accumulated
+values (Linear time versus quadratic cost). Unknown nucleotides (N) are not
+taken into account because sequences sometimes might contain an important
+amount of them.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void CGScan(char* s, packGC* GCInfo, long l1, long l2)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+G+C content (percentage): pre-processing step. Scan the whole sequence, counting
+how many C/Gs or Ns are in. Then, resting the accumulated values stored
+in any two positions (i.e. start and end of a subsequence) divided by the
+rest of these values (i.e. length of the subsequence) is the G+C content
+of the corresponding subsequence of the original input, between those
+two positions.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>long OligoToInt(char* s, int ls)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Translation from a string into a numerical value according to the
+function f such that f(A) = 0, f(C) = 1, f(G) = 2, f(T) = 3, and f(N) = 4.
+It is used to index arrays using olinucleotides by translating them into
+integers.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void MarkovScan(char* sequence,
+                gparam* gp,
+                float* OligoDistIni[3], 
+                float* OligoDistTran[3],
+                long l1, long l2) 
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Score exons: pre-processing step. Exons are scored by using a Markov model:
+initial matrix and transition matrices. Score of a given exon is: score 
+assigned for the first pentanucleotide (initial value) plus score computed
+for the hexanucleotides content derived from codon bias (transition values).
+To compute the transtion value, the accumulated values of scores for every
+possible (3) subsequence into the original input are computed. Then, to score
+an exon, the rest between the accumulated values for its 2 ends or delimiting
+positions must be computed. In this way, scoring one exon is executed with
+a constant cost instead of scanning the whole exon (linear), for every exon
+(linear time versus quadratic).
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void HSPScan(packExternalInformation* external,
+             packHSP* hsp, 
+             int Strand, 
+             long l1, long l2)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+[Optional]. If homology information about the input sequence is provided,
+projection of HSPs overlapping current fragment of DNA is performed into
+an array of l2 - l1 +1 positions.
+</font>
+
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void HSPScan2(packExternalInformation* external,
+              packHSP* hsp, 
+              int Strand, 
+              long l1, long l2)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+[Optional]. If homology information about the input sequence is provided,
+the array containing HSP projection is preprocessed to save precomputed
+sums of every subset of positions in the current sequence fragment.
+</font>
+
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>float ScoreHSPexon(exonGFF* exon, 
+                   int Strand, 
+                   packExternalInformation* external, 
+                   long l1, long l2)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+[Optional]. If homology information about the input sequence is provided,
+exons supported (total or partial intersection) by homology regions increase their
+score proportionally. HSPs are similarity to protein regions (projections
+over the sequence of blast High-scoring Segment Pairs in which, the
+best score for every position is recorded). <font color="red">.
+</font>
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>long Score(exonGFF *Exons,
+           long nExons,
+           long l1,
+           long l2,
+           int Strand,
+           packExternalInformation* external,
+           packHSP* hsp,
+           gparam** isochores,
+           packGC* GCInfo)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Score exons: computing step. For every exon from the input, computing the
+coding potential score (Markov chain) by using a specific isochore
+according to its G+C content. Homology to protein score is computed from
+a provided list of HSPs. The final exon score result of a weighted
+combination (site, exon and homology factors) between coding potential 
+score and score from both signals, plus homology score. There are 
+cutoff points for the coding potential and final scores. It returns 
+the number of exons overcoming the filter.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void ScoreExons(char *Sequence, 
+                packExons* allExons, 
+                long l1,
+                long l2,
+                int Strand,
+                packExternalInformation* external,
+                packHSP* hsp,
+                gparam** isochores,
+                int nIsochores,
+                packGC* GCInfo)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Main exon scoring routine. control the data flow.
+</font>
+</div>
+</td>
+</tr></tbody></table>
+
+<br></p>
+
+[Back to top](#top)
+</details>
+<details close>
+<summary>Code</summary>
+
+```
+/*************************************************************************
+*                                                                        *
+*   Module: ScoreExons                                                   *
+*                                                                        *
+*   Score(exon) = reliability measure about coding potential regions     *
+*                                                                        *
+*   This file is part of the geneid 1.4 distribution                     *
+*                                                                        *
+*     Copyright (C) 2006 - Enrique BLANCO GARCIA                         *
+*                          Roderic GUIGO SERRA                           *
+*                          Tyler   ALIOTO                                *
+*                                                                        *
+*  This program is free software; you can redistribute it and/or modify  *
+*  it under the terms of the GNU General Public License as published by  *
+*  the Free Software Foundation; either version 2 of the License, or     *
+*  (at your option) any later version.                                   *
+*                                                                        *
+*  This program is distributed in the hope that it will be useful,       *
+*  but WITHOUT ANY WARRANTY; without even the implied warranty of        *
+*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
+*  GNU General Public License for more details.                          *
+*                                                                        *
+*  You should have received a copy of the GNU General Public License     *
+*  along with this program; if not, write to the Free Software           * 
+*  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.             *
+*************************************************************************/
+
+#include "geneid.h"
+
+extern float MRM;
+extern int UTR;
+extern int scanORF;
+extern float EW;
+extern float U12EW;
+extern int SRP;
+extern float NO_SCORE;
+extern int U12GTAG;
+extern int U12ATAC;
+extern float RSSMARKOVSCORE;
+extern int RSS;
+extern int BKGD_SUBTRACT_FLANK_LENGTH;
+
+/* Matrix to translate characters to numbers. borrowed from jwf */
+int TRANS[] = {
+  /* Control characters */    
+  4,4,4,4,4,4,4,4,
+  4,4,4,4,4,4,4,4,
+  4,4,4,4,4,4,4,4,
+  4,4,4,4,4,4,4,4,
+  /* Punctuation and digits */
+  4,4,4,4,4,4,4,4,
+  4,4,4,4,4,4,4,4,
+  4,4,4,4,4,4,4,4,
+  4,4,4,4,4,4,4,4,
+  /* Capitals */     /*  A=0; C=1; G=2; T=3; other = 4  */
+  4,0,4,1,4,4,4,2,   /* @,A-G: A,C and G found */
+  4,4,4,4,4,4,4,4,   /* H-O   */
+  4,4,4,4,3,3,4,4,   /* P-W: T and U found */
+  4,4,4,4,4,4,4,4,   /* X-Z,etc */
+  /* Lower case */
+  4,0,4,1,4,4,4,2,   /*  @,A-G  */
+  4,4,4,4,4,4,4,4,   /*   H-O   */
+  4,4,4,4,3,3,4,4,   /*   P-W   */
+  4,4,4,4,4,4,4,4    /* X-Z,etc */
+};
+
+/* Translation from string into integer: for oligonucleotides with this length */
+/* s: sequence; ls: length of sequence; cardinal: length of the alphabet */
+long OligoToInt(char* s, int ls, int cardinal)
+{ 
+  long index;
+  int weight;
+  short i;
+  
+  index = 0;
+  weight = 1;
+  
+  for ( i=ls-1; i>=0; --i )
+    {
+      index += weight*TRANS[(int)s[i]];
+      weight *= cardinal;
+    }
+  return(index);
+}
+
+
+/* Select the isochore trained to work with this G+C content */
+int SelectIsochore(float percent, gparam** isochores)
+{
+  int i;
+  int stop;
+
+  /* Translation from 0.xy to XY */
+  percent = PERCENT * percent;
+
+  /* Isochore key */
+  i = 0;
+
+  /* Value is between the current isochore range? */
+  stop = (percent >= isochores[i]->leftValue &&
+	      percent <= isochores[i]->rightValue);
+
+  while(!stop)
+    {
+      i++;
+
+      /* Value is between the current isochore range? */
+      stop = (percent >= isochores[i]->leftValue &&
+			  percent <= isochores[i]->rightValue);
+    }
+
+  return(i);
+}
+
+/* Compute the percentage of G+C nucleotides on a DNA sequence */
+float ComputeGC(packGC* GCInfo, long inigc, long endgc)
+{
+  float percentGC;
+
+  /* %GC = number of C|G divided by the number of "useful" nucleotides */
+  /* The idea is to skip the N's in the computing */
+  /* Accumulated sum technique: rest between both positions */
+  percentGC = ((float)(GCInfo->GC[endgc] - GCInfo->GC[inigc]))
+	/ ((float)(endgc-inigc+1 - (GCInfo->N[endgc] - GCInfo->N[inigc])));
+
+  return (percentGC);
+}
+
+/* Counting the frequency of C/Gs or Ns found until reaching very position */
+void GCScan(char* s, packGC* GCInfo, long l1, long l2)
+{
+  long i;
+
+  /* Initializing array values: setting first nucleotide */
+  switch(*(s+l1))
+	{
+	case 'C': 
+	  GCInfo->GC[0] = 1;
+	  GCInfo->N[0] = 0;
+	  break;
+	case 'G': 
+	  GCInfo->GC[0] = 1;
+	  GCInfo->N[0] = 0;
+	  break;
+	case 'A': 
+	  GCInfo->GC[0] = 0;
+	  GCInfo->N[0] = 0;
+	  break;
+	case 'T': 
+	  GCInfo->GC[0] = 0;
+	  GCInfo->N[0] = 0;
+	  break;
+	default: 
+	  GCInfo->GC[0] = 0;
+	  GCInfo->N[0] = 1;
+	  break;
+	}          
+
+  /* 2. Pre-processing the fragment to get the accumulated sum of values */
+  for (i = l1+1; i <= l2; i++)
+    {
+      switch(*(s+i))
+		{
+		case 'C': 
+		  /* Increasing GC counter, preserve N counter */
+		  GCInfo->GC[i-l1] = GCInfo->GC[i-l1-1] + 1;
+		  GCInfo->N[i-l1] = GCInfo->N[i-l1-1];
+		  break;
+		case 'G': 
+		  /* Increase GC counter, preserve N counter */
+		  GCInfo->GC[i-l1] = GCInfo->GC[i-l1-1] + 1;
+		  GCInfo->N[i-l1] = GCInfo->N[i-l1-1];
+		  break;
+		case 'A': 
+		  /* Preserve GC counter, preserve N counter */
+		  GCInfo->GC[i-l1] = GCInfo->GC[i-l1-1];
+		  GCInfo->N[i-l1] = GCInfo->N[i-l1-1];
+		  break;
+		case 'T': 
+		  /* Preserve GC counter, preserve N counter */
+		  GCInfo->GC[i-l1] = GCInfo->GC[i-l1-1];
+		  GCInfo->N[i-l1] = GCInfo->N[i-l1-1];
+		  break;
+		default: 
+		  /* Preserve GC counter, increase N counter */
+		  GCInfo->GC[i-l1] = GCInfo->GC[i-l1-1];
+		  GCInfo->N[i-l1] = GCInfo->N[i-l1-1] + 1;
+		  break;
+		}          
+	}
+}
+
+/* Compute the coding potential statistic for a sequence: pre-processing */
+/* There are Initial (penta) and Transition (hexa) score matrices: */
+/* Transition scores for every position are accumulated sums */
+void MarkovScan(char* sequence,
+                gparam* gp,
+                float* OligoDistIni[3], 
+                float* OligoDistTran[3],
+                long l1, long l2) 
+{
+  int OligoLength_1;
+  long i;
+  int intword;
+  short x,cp;
+  float previousScore;
+
+  /* Pentanucleotides score: initial values for Markov chains */
+  for (i=l1; (i<=l2 && *(sequence+i+gp->OligoLength - 1)) ; i++)
+    {
+      /* Indexing the initialMarkov with the oligonucleotide */
+      intword=OligoToInt(sequence+i,gp->OligoLength,4);
+
+      /* Assign the pentanucleotide score depending on the codon position */
+      if (intword>=gp->OligoDim)
+		for (x=0;x<3;x++)
+		  OligoDistIni[x][i-l1] = NULL_OLIGO_SCORE;
+      else 
+		for (x=0;x<3;x++) 
+		  OligoDistIni[x][i-l1] = gp->OligoLogsIni[x][intword];
+    }    
+  
+  /* Hexanucleotides score: transition values for Markov chains */
+  /* Accumulated sum is stored for every position and codon position */
+  OligoLength_1=gp->OligoLength+1;
+  
+  /* For every codon position computing the accumulated sum of scores */
+  for (x=0; x<FRAMES; x++)
+    {
+      previousScore = 0.0;
+      /* Codon position and frame are different properties of exons */
+      cp = (3-x) % 3;
+      
+      /* Screening the whole sequence to accumulate the sum in every base */
+      for (i=l1; (i<=l2 && *(sequence+i+OligoLength_1 - 1)) ; i++)
+		{
+		  /* Indexing the array with the oligonucleotide identifier */
+		  intword=OligoToInt(sequence+i,OligoLength_1,4);
+
+		  if (intword>=gp->OligoDim_1)
+			OligoDistTran[x][i-l1]= previousScore + NULL_OLIGO_SCORE;
+		  else
+			{
+			  /* Accumulating step */
+			  OligoDistTran[x][i-l1]=
+				previousScore + gp->OligoLogsTran[cp][intword];
+			}
+		  previousScore = OligoDistTran[x][i-l1];
+
+		  /* Shifting one nucleotide: increase codon position */
+		  cp = (cp + 1) % 3;
+		}
+    }
+}
+
+
+/* Homology to protein score: using homology information (blast HSPs) */
+float ScoreHSPexon(exonGFF* exon, 
+				   int Strand, 
+				   packExternalInformation* external, 
+				   long l1, long l2)
+{
+  int index;
+  short trueFrame;
+  long iniExon, endExon;
+  float Score = 0.0;
+  float sum_left = 0.0;
+  float sum_right = 0.0;
+  long left;
+  long right;
+  long len_left = 0;
+  long len_right = 0;
+  long flank = BKGD_SUBTRACT_FLANK_LENGTH;
+  /* char mess[MAXSTRING]; */
+
+  
+  iniExon = exon->Acceptor->Position - l1 + COFFSET;
+  endExon = exon->Donor->Position - l1 + COFFSET ;
+
+  if (Strand == FORWARD)
+    index = 0; 
+  else
+    index = FRAMES;
+  
+  /* Frame blast definition: according to the sequence start */
+  trueFrame = (exon->Acceptor->Position + COFFSET + exon->Frame) % 3;
+  trueFrame += index;
+  
+  /* Access the sr array to obtain the homology score for current score */
+  Score = external->sr[trueFrame][(endExon>0)?endExon-1:endExon] - 
+    external->sr[trueFrame][(iniExon>0)?iniExon-1:iniExon];
+  /* if (Score > 2000){ */
+  /*   sprintf(mess,"iniExonRel: %ld endExonRel: %ld   iniExon: %ld  endExon: %ld  Score: %f  ValEnd: %f  ValIni: %f",iniExon,endExon,exon->Acceptor->Position,exon->Donor->Position,Score,external->sr[trueFrame][endExon],external->sr[trueFrame][(iniExon>0)?iniExon-1:iniExon]); */
+  /*   	  printMess(mess); */
+  /* } */
+  if (UTR && flank > 0){
+    left = MAX(0,(iniExon - flank));
+    right = MIN((l2-l1),endExon + flank);
+
+    if ((iniExon > 0)
+	&&strcmp(exon->Type,sSINGLE)
+	&&((Strand == FORWARD)?(strcmp(exon->Type,sFIRST)&&strcmp(exon->Type,sUTR3INTERNALHALF)&&strcmp(exon->Type,sUTRTERMINALHALF)):(strcmp(exon->Type,sTERMINAL)&&strcmp(exon->Type,sUTR5INTERNALHALF)&&strcmp(exon->Type,sUTRFIRSTHALF)))
+	){
+      len_left = (iniExon - left);
+      sum_left = external->sr[trueFrame][iniExon] - 
+	external->sr[trueFrame][left];
+
+    }
+    if (endExon < (l2-l1 + COFFSET)
+	&&strcmp(exon->Type,sSINGLE)
+	&&((Strand == REVERSE)?(strcmp(exon->Type,sFIRST)&&strcmp(exon->Type,sUTR3INTERNALHALF)&&strcmp(exon->Type,sUTRTERMINALHALF)):(strcmp(exon->Type,sTERMINAL)&&strcmp(exon->Type,sUTR5INTERNALHALF)&&strcmp(exon->Type,sUTRFIRSTHALF)))
+	){
+      len_right = (right - endExon);
+      sum_right = external->sr[trueFrame][right] - 
+	external->sr[trueFrame][endExon];
+    }
+  
+    Score = Score - 1.0*((float)(sum_left + sum_right)/((float)(len_left + len_right)/(float)(endExon-iniExon+1)));
+    /*   sprintf(mess,"iniExon: %ld   endExon: %ld   sum_left + sum_right: %f   len_left + len_right: %ld   endExon-iniExon+1: %ld  BkgScore: %f   Score: %f",exon->Acceptor->Position,exon->Donor->Position,(sum_left + sum_right),(len_left + len_right),(endExon-iniExon+1),((float)(sum_left + sum_right)/((float)(len_left + len_right)/(float)(endExon-iniExon+1))),Score); */
+    /* 	  printMess(mess); */
+  }
+  return(Score);
+}
+/* Homology to protein score: using homology information (blast HSPs) */
+float GetReadCount(exonGFF* exon, 
+				   int Strand, 
+				   packExternalInformation* external, 
+				   long l1, long l2)
+{
+  int index;
+  short trueFrame;
+  long iniExon, endExon;
+  float Score;
+/*   float kb = 1000.000; */
+  iniExon = exon->Acceptor->Position - l1 + COFFSET;
+  endExon = exon->Donor->Position - l1 + COFFSET ;
+
+  if (Strand == FORWARD)
+    index = 0; 
+  else
+    index = FRAMES;
+  
+  /* Frame blast definition: according to the sequence start */
+  trueFrame = (exon->Acceptor->Position + COFFSET + exon->Frame) % 3;
+  trueFrame += index;
+  
+  /* Access the sr array to obtain the homology score for current score */
+  if ((endExon-iniExon + 1)>0){
+      Score = (external->readcount[trueFrame][(endExon>0)?endExon-1:endExon] - 
+	    external->readcount[trueFrame][(iniExon>0)?iniExon-1:iniExon]);
+    }else{
+      Score = 0.0;
+    }
+  return(Score);
+}
+/* Computing the score of a list of exons from (Sites, Markov, homology) */
+long Score(exonGFF *Exons,
+           long nExons,
+           long l1,
+           long l2,
+           int Strand,
+	   packExternalInformation* external,
+           packHSP* hsp,
+           gparam** isochores,
+           packGC* GCInfo)
+{
+  long iniExon, endExon, i, j;
+  int exonLen;
+  long inigc, endgc;
+  short frame;
+  short codonPosition;
+  long n;
+  float scoreMarkov;
+  float scoreHSP;
+  float exonR;
+  float scoreTotal;
+  int OligoLength_1;
+  float ExonWeight;
+  float percentGC;
+  int currentIsochore;
+  paramexons* p;
+  int OligoLength;
+  gparam* gp;
+  int rss = 0;
+/*   char mess[MAXSTRING]; */
+/*   float million = 1000000; */
+/*   int u12correction; */
+/*   u12correction = 0; */
+  /* Number of survivor exons after scoring and filtering */
+  n=0;
+  /* For every exon computing scores: protein coding and homology info */
+  for (i=0;i<nExons;i++) 
+    {
+      /* Measure G+C around the exon to select the best isochore */
+      /* NOTE: Stop is not contained in Terminals, Singles and ORFs */
+      iniExon=(Exons+i)->Acceptor->Position - l1;
+      endExon=(Exons+i)->Donor->Position - l1;
+      exonLen=endExon-iniExon+1;
+      rss = 0;
+      /* 0. Get G+C content of the region around the exon (local) */
+      /* selecting the proper isochore to score the exon */
+      if (iniExon <= ISOCONTEXT)
+		inigc=0;
+      else
+		inigc=iniExon-ISOCONTEXT;
+
+      if (endExon+ISOCONTEXT >= l2-l1)
+		endgc=l2-l1;
+      else
+		endgc=endExon+ISOCONTEXT;
+
+      percentGC = ComputeGC(GCInfo,inigc,endgc); 
+     
+      currentIsochore = SelectIsochore(percentGC, isochores);
+      gp = isochores[currentIsochore];
+
+      OligoLength = gp->OligoLength;
+      OligoLength_1 = OligoLength+1;
+
+	  /* Default selection of params: UTR exons */
+	  p = gp->utr;
+
+      /* Selecting parameters according to exon type */
+      if (!(strcmp((Exons+i)->Type,sFIRST)))
+		p = gp->Initial;
+   
+      if (!(strcmp((Exons+i)->Type,sINTERNAL)))
+		p = gp->Internal;
+
+      if (!(strcmp((Exons+i)->Type,sZEROLENGTH)))
+		p = gp->Internal;
+
+      if (!(strcmp((Exons+i)->Type,sTERMINAL)))
+		p = gp->Terminal;
+
+      if (!(strcmp((Exons+i)->Type,sSINGLE)))
+		p = gp->Single;
+      
+      if (!(strcmp((Exons+i)->Type,sORF)))
+		p = gp->Single;
+
+/*       if (!(strcmp((Exons+i)->Type,sUTRFIRST))) */
+/* 		p = gp->utr; */
+      
+      /* 1. Coding potential score: initial plus accumulated sums */
+      /* Checkpoint for exons shorter than a minimum value */
+      if ((exonLen < MINEXONLENGTH)
+	  || (strcmp((Exons+i)->Type,sFIRST)&&strcmp((Exons+i)->Type,sINTERNAL)&&strcmp((Exons+i)->Type,sTERMINAL)&&strcmp((Exons+i)->Type,sSINGLE)&&strcmp((Exons+i)->Type,sORF))
+
+	  ){
+	scoreMarkov = MINSCORELENGTH;
+	if (exonLen == 0){scoreMarkov = RSSMARKOVSCORE;}
+      }
+      else
+	{
+	  scoreMarkov = 0.0;
+	  frame = (Exons+i)->Frame;
+         
+	  /* Translate frame to position into codon */
+	  codonPosition = (3 - frame) % 3;
+   
+	  /* Assign initial probability: pentanucleotide */
+	  scoreMarkov += gp->OligoDistIni[codonPosition][iniExon];
+         
+	  /* Which one of the three combinations? */
+	  j = (iniExon + (3-codonPosition)) % 3;
+   
+	  /* Accumulating transition probabilities: hexanucleotides */    
+	  scoreMarkov +=
+	    gp->OligoDistTran[j][(endExon>OligoLength_1)?endExon-OligoLength_1+1 : endExon]
+	    - gp->OligoDistTran[j][(iniExon)? iniExon - 1 : 0];
+	}
+
+      /* First cutoff: coding potential score */
+      if (scoreMarkov >= p->OligoCutoff) 
+	{
+		  
+	  /* 2. Homology to protein score */
+	  scoreHSP = 0.0;
+	  exonR = 0.0;
+	  if (SRP)
+            scoreHSP = ScoreHSPexon((Exons+i),Strand,external,l1,l2);
+	  if (UTR){
+	    exonR = GetReadCount((Exons+i),Strand,external,l1,l2);
+/*             scoreHSP = scoreHSP - log(NTMAPPED/1000000); */
+/* 	    sprintf(mess,"rpkm: %f len:%d type:%s",exonRPKM,exonLen,(Exons+i)->Type); */
+/* 	    printMess(mess); */
+	    /* scoreHSP = scoreHSP *(RREADS/MRM); */
+
+	    
+	  }
+	  /* 3. Total (combined) score */
+	  /* Don't want to count shared signals twice - in the case of half exons */
+	  if (((Strand == FORWARD)&&(!strcmp((Exons+i)->Type,sUTRFIRSTHALF)||!strcmp((Exons+i)->Type,sUTR5INTERNALHALF)))
+	      ||
+	      ((Strand == REVERSE)&&(!strcmp((Exons+i)->Type,sUTRTERMINALHALF)||!strcmp((Exons+i)->Type,sUTR3INTERNALHALF))))
+	    {
+	      scoreTotal = 
+		(p->siteFactor * ((Exons+i)->Acceptor->Score))
+		+ (p->exonFactor * scoreMarkov) 
+		+ (p->HSPFactor * scoreHSP);
+	    }else{
+	    if(((Strand == REVERSE)&&(!strcmp((Exons+i)->Type,sUTRFIRSTHALF)||!strcmp((Exons+i)->Type,sUTR5INTERNALHALF)))
+	       ||
+	       ((Strand == FORWARD)&&(!strcmp((Exons+i)->Type,sUTRTERMINALHALF)||!strcmp((Exons+i)->Type,sUTR3INTERNALHALF))))
+	      {
+		scoreTotal = 
+		  (p->siteFactor * ((Exons+i)->Donor->Score))
+		  + (p->exonFactor * scoreMarkov) 
+		  + (p->HSPFactor * scoreHSP);
+	      }else{
+	      scoreTotal = 
+		(p->siteFactor * ((Exons+i)->Acceptor->Score + (Exons+i)->Donor->Score))
+		+ (p->exonFactor * scoreMarkov) 
+		+ (p->HSPFactor * scoreHSP); 
+	    }
+	  }
+	  /* Second cutoff- final score */
+	  if (scoreTotal >= p->ExonCutoff) 
+	    {
+	      Exons[n]=Exons[i];
+
+	      /* -E: increase/decrease current ExonWeight parameter */
+	      if (EW == NOVALUE)
+		ExonWeight = p->ExonWeight;
+	      else
+		ExonWeight = p->ExonWeight + EW;
+
+/* 	      ExonWeight = p->ExonWeight; */
+/* 	      if (EW != NOVALUE){ */
+/* 		ExonWeight = ExonWeight + EW; */
+/* 	      } */
+	      if ((U12EW != NOVALUE)&&(((Exons+i)->Acceptor->class != U2) && ((Exons+i)->Donor->class != U2))){	    
+		ExonWeight = ExonWeight + U12EW;			       
+	      }
+	      (Exons+n)->Score = scoreTotal + ExonWeight;
+	      (Exons+n)->PartialScore = scoreMarkov;
+	      (Exons+n)->HSPScore = scoreHSP;
+	      (Exons+n)->R = exonR;
+/* 	      sprintf(mess,"rpkm: %f",(Exons+n)->R); */
+/* 	      printMess(mess); */
+	      n++;
+	    }
+	}
+    }
+  return(n);
+}
+
+/* Management function to score and filter exons */
+void ScoreExons(char *Sequence, 
+                packExons* allExons, 
+                long l1,
+                long l2,
+                int Strand,
+		packExternalInformation* external,
+                packHSP* hsp,
+                gparam** isochores,
+                int nIsochores,
+                packGC* GCInfo)
+{
+  long i;
+  char mess[MAXSTRING];
+
+  /* Fill in the temporary Markov arrays (pre-processing) */
+  for(i=0; i<nIsochores; i++)
+    {
+      /* Filling OligoDistIni and OligoDistTran */
+      printMess("Preprocessing coding potential scores");
+      MarkovScan(Sequence, isochores[i], 
+				 isochores[i]->OligoDistIni, 
+				 isochores[i]->OligoDistTran, 
+				 l1, l2);
+    }
+
+  /* Fill in the temporary HSP arrays (pre-processing) */
+  /* GENIS hack */
+/*   if (SRP) */
+/* 	{ */
+/* 	  if (UTR){ */
+/* 	    printMess("Preprocessing read information: step 1"); */
+/* 	    ReadScan(external,hsp,Strand,l1,l2); */
+/* 	  }else{ */
+/* 	    printMess("Preprocessing homology information: step 1"); */
+/* 	    HSPScan(external,hsp,Strand,l1,l2); */
+/* 	  } */
+
+/* 	  printMess("Preprocessing homology information: step 2"); */
+/* 	  HSPScan2(external,hsp,Strand,l1,l2); */
+/* 	} */
+  
+  /* 2. Ready for Score and Filter Exons? */
+  printMess("Scoring and filtering exons");
+  
+  allExons->nInitialExons = Score(allExons->InitialExons,
+								  allExons->nInitialExons,
+								  l1, l2, Strand, 
+								  external, hsp, 
+								  isochores, GCInfo);
+  sprintf(mess,"Initial Exons \t\t%8ld", allExons->nInitialExons);
+  printRes(mess); 
+
+  allExons->nInternalExons=Score(allExons->InternalExons,
+								 allExons->nInternalExons, 
+								 l1, l2, Strand, 
+								 external, hsp, 
+								 isochores, GCInfo);
+  sprintf(mess,"Internal Exons \t\t%8ld", allExons->nInternalExons);
+  printRes(mess); 
+  if (RSS){
+    allExons->nZeroLengthExons=Score(allExons->ZeroLengthExons,
+				     allExons->nZeroLengthExons, 
+				     l1, l2, Strand, 
+				     external, hsp, 
+				     isochores, GCInfo);
+    sprintf(mess,"Zero-length Exons \t\t%8ld", allExons->nZeroLengthExons);
+    printRes(mess); 
+  }
+  allExons->nTerminalExons=Score(allExons->TerminalExons,
+								 allExons->nTerminalExons,
+								 l1, l2, Strand, 
+								 external, hsp, 
+								 isochores, GCInfo);
+  sprintf(mess,"Terminal Exons \t\t%8ld", allExons->nTerminalExons);
+  printRes(mess);  
+    
+  allExons->nSingles=Score(allExons->Singles,
+						   allExons->nSingles,
+						   l1, l2, Strand, 
+						   external, hsp, 
+						   isochores, GCInfo);
+  sprintf(mess,"Singles \t\t%8ld", allExons->nSingles);
+  printRes(mess);
+
+  if (scanORF)
+    {
+      allExons->nORFs=Score(allExons->ORFs,
+							allExons->nORFs,
+							l1, l2, Strand, 
+							external, hsp, 
+							isochores, GCInfo);
+      sprintf(mess,"ORFs \t\t\t%8ld", allExons->nORFs);
+      printRes(mess);
+    }
+  if (UTR)
+    {
+      allExons->nUtrInitialExons=Score(allExons->UtrInitialExons,
+							allExons->nUtrInitialExons,
+							l1, l2, Strand, 
+							external, hsp, 
+							isochores, GCInfo);
+      sprintf(mess,"UTR Initial Exons \t%8ld", allExons->nUtrInitialExons);
+      printRes(mess);
+
+      allExons->nUtrInitialHalfExons=Score(allExons->UtrInitialHalfExons,
+							allExons->nUtrInitialHalfExons,
+							l1, l2, Strand, 
+							external, hsp, 
+							isochores, GCInfo);
+      sprintf(mess,"UTR Initial Half Exons \t%8ld", allExons->nUtrInitialHalfExons);
+      printRes(mess);
+
+      allExons->nUtrInternalExons=Score(allExons->UtrInternalExons,
+							allExons->nUtrInternalExons,
+							l1, l2, Strand, 
+							external, hsp, 
+							isochores, GCInfo);
+      sprintf(mess,"UTR Internal Exons \t%8ld", allExons->nUtrInternalExons);
+      printRes(mess);
+
+      allExons->nUtr5InternalHalfExons=Score(allExons->Utr5InternalHalfExons,
+							allExons->nUtr5InternalHalfExons,
+							l1, l2, Strand, 
+							external, hsp, 
+							isochores, GCInfo);
+      sprintf(mess,"UTR 5' Int. Half Exons \t%8ld", allExons->nUtr5InternalHalfExons);
+      printRes(mess);
+
+      allExons->nUtr3InternalHalfExons=Score(allExons->Utr3InternalHalfExons,
+							allExons->nUtr3InternalHalfExons,
+							l1, l2, Strand, 
+							external, hsp, 
+							isochores, GCInfo);
+      sprintf(mess,"UTR 3' Int. Half Exons \t%8ld", allExons->nUtr3InternalHalfExons);
+      printRes(mess);
+
+      allExons->nUtrTerminalHalfExons=Score(allExons->UtrTerminalHalfExons,
+							allExons->nUtrTerminalHalfExons,
+							l1, l2, Strand, 
+							external, hsp, 
+							isochores, GCInfo);
+      sprintf(mess,"UTR Term. Half Exons \t%8ld", allExons->nUtrTerminalHalfExons);
+      printRes(mess);
+
+      allExons->nUtrTerminalExons=Score(allExons->UtrTerminalExons,
+							allExons->nUtrTerminalExons,
+							l1, l2, Strand, 
+							external, hsp, 
+							isochores, GCInfo);
+      sprintf(mess,"UTR Terminal Exons \t%8ld", allExons->nUtrTerminalExons);
+      printRes(mess);
+    }
+      
+    
+}
+```
+
+<br></p>
+[Back to top](#top)
+</details>
+
+[Back to top](#top)
+
+</details>
+
+---
+
+<details close>
+<summary>SearchEvidenceExons.c</summary>
+<br>
+<details close>
+<summary>Description</summary>
+<p>
+<table width="700" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+Management of how many annotations are going to be included in the
+current split together with ab initio predictions, depending on their
+positions (range l1,l2).
+</font>
+</div>
+</td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void SearchEvidenceExons(packExternalInformation* p, 
+                         packEvidence* evidence,
+                         long l2)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Extracting the block (list) of annotations useful to 
+integrate in the current fragment with the ab initio predictions. 
+This block is defined by the counters i1vExons and i2vExons.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void SwitchCounters(packExternalInformation* p)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+Prepare to process the next block of annotations from i2vExons up to forward
+in the following fragment of sequence.
+</font>
+</div>
+</td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void resetEvidenceCounters(packExternalInformation* p)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+First block of annotations to be processed.
+</font>
+</div>
+</td>
+</tr></tbody></table>
+
+<br></p>
+
+[Back to top](#top)
+</details>
+<details close>
+<summary>Code</summary>
+
+```
+/*************************************************************************
+*                                                                        *
+*   Module: SearchEvidenceExons                                          *
+*                                                                        *
+*   Extracting evidence exons between (l1, l2) for the current split     *
+*                                                                        *
+*   This file is part of the geneid 1.4 distribution                     *
+*                                                                        *
+*     Copyright (C) 2006 - Enrique BLANCO GARCIA                         *
+*                          Roderic GUIGO SERRA                           *
+*                          Tyler   ALIOTO                                * 
+*                                                                        *
+*  This program is free software; you can redistribute it and/or modify  *
+*  it under the terms of the GNU General Public License as published by  *
+*  the Free Software Foundation; either version 2 of the License, or     *
+*  (at your option) any later version.                                   *
+*                                                                        *
+*  This program is distributed in the hope that it will be useful,       *
+*  but WITHOUT ANY WARRANTY; without even the implied warranty of        *
+*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
+*  GNU General Public License for more details.                          *
+*                                                                        *
+*  You should have received a copy of the GNU General Public License     *
+*  along with this program; if not, write to the Free Software           * 
+*  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.             *
+*************************************************************************/
+
+/*  $Id: SearchEvidenceExons.c,v 1.10 2011-01-13 11:06:16 talioto Exp $  */
+
+#include "geneid.h"
+
+/* Looking for annotations to include with current ab initio predictions */
+void SearchEvidenceExons(packExternalInformation* p, 
+						 packEvidence* evidence,
+						 long l2)
+{
+  long i;
+  
+  /* Evidences with acceptor higher than l2 will be ignored */
+  i = p->i1vExons;
+  while ((i < evidence->nvExons) && ((evidence->vExons+i)->Acceptor->Position + (evidence->vExons+i)->offset1) <= l2)
+    i++;
+  
+  p->i2vExons = i;
+  
+  p->ivExons = p->i2vExons - p->i1vExons;
+}
+
+/* Processing next block of annotations */
+void SwitchCounters(packExternalInformation* p)
+{
+  p->i1vExons = p->i2vExons;
+}
+
+/* Reset counters in packEvidence for the next input sequence */
+void resetEvidenceCounters(packExternalInformation* p)
+{
+  p->i1vExons = 0;
+  p->i2vExons = 0;
+}
+```
+
+<br></p>
+[Back to top](#top)
+</details>
+
+[Back to top](#top)
+
+</details>
+
+---
+
+<details close>
+<summary>Setratios.c</summary>
+<br>
+<details close>
+<summary>Description</summary>
+<p>
+<table width="700" cellpadding="10" border="0">
+<tbody><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+</tr><tr>
+<td>
+<div class="bulk"><font size="2" face="arial black">
+Estimate the amount of predicted signals and exons in a subsequence of length
+<i>min</i>(L,LENGTHSi), from the defined values (RSITES, REXONS) in the include file.
+Whether L is longer than LENGTHSi or not, space to backup some inter-fragments
+information would be required as well because the sequence will be divided
+and processed into (L / LENGTHSi) splits.
+</font>
+</div>
+</td>
+</tr><tr>
+<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+</tr><tr>
+<td><font size="4" face="courier" color="red">
+<pre>void SetRatios(long* NUMSITES,
+               long* NUMEXONS,
+               long* MAXBACKUPSITES,
+               long* MAXBACKUPEXONS,
+               long L)
+</pre>
+</font>
+</td>
+</tr><tr>
+<td bgcolor="skyblue">
+<div class="bulk"><font size="2" face="arial black">
+From the defined values (geneid.h) RSITES, REXONS, RBSITES, RBEXONS, 
+and length of the input sequence, an estimation for the amount of
+signals and exons of (every type) is computed, in order to ask for
+enough memory to allocate them, producing the values NUMSITES, NUMEXONS,
+MAXBACKUPSITES, MAXBACKUPEXONS.
+<font color="red">(Note: NUMEXONS will be modified
+before asking the memory, by using the ratios RSINGL, RFIRST, RINTER, RTERMI and
+RORF according to the type of exon because some types are more likely to find
+than others)
+</font>
+</font>
+</div>
+</td>
+</tr></tbody></table>
+
+<br></p>
+
+[Back to top](#top)
+
+</details>
+<details close>
+<summary>Code</summary>
+
+```
 
 ```
 
