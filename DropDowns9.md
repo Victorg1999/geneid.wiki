@@ -275,8 +275,10 @@ the information and stops geneid running.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void beggar(long L)
-</pre>
+
+```javascript
+void beggar(long L)
+```
 </font>
 </td>
 </tr><tr>
@@ -310,12 +312,14 @@ the information and stops geneid running.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>float ComputeExtraProfile(char* s,
+
+```javascript
+float ComputeExtraProfile(char* s,
                           long positionAcc,
                           long limitRight,
                           profile* p)
 
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -330,14 +334,16 @@ or PPTract juest before the AG signal.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>long  BuildAcceptors(char* s,
+
+```javascript
+long  BuildAcceptors(char* s,
                      profile* p,
                      profile* ppt,
                      profile* bp,
                      site* st,
                      long l1,
                      long l2)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -374,13 +380,15 @@ any stop codon in frame with the translation start.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>long BuildInitialExons(site *Start, long nStarts, 
+
+```javascript
+long BuildInitialExons(site *Start, long nStarts, 
                        site *Donor, long nDonors,
                        site *Stop, long nStops,
                        int MaxDonors,
                        char* Sequence,
                        exonGFF *Exon) 
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -428,13 +436,15 @@ Two exons (E,F) are allowed to be assembled (E-F) only if remainder(E)
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>long BuildInternalExons(site *Acceptor, long nAcceptors, 
+
+```javascript
+long BuildInternalExons(site *Acceptor, long nAcceptors, 
                         site *Donor, long nDonors,
                         site *Stop, long nStops,
                         int MaxDonors,
                         char* Sequence,
                         exonGFF* Exon)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -477,11 +487,13 @@ in frame.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>long BuildORFs(site *Start, long nStarts, 
+
+```javascript
+long BuildORFs(site *Start, long nStarts, 
                site *Stop, long nStops,
                long cutPoint,
                exonGFF *Exon) 
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -521,11 +533,13 @@ in one start codon (ATG) and finishing in a stop codon in frame
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>long BuildSingles(site *Start, long nStarts, 
+
+```javascript
+long BuildSingles(site *Start, long nStarts, 
                   site *Stop, long nStops,
                   long cutPoint,
                   exonGFF *Exon) 
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -572,7 +586,9 @@ re-arrangements are very similar and preserves quite well the original order.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void BuildSort(dict* D,
+
+```javascript
+void BuildSort(dict* D,
                int nc[],
                int ne[],
                int UC[][MAXENTRY],
@@ -582,7 +598,7 @@ re-arrangements are very similar and preserves quite well the original order.
                exonGFF* **d,
                exonGFF* E,
                long nexons)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -623,12 +639,14 @@ in one acceptor site (AG) and finishing in a stop codon in frame
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>long BuildTerminalExons (site *Acceptor, long nAcceptors, 
+
+```javascript
+long BuildTerminalExons (site *Acceptor, long nAcceptors, 
                          site *Stop, long nStops,
                          long LengthSequence,
                          exonGFF* Exon,
                          long cutPoint)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -668,12 +686,14 @@ in one acceptor site (AG) and finishing in a stop codon in frame
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>long BuildTerminalExons (site *Acceptor, long nAcceptors, 
+
+```javascript
+long BuildTerminalExons (site *Acceptor, long nAcceptors, 
                          site *Stop, long nStops,
                          long LengthSequence,
                          exonGFF* Exon,
                          long cutPoint)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -714,8 +734,10 @@ requirement is evaluated.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void ComputeStopInfo(exonGFF* e, char* s)
-</pre>
+
+```javascript
+void ComputeStopInfo(exonGFF* e, char* s)
+```
 </font>
 </td>
 </tr><tr>
@@ -753,8 +775,10 @@ Terminal exons, Single Genes and ORFs.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void CorrectExon(exonGFF* e) 
-</pre>
+
+```javascript
+void CorrectExon(exonGFF* e) 
+```
 </font>
 </td>
 </tr><tr>
@@ -767,8 +791,10 @@ arrays. Include stop codon in Terminal exons and Single genes.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void CorrectORF(exonGFF* e) 
-</pre>
+
+```javascript
+void CorrectORF(exonGFF* e) 
+```
 </font>
 </td>
 </tr><tr>
@@ -805,8 +831,10 @@ is enough room for MAXENTRY different features.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void resetDict(dict* d)
-</pre>
+
+```javascript
+void resetDict(dict* d)
+```
 </font>
 </td>
 </tr><tr>
@@ -819,8 +847,10 @@ table of sinonimous.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>int f(char s[])
-</pre>
+
+```javascript
+int f(char s[])
+```
 </font>
 </td>
 </tr><tr>
@@ -833,8 +863,10 @@ of the hash table to get an integer between 0..MAXENTRY-1.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>int setkeyDict(dict* d, char s[])
-</pre>
+
+```javascript
+int setkeyDict(dict* d, char s[])
+```
 </font>
 </td>
 </tr><tr>
@@ -847,8 +879,10 @@ Management of computing hash function and colissions.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>int getkeyDict(dict* d, char s[])
-</pre>
+
+```javascript
+int getkeyDict(dict* d, char s[])
+```
 </font>
 </td>
 </tr><tr>
@@ -862,8 +896,10 @@ is returned if the word is not found, but the key is returned if it exists.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void showDict(dict* d)
-</pre>
+
+```javascript
+void showDict(dict* d)
+```
 </font>
 </td>
 </tr><tr>
@@ -875,8 +911,10 @@ Display the nodes (string,key) stored into the dictionary.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void freeNodes(pnode node)
-</pre>
+
+```javascript
+void freeNodes(pnode node)
+```
 </font>
 </td>
 </tr><tr>
@@ -888,8 +926,10 @@ Set free a list of sinonimous (colissions).
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void freeDict(dict* d)
-</pre>
+
+```javascript
+void freeDict(dict* d)
+```
 </font>
 </td>
 </tr><tr>
@@ -901,8 +941,10 @@ Set recursively free the dictionary hash table of sinonimous.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void setAADict(dict* d, char s[], char aA)
-</pre>
+
+```javascript
+void setAADict(dict* d, char s[], char aA)
+```
 </font>
 </td>
 </tr><tr>
@@ -914,8 +956,10 @@ Store the Genetic Code (1 codon : 1 amino acid) in a dictionary.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>char getAADict(dict* d, char s[])
-</pre>
+
+```javascript
+char getAADict(dict* d, char s[])
+```
 </font>
 </td>
 </tr><tr>
@@ -955,8 +999,10 @@ positions, exon type or strand are used to bind unique keys to these exons.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void resetDumpHash(dumpHash* h)
-</pre>
+
+```javascript
+void resetDumpHash(dumpHash* h)
+```
 </font>
 </td>
 </tr><tr>
@@ -968,8 +1014,10 @@ Initialize the hash table and set the counter of exons copied.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>long fDump(exonGFF* E)
-</pre>
+
+```javascript
+long fDump(exonGFF* E)
+```
 </font>
 </td>
 </tr><tr>
@@ -981,8 +1029,11 @@ Hash function: integer computed from exon features.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void setExonDumpHash(exonGFF* E, dumpHash* h)
-</pre>
+
+```javascript
+void setExonDumpHash(exonGFF* E, dumpHash* h)
+```
+
 </font>
 </td>
 </tr><tr>
@@ -994,8 +1045,10 @@ Insert the input exon into the dumpster hash table after have been copied.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>exonGFF* getExonDumpHash(exonGFF* E, dumpHash* h)
-</pre>
+
+```javascript
+exonGFF* getExonDumpHash(exonGFF* E, dumpHash* h)
+```
 </font>
 </td>
 </tr><tr>
@@ -1008,8 +1061,10 @@ If it has already been copied before, the address of the copy is returned.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void freeDumpNodes(dumpNode* node)
-</pre>
+
+```javascript
+void freeDumpNodes(dumpNode* node)
+```
 </font>
 </td>
 </tr><tr>
@@ -1021,8 +1076,10 @@ Free recursively a list of sinonimous nodes.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void cleanDumpHash(dumpHash *h)
-</pre>
+
+```javascript
+void cleanDumpHash(dumpHash *h)
+```
 </font>
 </td>
 </tr><tr>
@@ -1057,8 +1114,10 @@ the original sequence.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>int complement(int c)
-</pre>
+
+```javascript
+int complement(int c)
+```
 </font>
 </td>
 </tr><tr>
@@ -1070,8 +1129,10 @@ Return the complementary nucleotide to c.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>long FetchSequence(char *s, char* r)
-</pre>
+
+```javascript
+long FetchSequence(char *s, char* r)
+```
 </font>
 </td>
 </tr><tr>
@@ -1085,9 +1146,11 @@ both sequences. Output sequence has been previously allocated.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void ReverseSubSequence(long p1, long p2,
+
+```javascript
+void ReverseSubSequence(long p1, long p2,
                         char* s, char* r)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -1139,11 +1202,13 @@ gene model.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void genamic(exonGFF* E,
+
+```javascript
+void genamic(exonGFF* E,
              long nExons,
              packGenes* pg,
              gparam* gp)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -1191,8 +1256,10 @@ Main program: management and control of geneid data flow.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void main (int argc, char *argv[])
-</pre>
+
+```javascript
+void main (int argc, char *argv[])
+```
 </font>
 </td>
 </tr><tr>
@@ -1258,12 +1325,14 @@ A from (ATG) for starts, X from XGT for donors and X from AGX for acceptors.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>long  GetSitesWithProfile(char* s,
+
+```javascript
+long  GetSitesWithProfile(char* s,
                           profile* p,
                           site* st, 
                           long l1, 
                           long l2) 
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -1312,12 +1381,14 @@ TGA|TAG|TAA.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>long GetStopCodons(char* s,
+
+```javascript
+long GetStopCodons(char* s,
                    profile* p,
                    site* sc, 
                    long l1, 
                    long l2) 
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -1367,7 +1438,9 @@ content on that split.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void manager(char *Sequence,
+
+```javascript
+void manager(char *Sequence,
              long LengthSequence,
              packSites* allSites,
              packExons* allExons,
@@ -1379,7 +1452,7 @@ content on that split.
              gparam** isochores,
              int nIsochores,
              packGC* GCInfo)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -1436,8 +1509,10 @@ results, information about processing (if verbose), and errors.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void printMess(char* s)
-</pre>
+
+```javascript
+void printMess(char* s)
+```
 </font>
 </td>
 </tr><tr>
@@ -1449,8 +1524,10 @@ Display information about geneid running (if verbose).
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void printRes(char* s)
-</pre>
+
+```javascript
+void printRes(char* s)
+```
 </font>
 </td>
 </tr><tr>
@@ -1462,8 +1539,10 @@ Display information about geneid results and statistics (if verbose).
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void printError(char* s)
-</pre>
+
+```javascript
+void printError(char* s)
+```
 </font>
 </td>
 </tr><tr>
@@ -1475,8 +1554,10 @@ Display errors happened during geneid running (aborted).
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void printReadingInfo(char* s)
-</pre>
+
+```javascript
+void printReadingInfo(char* s)
+```
 </font>
 </td>
 </tr><tr>
@@ -1488,8 +1569,10 @@ Display number of nucleotides read from input DNA sequence.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void PrintProfile (profile* p, char* signal)
-</pre>
+
+```javascript
+void PrintProfile (profile* p, char* signal)
+```
 </font>
 </td>
 </tr><tr>
@@ -1502,8 +1585,10 @@ Markov order and cutoff.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void OutputHeader(char* locus, long l)
-</pre>
+
+```javascript
+void OutputHeader(char* locus, long l)
+```
 </font>
 </td>
 </tr><tr>
@@ -1516,7 +1601,9 @@ headers depending on the format selected: GFF, XML or geneid.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void Output(packSites* allSites,
+
+```javascript
+void Output(packSites* allSites,
             packSites* allSites_r,
             packExons* allExons,
             packExons* allExons_r,
@@ -1528,7 +1615,7 @@ headers depending on the format selected: GFF, XML or geneid.
             char* Sequence,
             gparam* gp,
             dict* dAA)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -1541,13 +1628,15 @@ and exons (separated strands) and/or the set of predicted (and sorted) exons.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void OutputGene(packGenes* pg,
+
+```javascript
+void OutputGene(packGenes* pg,
                 long nExons,
                 char* Locus,
                 char* Sequence,
                 gparam* gp,
                 dict* dAA)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -1559,8 +1648,10 @@ Output the best predicted genes by calling to CookingGenes routine.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void OutputStats(char* Locus)
-</pre>
+
+```javascript
+void OutputStats(char* Locus)
+```
 </font>
 </td>
 </tr><tr>
@@ -1572,8 +1663,10 @@ Display the overall amount of (every type) predicted sites and exons.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void OutputTime()
-</pre>
+
+```javascript
+void OutputTime()
+```
 </font>
 </td>
 </tr><tr>
@@ -1608,8 +1701,10 @@ or not (gff/geneid).
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void PrintExon(exonGFF *e, char Name[], char* s, dict* dAA)
-</pre>
+
+```javascript
+void PrintExon(exonGFF *e, char Name[], char* s, dict* dAA)
+```
 </font>
 </td>
 </tr><tr>
@@ -1623,14 +1718,16 @@ if exon is not an annotation.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void PrintExons (exonGFF *e,
+
+```javascript
+void PrintExons (exonGFF *e,
                  long ne,
                  int type,
                  char Name[],
                  long l1, long l2,
                  char* Sequence,
                  dict* dAA)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -1642,7 +1739,9 @@ Print a list of exons by using the proper output format.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void PrintGExon(exonGFF *e,
+
+```javascript
+void PrintGExon(exonGFF *e,
                 char Name[],
                 char* s,
                 dict* dAA,
@@ -1650,7 +1749,7 @@ Print a list of exons by using the proper output format.
                 int AA1,
                 int AA2,
                 int nAA)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -1663,14 +1762,16 @@ gff/geneid format. For annotations, type field is different.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void PrintXMLExon(exonGFF *e,
+
+```javascript
+void PrintXMLExon(exonGFF *e,
                   char Name[],
                   long ngen,
                   long nExon,
                   int type1,
                   int type2,
                   int nExons) 
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -1708,10 +1809,12 @@ are always printed using the correct reading sense (+ or -) as positive.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void PrintSite(site* s, int type,
+
+```javascript
+void PrintSite(site* s, int type,
                char Name[], int Strand,
                char* seq, profile* p)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -1727,7 +1830,9 @@ input site.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void PrintSites (site* s,
+
+```javascript
+void PrintSites (site* s,
                  long ns,
                  int type,
                  char Name[],
@@ -1736,7 +1841,7 @@ input site.
                  char* seq,
                  profile *p)
 
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -1773,8 +1878,10 @@ option is represented by raising the corresponding flag (global var).
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void printHelp()
-</pre>
+
+```javascript
+void printHelp()
+```
 </font>
 </td>
 </tr><tr>
@@ -1786,8 +1893,10 @@ Output the list of available options.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void printDTD()
-</pre>
+
+```javascript
+void printDTD()
+```
 </font>
 </td>
 </tr><tr>
@@ -1800,10 +1909,12 @@ predicted genes).
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void readargv (int argc,char* argv[],
+
+```javascript
+void readargv (int argc,char* argv[],
                char* ParamFile, char* SequenceFile,
                char* ExonsFile, char* HSPFile) 
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -1868,10 +1979,12 @@ as they might contribute to be part of the best genes.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>long ReadExonsGFF (char *FileName,
+
+```javascript
+long ReadExonsGFF (char *FileName,
                    packEvidence* pv,
                    dict* d)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -1886,9 +1999,11 @@ for every one.
 </td>
 </tr><tr>
 <td><font size="2" face="courier" color="red">
-<pre>packEvidence* SelectEvidence(packExternalInformation* external, 
+
+```javascript
+packEvidence* SelectEvidence(packExternalInformation* external, 
                              char* Locus)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -1951,8 +2066,10 @@ Maximum distance may be skipped by using the keyword <font color="red">"Infinity
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void shareGeneModel(gparam** isochores, int nIsochores)
-</pre>
+
+```javascript
+void shareGeneModel(gparam** isochores, int nIsochores)
+```
 </font>
 </td>
 </tr><tr>
@@ -1966,13 +2083,15 @@ copying extra information.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>long ReadGeneModel (FILE *file, dict *d,
+
+```javascript
+long ReadGeneModel (FILE *file, dict *d,
                     int nc[], int ne[],
                     int UC[][MAXENTRY],
                     int DE[][MAXENTRY],
                     long md[], long Md[],
                     int block[])
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -2014,8 +2133,10 @@ a separate file (parameter file) to an array of isochore data structure.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void readLine(FILE *File, char* line)
-</pre>
+
+```javascript
+void readLine(FILE *File, char* line)
+```
 </font>
 </td>
 </tr><tr>
@@ -2028,8 +2149,10 @@ comment lines (begin by '#') and empty lines.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void readHeader(FILE *File, char* line)
-</pre>
+
+```javascript
+void readHeader(FILE *File, char* line)
+```
 </font>
 </td>
 </tr><tr>
@@ -2043,8 +2166,10 @@ so user may modify them without being verified the changes.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void ReadProfile(FILE *RootFile, profile* p, char* signal)
-</pre>
+
+```javascript
+void ReadProfile(FILE *RootFile, profile* p, char* signal)
+```
 </font>
 </td>
 </tr><tr>
@@ -2058,8 +2183,10 @@ and transition probabilities.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void ReadIsochore(FILE *RootFile, gparam* gp)
-</pre>
+
+```javascript
+void ReadIsochore(FILE *RootFile, gparam* gp)
+```
 </font>
 </td>
 </tr><tr>
@@ -2085,8 +2212,10 @@ in protein coding DNA) (Initial and transition matrices).
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>int readparam (char *name, gparam** isochores) 
-</pre>
+
+```javascript
+int readparam (char *name, gparam** isochores) 
+```
 </font>
 </td>
 </tr><tr>
@@ -2128,8 +2257,10 @@ is allowed to be in the input file but always respecting the FASTA format.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>long analizeFile(char* SequenceFile)
-</pre>
+
+```javascript
+long analizeFile(char* SequenceFile)
+```
 </font>
 </td>
 </tr><tr>
@@ -2141,8 +2272,10 @@ Read the size of the input file to estimate the size of its DNA sequence.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>int IniReadSequence(FILE* seqfile, char* line)
-</pre>
+
+```javascript
+int IniReadSequence(FILE* seqfile, char* line)
+```
 </font>
 </td>
 </tr><tr>
@@ -2155,10 +2288,12 @@ Reading the locusname of first DNA sequence in the input file. <font color="red"
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>int ReadSequence (FILE* seqfile,
+
+```javascript
+int ReadSequence (FILE* seqfile,
                   char* Sequence,
                   char* nextLocus)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -2207,10 +2342,12 @@ HSPs records ordered by any position -- </font></center>
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>packHSP* SelectHSP(packExternalInformation* external,
+
+```javascript
+packHSP* SelectHSP(packExternalInformation* external,
                    char* Locus,
                    long LengthSequence)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -2224,9 +2361,11 @@ RVS HSPs will be sorted using a quicksort routine.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>long ReadHSP (char* FileName, 
+
+```javascript
+long ReadHSP (char* FileName, 
               packExternalInformation* external)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -2263,8 +2402,10 @@ distinguish from forward exons.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void RecomputePositions(packSites* allSites, long l)
-</pre>
+
+```javascript
+void RecomputePositions(packSites* allSites, long l)
+```
 </font>
 </td>
 </tr><tr>
@@ -2305,8 +2446,10 @@ input sequence.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>account* RequestMemoryAccounting()
-</pre>
+
+```javascript
+account* RequestMemoryAccounting()
+```
 </font>
 </td>
 </tr><tr>
@@ -2318,8 +2461,10 @@ Memory for account data structure.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>char* RequestMemorySequence(long L)
-</pre>
+
+```javascript
+char* RequestMemorySequence(long L)
+```
 </font>
 </td>
 </tr><tr>
@@ -2331,8 +2476,10 @@ Memory for a DNA sequence.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>packSites* RequestMemorySites()
-</pre>
+
+```javascript
+packSites* RequestMemorySites()
+```
 </font>
 </td>
 </tr><tr>
@@ -2346,8 +2493,10 @@ stop in translation.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>packExons* RequestMemoryExons()
-</pre>
+
+```javascript
+packExons* RequestMemoryExons()
+```
 </font>
 </td>
 </tr><tr>
@@ -2362,8 +2511,10 @@ frequently than others.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>exonGFF* RequestMemorySortExons()
-</pre>
+
+```javascript
+exonGFF* RequestMemorySortExons()
+```
 </font>
 </td>
 </tr><tr>
@@ -2375,8 +2526,10 @@ Memory to sort exons found in the current fragment.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>packEvidence* RequestMemoryEvidence()
-</pre>
+
+```javascript
+packEvidence* RequestMemoryEvidence()
+```
 </font>
 </td>
 </tr><tr>
@@ -2388,8 +2541,10 @@ Memory for input annotations (evidences).
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>packHSP* RequestMemoryHomology()
-</pre>
+
+```javascript
+packHSP* RequestMemoryHomology()
+```
 </font>
 </td>
 </tr><tr>
@@ -2401,8 +2556,10 @@ Memory for input similarity to protein regions (homology).
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>packExternalInformation* RequestMemoryExternalInformation()
-</pre>
+
+```javascript
+packExternalInformation* RequestMemoryExternalInformation()
+```
 </font>
 </td>
 </tr><tr>
@@ -2414,8 +2571,10 @@ Memory for external information (dictionary of Locus names)
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>packGC* RequestMemoryGC()
-</pre>
+
+```javascript
+packGC* RequestMemoryGC()
+```
 </font>
 </td>
 </tr><tr>
@@ -2428,8 +2587,10 @@ DNA subsequence.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>gparam* RequestMemoryParams()
-</pre>
+
+```javascript
+gparam* RequestMemoryParams()
+```
 </font>
 </td>
 </tr><tr>
@@ -2444,8 +2605,10 @@ penta/hexanucleotides in every split.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>gparam ** RequestMemoryIsochoresParams()
-</pre>
+
+```javascript
+gparam ** RequestMemoryIsochoresParams()
+```
 </font>
 </td>
 </tr><tr>
@@ -2458,8 +2621,10 @@ gene model dictionary and allowed distances arrays.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void RequestMemoryProfile(profile* p)
-</pre>
+
+```javascript
+void RequestMemoryProfile(profile* p)
+```
 </font>
 </td>
 </tr><tr>
@@ -2472,8 +2637,10 @@ Weight Array (profile).
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>packGenes* RequestMemoryGenes()
-</pre>
+
+```javascript
+packGenes* RequestMemoryGenes()
+```
 </font>
 </td>
 </tr><tr>
@@ -2487,8 +2654,10 @@ genamic.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>packDump* RequestMemoryDumpster()
-</pre>
+
+```javascript
+packDump* RequestMemoryDumpster()
+```
 </font>
 </td>
 </tr><tr>
@@ -2502,8 +2671,10 @@ usual redundancy between best partial genes (they share most exons).
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>dict* RequestMemoryAaDictionary()
-</pre>
+
+```javascript
+dict* RequestMemoryAaDictionary()
+```
 </font>
 </td>
 </tr><tr>
@@ -2546,8 +2717,10 @@ cost instead of the usual quadratic value.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>int SelectIsochore(float percent, gparam** isochores)
-</pre>
+
+```javascript
+int SelectIsochore(float percent, gparam** isochores)
+```
 </font>
 </td>
 </tr><tr>
@@ -2563,8 +2736,10 @@ to be careful when parameter file is modified.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>float ComputeGC(packGC* GCInfo, long inigc, long endgc)
-</pre>
+
+```javascript
+float ComputeGC(packGC* GCInfo, long inigc, long endgc)
+```
 </font>
 </td>
 </tr><tr>
@@ -2585,8 +2760,10 @@ amount of them.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void CGScan(char* s, packGC* GCInfo, long l1, long l2)
-</pre>
+
+```javascript
+void CGScan(char* s, packGC* GCInfo, long l1, long l2)
+```
 </font>
 </td>
 </tr><tr>
@@ -2603,8 +2780,10 @@ two positions.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>long OligoToInt(char* s, int ls)
-</pre>
+
+```javascript
+long OligoToInt(char* s, int ls)
+```
 </font>
 </td>
 </tr><tr>
@@ -2619,12 +2798,14 @@ integers.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void MarkovScan(char* sequence,
+
+```javascript
+void MarkovScan(char* sequence,
                 gparam* gp,
                 float* OligoDistIni[3], 
                 float* OligoDistTran[3],
                 long l1, long l2) 
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -2645,11 +2826,13 @@ a constant cost instead of scanning the whole exon (linear), for every exon
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void HSPScan(packExternalInformation* external,
+
+```javascript
+void HSPScan(packExternalInformation* external,
              packHSP* hsp, 
              int Strand, 
              long l1, long l2)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -2664,11 +2847,13 @@ an array of l2 - l1 +1 positions.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void HSPScan2(packExternalInformation* external,
+
+```javascript
+void HSPScan2(packExternalInformation* external,
               packHSP* hsp, 
               int Strand, 
               long l1, long l2)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -2683,11 +2868,13 @@ sums of every subset of positions in the current sequence fragment.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>float ScoreHSPexon(exonGFF* exon, 
+
+```javascript
+float ScoreHSPexon(exonGFF* exon, 
                    int Strand, 
                    packExternalInformation* external, 
                    long l1, long l2)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -2704,7 +2891,9 @@ best score for every position is recorded). <font color="red">.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>long Score(exonGFF *Exons,
+
+```javascript
+long Score(exonGFF *Exons,
            long nExons,
            long l1,
            long l2,
@@ -2713,7 +2902,7 @@ best score for every position is recorded). <font color="red">.
            packHSP* hsp,
            gparam** isochores,
            packGC* GCInfo)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -2732,7 +2921,9 @@ the number of exons overcoming the filter.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void ScoreExons(char *Sequence, 
+
+```javascript
+void ScoreExons(char *Sequence, 
                 packExons* allExons, 
                 long l1,
                 long l2,
@@ -2742,7 +2933,7 @@ the number of exons overcoming the filter.
                 gparam** isochores,
                 int nIsochores,
                 packGC* GCInfo)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -2777,10 +2968,12 @@ positions (range l1,l2).
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void SearchEvidenceExons(packExternalInformation* p, 
+
+```javascript
+void SearchEvidenceExons(packExternalInformation* p, 
                          packEvidence* evidence,
                          long l2)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -2794,8 +2987,10 @@ This block is defined by the counters i1vExons and i2vExons.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void SwitchCounters(packExternalInformation* p)
-</pre>
+
+```javascript
+void SwitchCounters(packExternalInformation* p)
+```
 </font>
 </td>
 </tr><tr>
@@ -2808,8 +3003,10 @@ in the following fragment of sequence.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void resetEvidenceCounters(packExternalInformation* p)
-</pre>
+
+```javascript
+void resetEvidenceCounters(packExternalInformation* p)
+```
 </font>
 </td>
 </tr><tr>
@@ -2846,12 +3043,14 @@ and processed into (L / LENGTHSi) splits.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void SetRatios(long* NUMSITES,
+
+```javascript
+void SetRatios(long* NUMSITES,
                long* NUMEXONS,
                long* MAXBACKUPSITES,
                long* MAXBACKUPEXONS,
                long L)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -2895,8 +3094,10 @@ ORFs) and place all of them in the array used to assemble the best genes
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void FreeItems(struct exonitem *q)
-</pre>
+
+```javascript
+void FreeItems(struct exonitem *q)
+```
 </font>
 </td>
 </tr><tr>
@@ -2909,8 +3110,10 @@ way.
 </td>
 </tr><tr>
 <td><font size="3" face="courier" color="red">
-<pre>void InsertFirstGhostExon(exonGFF* Exons)
-</pre>
+
+```javascript
+void InsertFirstGhostExon(exonGFF* Exons)
+```
 </font>
 </td>
 </tr><tr>
@@ -2923,8 +3126,10 @@ of a complete gene in the current sequence.
 </td>
 </tr><tr>
 <td><font size="3" face="courier" color="red">
-<pre>void InsertLastGhostExon(exonGFF* Exons, long n, long L)
-</pre>
+
+```javascript
+void InsertLastGhostExon(exonGFF* Exons, long n, long L)
+```
 </font>
 </td>
 </tr><tr>
@@ -2937,8 +3142,10 @@ of a complete gene in the current sequence.
 </td>
 </tr><tr>
 <td><font size="3" face="courier" color="red">
-<pre>void UpdateList(struct exonitem** p, exonGFF* InputExon)
-</pre>
+
+```javascript
+void UpdateList(struct exonitem** p, exonGFF* InputExon)
+```
 </font>
 </td>
 </tr><tr>
@@ -2952,13 +3159,15 @@ list begin at the same nucleotide.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void SortExons(packExons* allExons, 
+
+```javascript
+void SortExons(packExons* allExons, 
                packExons* allExons_r, 
                packExternalInformation* external,
                packEvidence* pv,
                exonGFF* Exons,         
                long l1, long l2)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -2997,9 +3206,11 @@ Module to implement a quicksort routine in charge of sorting the HSPs
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="3" face="courier" color="red">
-<pre>int Split(HSP** hsps,int i, int j)<br>
+
+```javascript
+int Split(HSP** hsps,int i, int j)<br>
 int RSplit(HSP** hsps,int i, int j)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -3013,9 +3224,11 @@ The R (reverse) routine is designed to obtain the reverse sorting.
 </td>
 </tr><tr>
 <td><font size="3" face="courier" color="red">
-<pre>void quickSort(HSP** hsps, int i, int j)<br>
+
+```javascript
+void quickSort(HSP** hsps, int i, int j)<br>
 void RquickSort(HSP** hsps, int i, int j)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -3030,8 +3243,10 @@ obtain the reverse sorting.
 </td>
 </tr><tr>
 <td><font size="3" face="courier" color="red">
-<pre>void SortHSPs(packHSP* p)
-</pre>
+
+```javascript
+void SortHSPs(packHSP* p)
+```
 </font>
 </td>
 </tr><tr>
@@ -3073,8 +3288,10 @@ properties.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void SwitchFrames(exonGFF* e, long n)
-</pre>
+
+```javascript
+void SwitchFrames(exonGFF* e, long n)
+```
 </font>
 </td>
 </tr><tr>
@@ -3087,8 +3304,10 @@ sequence fragment (only reverse exons).
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void SwitchFramesDa(packGenes* pg, int nclass)
-</pre>
+
+```javascript
+void SwitchFramesDa(packGenes* pg, int nclass)
+```
 </font>
 </td>
 </tr><tr>
@@ -3103,8 +3322,10 @@ only once. This exchange will be restored after finishing genamic processing.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void SwitchFramesDb(packGenes* pg, int nclass)
-</pre>
+
+```javascript
+void SwitchFramesDb(packGenes* pg, int nclass)
+```
 </font>
 </td>
 </tr><tr>
@@ -3121,8 +3342,10 @@ their frame and remainder will not change during this function)
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void UndoFrames(exonGFF* e, long n)
-</pre>
+
+```javascript
+void UndoFrames(exonGFF* e, long n)
+```
 </font>
 </td>
 </tr><tr>
@@ -3159,8 +3382,10 @@ as pieces to assemble (exon type, strand, score) making up genes.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void SwitchPositions(packExons* allExons)
-</pre>
+
+```javascript
+void SwitchPositions(packExons* allExons)
+```
 </font>
 </td>
 </tr><tr>
@@ -3197,14 +3422,16 @@ as well.
 <td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>int Translate(long p1,
+
+```javascript
+int Translate(long p1,
               long p2,
               short fra,
               short rmd,
               char* s,
               dict* dAA,
               char sAux[])
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -3220,14 +3447,16 @@ number of amino acids (including uncomplete codons) and the protein.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void TranslateGene(exonGFF* e,
+
+```javascript
+void TranslateGene(exonGFF* e,
                    char* s,
                    dict* dAA,
                    long nExons,
                    int** tAA,
                    char* prot,
                    long* nAA)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
@@ -3242,12 +3471,14 @@ to the gene strand.
 </td>
 </tr><tr>
 <td><font size="4" face="courier" color="red">
-<pre>void GetcDNA(exonGFF* e,
+
+```javascript
+void GetcDNA(exonGFF* e,
              char* s,
              long nExons,
              char* cDNA,
              long* nNN)
-</pre>
+```
 </font>
 </td>
 </tr><tr>
