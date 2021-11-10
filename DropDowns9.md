@@ -1,13 +1,13 @@
 | Class Name | Description | Code |
 | --- | --- | --- |
 | account.c | [Description](#account) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/account.c) |
-| account.c | [Description](#account) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/account.c) |
-| account.c | [Description](#account) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/account.c) |
-| account.c | [Description](#account) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/account.c) |
-| account.c | [Description](#account) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/account.c) |
-| account.c | [Description](#account) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/account.c) |
-| account.c | [Description](#account) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/account.c) |
-| account.c | [Description](#account) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/account.c) |
+| BackUpGenes.c | [Description](#backupgenes) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/BackupGenes.c) |
+| beggar.c | [Description](#beggar) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/beggar.c) |
+| BuildAcceptor.c | [Description](#buildacceptor) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/BuildAcceptors.c) |
+| BuildInitialExons.c | [Description](#buildinitialexons) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/BuildInitialExons.c) |
+| BuildInternalExons.c | [Description](#buildinternalexons) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/BuildInternalExons.c) |
+| BuildORFs.c | [Description](#buildorfs) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/BuildORFs.c) |
+| BuildSingles.c | [Description](#buildsingles) | [Code]((https://github.com/Victorg1999/geneid/blob/master/src/BuildSingles.c) |
 
 # account
 
