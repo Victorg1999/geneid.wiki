@@ -1,6 +1,6 @@
-<details open>
+<details close>
 <summary>account.c</summary>
-<details open>
+<details close>
 <summary>Description</summary>
 <p>
 <table width="700" cellpadding="10" border="0">
@@ -67,7 +67,7 @@ Reset total number of sites and exons counters for the next input sequence.
 <br></p>
 [Back to top](#top)
 </details>
-<details open>
+<details close>
 <summary>Code</summary>
 
 ```
