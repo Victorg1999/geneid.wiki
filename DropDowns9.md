@@ -1897,7 +1897,9 @@ long BuildInternalExons(site *Acceptor, long nAcceptors,
 <br></p>
 [Back to top](#top)
 </details>
+
 [Back to top](#top)
+
 </details>
 
 ---
@@ -2056,7 +2058,9 @@ long BuildORFs(site *Start, long nStarts,
 <br></p>
 [Back to top](#top)
 </details>
+
 [Back to top](#top)
+
 </details>
 
 ---
@@ -2212,7 +2216,9 @@ long BuildSingles(site *Start, long nStarts,
 <br></p>
 [Back to top](#top)
 </details>
+
 [Back to top](#top)
+
 </details>
 
 --- 
@@ -2376,7 +2382,9 @@ void BuildSort(dict *D,
 <br></p>
 [Back to top](#top)
 </details>
+
 [Back to top](#top)
+
 </details>
 
 ---
@@ -2550,7 +2558,9 @@ long BuildTerminalExons (site *Acceptor, long nAcceptors,
 <br></p>
 [Back to top](#top)
 </details>
+
 [Back to top](#top)
+
 </details>
 
 ---
@@ -3796,7 +3806,9 @@ void PrintGeneGFF(exonGFF *e, char Name[], char Source[])
 <br></p>
 [Back to top](#top)
 </details>
+
 [Back to top](#top)
+
 </details>
 
 ---
@@ -3949,7 +3961,9 @@ void ComputeStopInfo(exonGFF* e, char* s)
 <br></p>
 [Back to top](#top)
 </details>
+
 [Back to top](#top)
+
 </details>
 
 ---
@@ -4098,7 +4112,9 @@ void CorrectORF(exonGFF* e)
 <br></p>
 [Back to top](#top)
 </details>
+
 [Back to top](#top)
+
 </details>
 
 ---
@@ -4506,7 +4522,9 @@ char getAADict(dict* d, char s[])
 <br></p>
 [Back to top](#top)
 </details>
+
 [Back to top](#top)
+
 </details>
 
 ---
@@ -4821,7 +4839,9 @@ void cleanDumpHash(dumpHash *h)
 <br></p>
 [Back to top](#top)
 </details>
+
 [Back to top](#top)
+
 </details>
 
 ---
@@ -5000,7 +5020,9 @@ void ReverseSubSequence(long p1, long p2, char* s, char* r)
 <br></p>
 [Back to top](#top)
 </details>
+
 [Back to top](#top)
+
 </details>
 
 ---
@@ -5389,7 +5411,9 @@ void genamic(exonGFF* E, long nExons, packGenes* pg, gparam* gp)
 <br></p>
 [Back to top](#top)
 </details>
+
 [Back to top](#top)
+
 </details>
 
 ---
@@ -6083,7 +6107,9 @@ int main (int argc, char *argv[])
 <br></p>
 [Back to top](#top)
 </details>
+
 [Back to top](#top)
+
 </details>
 
 ---
@@ -6343,7 +6369,9 @@ long  GetSitesWithProfile(char* s,
 <br></p>
 [Back to top](#top)
 </details>
+
 [Back to top](#top)
+
 </details>
 
 ---
@@ -6656,7 +6684,9 @@ long GetStopCodons(char* s,
 <br></p>
 [Back to top](#top)
 </details>
+
 [Back to top](#top)
+
 </details>
 
 ---
@@ -7184,4 +7214,28 @@ void  manager(char *Sequence,
 <br></p>
 [Back to top](#top)
 </details>
+</details>
+
+---
+
+<details close>
+<summary>output.c</summary>
+<br>
+<details close>
+<summary>Description</summary>
+
+</details>
+<details close>
+<summary>Code</summary>
+
+```
+
+```
+
+<br></p>
+[Back to top](#top)
+</details>
+
+[Back to top](#top)
+
 </details>
