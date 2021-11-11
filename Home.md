@@ -17,8 +17,11 @@
 3.  [Examples](#examples)
 4.  [Training Geneid](#training-geneid)
 5.  [Gene predictions on genomes](#gene-predictions-on-genomes)
-8.  [geneid on line](#geneid-on-line)
-9.  [Geneid authors email address](#geneid-authors-email-address)
+6.  [Accuracy](#accuracy)
+7.  [Speed](#speed)
+8.  [Source Code Distribution](#source-code-distribution)
+122.  [geneid on line](#geneid-on-line)
+123.  [Geneid authors email address](#geneid-authors-email-address)
 
 # Description
 
@@ -118,6 +121,67 @@ This <a href="https://genome.crg.es/genepredictions/index.html">link</a> contain
 using <tt>geneid</tt> on the recently sequenced genomes (<i>Drosophila melanogaster, Homo sapiens, Mus musculus,
 Fugu rubripes or Dictyostelium discoideum</i>) for some of their most common releases.
 </p>
+
+# Accuracy
+
+<p>&nbsp;<br class="hh">
+Because of the lack of well annotated large genomic sequences, it is
+difficult to assess the accuracy of "ab initio" gene finders. We have
+attempted to analyze the accuracy of geneid in a number of different
+sets. We believe  that in the analysis of large genomic sequences <tt>geneid</tt> may be superior to other existing tools.  A side by side comparison with
+<tt>genscan</tt> can be found <a href="https://genome.crg.es/software/geneid/accuracy.html">here.</a>
+</p>
+
+# Speed
+
+<p>&nbsp;<br class="hh">
+The benchmark sequence is the human Chromosome 1 (239 Mb) extracted from <br>the <em>goldenPath-UCSC assembly
+(July 2003 release)</em>:
+</p>
+
+<table class="text" cellspacing="10" cellpadding="5" border="0" bgcolor="#00BFCD">
+<tbody><tr>
+<td>
+<b>Computer</b>
+</td>
+<td align="center">
+<font size="1">Intel Pentium Intel(R) Xeon CPU 2.80 Ghz. 4Gb RAM</font>
+</td>
+</tr><tr>
+<td>
+<b>CPU/real time(s)</b>
+</td>
+<td>
+1025 / 1045 secs
+</td>
+</tr></tbody></table>
+
+# Source Code Distribution
+
+<p>&nbsp;<br class="hh">
+<tt>geneid</tt> distributions contains several directories and files compressed in
+<tt>tar.gz</tt> file. Source code and documentation files are included in the distribution,
+as well as several parameters files and other extra information.
+<br><br>
+All of the files can be obtained from our <a href="https://genome.crg.es/pub/software/geneid/">ftp server</a>: <br>
+</p>
+
+<p><b>Cummulative change log: </b><a href="ChangeLog">ChangeLog</a>
+</p>
+
+<ul>
+<li>
+<em><tt>geneid v 1.4.4</tt> full distribution: source code and documentation</em><br>
+<b>(documentation does not yet reflect new features; for help, type geneid -h)</b><br>
+<a href="https://genome.crg.es/pub/software/geneid/geneid_v1.4.4.Jan_13_2011.tar.gz">[DOWNLOAD]</a> <br><br></li>
+<b>Note: </b>Please, verify the check-sum file value<br>
+<blockquote>
+<font color="red">Type: md5sum  geneid_v1.4.4.Jan_13_2011.tar.gz</font><br><br>
+<font color="green">-&gt; 05c00f283a8fa996418aff0bc8db1c6d</font>
+</blockquote>
+</ul>
+
+
 
 # Geneid on line
 
