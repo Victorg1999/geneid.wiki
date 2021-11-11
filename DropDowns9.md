@@ -3548,7 +3548,7 @@ RBSITES
 </font></div></td>
 <td><div class="bulk"><font size="2" face="arial black">
 Given a DNA sequence, one signal per RBSITES nucleotides is the estimated<br>
-ratio of sites which must be copied between 2 fragments
+ratio of sites which must be copied between 2 fragments<br>
 (computing BACKUPSITES).
 </font></div></td>
 </tr><tr><td><div class="bulk"><font size="2" face="arial black">
@@ -3556,7 +3556,7 @@ RBEXONS
 </font></div></td>
 <td><div class="bulk"><font size="2" face="arial black">
 Given a DNA sequence, one exon per RBEXONS nucleotides is the estimated<br>
-ratio of exons which must be copied between 2 fragments
+ratio of exons which must be copied between 2 fragments<br>
 (computing BACKUPEXONS).
 </font></div></td>
 </tr><tr><td><div class="bulk"><font size="2" face="arial black">
