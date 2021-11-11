@@ -3714,7 +3714,8 @@ Numerical constants.
 sFORWARD, sREVERSE, sACC<br>
 sDON, sSTA, sSTO, sFIRST<br>
 sINTERNAL, sTERMINAL, sSINGLE<br>
-sORF, sEXON, xmlFORWARD, xmlREVERSE
+sORF, sEXON, xmlFORWARD<br>
+xmlREVERSE
 </font></div></td>
 <td><div class="bulk"><font size="2" face="arial black">
 String constants.
