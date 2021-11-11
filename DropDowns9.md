@@ -40,7 +40,7 @@
 | SwitchFrames.c | [Description](#switchframes) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/SwitchFrames.c) |
 | SwitchPositions.c | [Description](#switchpositions) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/SwitchPositions.c) |
 | Translate.c | [Description](#translate) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/Translate.c) |
-| geneid.c | [Description](#geneidc) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/geneid.c) |
+| geneidc.c | [Description](#geneidc) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/geneid.c) |
 | geneidh.c | [Description](#geneidh) | [Code](https://github.com/Victorg1999/geneid/blob/master/include/geneid.h) |
 
 # account
