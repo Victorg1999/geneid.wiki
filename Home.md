@@ -16,8 +16,9 @@
 2.  [Main Features](#main-features)
 3.  [Examples](#examples)
 4.  [Training Geneid](#training-geneid)
-5.  [geneid on line](#geneid-on-line)
-6.  [Geneid authors email address](#geneid-authors-email-address)
+5.  [Gene predictions on genomes](#gene-predictions-on-genomes)
+8.  [geneid on line](#geneid-on-line)
+9.  [Geneid authors email address](#geneid-authors-email-address)
 
 # Description
 
@@ -108,6 +109,14 @@ Generally as few as 100 gene models could be enough to build a reasonably accura
 If a user wants to evaluate the accuracy of the newly developed parameter file she will also require an annotation file and fasta files corresponding to the sequences in the evaluation set. However if a user only has a limited number of gene models to train <tt>geneid</tt> with (generally &lt; 500 sequences) she can use a "leave-one-out strategy" for evaluating the accuracty (more information in the training tutorial).<br><br>
 
 The user can go through an example of a typical <tt>geneid</tt> "training" protocol  (Training <tt>geneid</tt> for the parasite <i>Perkinsus marinus</i>)  by following this <a href="./training.html">tutorial</a><br><br>
+</p>
+
+# Gene predictions on genomes
+
+<p>&nbsp;<br class="hh">
+This <a href="https://genome.crg.es/genepredictions/index.html">link</a> contains the set of predicted genes
+using <tt>geneid</tt> on the recently sequenced genomes (<i>Drosophila melanogaster, Homo sapiens, Mus musculus,
+Fugu rubripes or Dictyostelium discoideum</i>) for some of their most common releases.
 </p>
 
 # Geneid on line
