@@ -3647,13 +3647,16 @@ MAXISOCHORES
 Maximum number of isochores in the parameters file.
 </font></div></td>
 </tr><tr><td><div class="bulk"><font size="2" face="arial black">
-EXONLENGTH, SINGLEGENELENGTH, ORFLENGTH
+EXONLENGTH <br>
+SINGLEGENELENGTH <br>
+ORFLENGTH 
 </font></div></td>
 <td><div class="bulk"><font size="2" face="arial black">
 Minimum allowed size for internal exons, single genes and ORFs.
 </font></div></td>
 </tr><tr><td><div class="bulk"><font size="2" face="arial black">
-MINEXONLENGTH, MINSCORELENGTH
+MINEXONLENGTH <br>
+MINSCORELENGTH
 </font></div></td>
 <td><div class="bulk"><font size="2" face="arial black">
 Minimum size for exons to compute protein coding potential (score if not).
@@ -3696,16 +3699,22 @@ SITES, EXONS, EVIDENCE
 Field feature in gff standard.
 </font></div></td>
 </tr><tr><td><div class="bulk"><font size="2" face="arial black">
-FRAMES, STRANDS, FORWARD, REVERSE<br> ACC, DON, STA, STO<br> FIRST,
-INTERNAL, TERMINAL, SINGLE<br> ORF, LENGTHCODON, PERCENT, MEGABYTE<br>
+FRAMES, STRANDS <br>
+FORWARD, REVERSE<br> 
+ACC, DON, STA, STO<br> 
+FIRST, INTERNAL, TERMINAL <br>
+SINGLE ORF, LENGTHCODON <br>
+PERCENT, MEGABYTE<br>
 MAXTIMES, PROT, DNA, MINUTE
 </font></div></td>
 <td><div class="bulk"><font size="2" face="arial black">
 Numerical constants.
 </font></div></td>
 </tr><tr><td><div class="bulk"><font size="2" face="arial black">
-sFORWARD, sREVERSE, sACC, sDON<br> sSTA, sSTO, sFIRST, sINTERNAL<br>
-sTERMINAL, sSINGLE, sORF, sEXON<br> xmlFORWARD, xmlREVERSE
+sFORWARD, sREVERSE, sACC<br>
+sDON, sSTA, sSTO, sFIRST<br>
+sINTERNAL, sTERMINAL, sSINGLE<br>
+sORF, sEXON, xmlFORWARD, xmlREVERSE
 </font></div></td>
 <td><div class="bulk"><font size="2" face="arial black">
 String constants.
@@ -3736,7 +3745,10 @@ MAXSTRING
 Maximum allowed length of geneid messages and strings.
 </font></div></td>
 </tr><tr><td><div class="bulk"><font size="2" face="arial black">
-MAXENTRY, MAXTYPE, MAXINFO, NOTFOUND
+MAXENTRY <br>
+MAXTYPE <br> 
+MAXINFO <br>
+NOTFOUND
 </font></div></td>
 <td><div class="bulk"><font size="2" face="arial black">
 Dictionary (hash table) definitions.
