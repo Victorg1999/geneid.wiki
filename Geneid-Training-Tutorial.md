@@ -24,7 +24,7 @@
  <br>
 <p></p>
 
-1)In the first step of training process the CDS and intronic regions (in fasta format) of the each of the annotated gene models are extracted from the fasta files given their annotation coordinates (gff file). The CDS and intonic fastas can be obtained by using the <i>in-house program</i> <a href="./docs/training/software/SSgff.tgz">SSgff (tar-gzipped version)</a>. <br><br>
+1)In the first step of training process the CDS and intronic regions (in fasta format) of the each of the annotated gene models are extracted from the fasta files given their annotation coordinates (gff file). The CDS and intonic fastas can be obtained by using the <i>in-house program</i> <a href="https://github.com/Victorg1999/geneid/blob/master/Geneid_Training_Tutorial/SSgff.tgz">SSgff (tar-gzipped version)</a>. <br><br>
 
 The following wrapper <a href="http://en.wikipedia.org/wiki/Bash">BASH</a> script gives an example of how the CDS and intron sequences can be extracted from the genomic (<b>training</b>) fastas above: <br><br>
 
