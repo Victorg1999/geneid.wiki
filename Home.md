@@ -13,8 +13,9 @@
 <u>**Table of contents**</u>
 
 1.  [Description](#description)
-2.  [geneid on line](#geneid-on-line)
-3.  [Geneid authors email address](#geneid-authors-email-address)
+2.  [Main Features](#main-features)
+5.  [geneid on line](#geneid-on-line)
+6.  [Geneid authors email address](#geneid-authors-email-address)
 
 # Description
 
@@ -50,7 +51,32 @@ The program is written in **ANSI C** and runs on UNIX operating systems such as 
 
 Comments, suggestions and other questions will be warmly welcomed by the authors.
 
-  
+# Main Features
+
+<ul class="lst">
+
+<li><tt>geneid</tt> accuracy compares to that of other existing
+"ab initio" gene prediction tools.</li>
+
+<li><tt>geneid</tt> is very efficient in terms of speed and memory usage. In
+practice, <tt>geneid</tt> can analyze chromosome size sequences at a rate of
+about 1 Gbp per hour on the Intel(R) Xeon CPU 2.80 Ghz. For the largest
+human chromosome (chr1), it requires 1/2 Gbyte of RAM plus the size of the Fasta
+sequence.
+.<br></li>
+
+<li> <tt>geneid</tt> offers support to integrate predictions from multiple sources
+(ESTs, blast HSPs) and to reannotate genomic sequences, via external <tt>gff</tt> files
+and together with the redefinition of the "gene model". <br></li>
+
+<li> <tt>geneid</tt> output can be customized to different levels of
+detail, including exhaustive listing of potential signals and exons. Furthermore,
+several output formats as gff or  XML are available.<br></li>
+
+<li> There are available parameter files in <tt>geneid v 1.2</tt> for <em>Drosophila Melanogaster</em>,
+<em>human</em> (which can be also used for vertebrate genomes), <em>Dictyostelium discoideum</em>
+and <em>Tetraodon nigroviridis</em> (which can be used for <em>Fugu rubripes</em>) among many others for species spanning the four "classical" kingdoms. The additional currently available parameter files can be found under the section  "<a href="index.html#parameters"><tt>geneid</tt> parameter files</a>" .<br></li>
+</ul>
 
   
 
