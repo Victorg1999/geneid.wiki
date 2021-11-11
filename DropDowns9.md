@@ -3533,21 +3533,21 @@ Nucleotides shared between 2 consecutive fragments.
 RSITES
 </font></div></td>
 <td><div class="bulk"><font size="2" face="arial black">
-Given a DNA sequence, one signal per RSITES nucleotides<br>
-is estimated to be predicted on (computing NUMSITES).
+Given a DNA sequence, one signal per RSITES nucleotides is estimated<br>
+to be predicted on (computing NUMSITES).
 </font></div></td>
 </tr><tr><td><div class="bulk"><font size="2" face="arial black">
 REXONS
 </font></div></td>
 <td><div class="bulk"><font size="2" face="arial black">
-Given a DNA sequence, one exon per REXONS nucleotides is estimated
+Given a DNA sequence, one exon per REXONS nucleotides is estimated<br>
 to be predicted on (computing NUMEXONS).
 </font></div></td>
 </tr><tr><td><div class="bulk"><font size="2" face="arial black">
 RBSITES
 </font></div></td>
 <td><div class="bulk"><font size="2" face="arial black">
-Given a DNA sequence, one signal per RBSITES nucleotides is the estimated
+Given a DNA sequence, one signal per RBSITES nucleotides is the estimated<br>
 ratio of sites which must be copied between 2 fragments
 (computing BACKUPSITES).
 </font></div></td>
@@ -3555,7 +3555,7 @@ ratio of sites which must be copied between 2 fragments
 RBEXONS
 </font></div></td>
 <td><div class="bulk"><font size="2" face="arial black">
-Given a DNA sequence, one exon per RBEXONS nucleotides is the estimated
+Given a DNA sequence, one exon per RBEXONS nucleotides is the estimated<br>
 ratio of exons which must be copied between 2 fragments
 (computing BACKUPEXONS).
 </font></div></td>
@@ -3563,37 +3563,42 @@ ratio of exons which must be copied between 2 fragments
 RFIRST
 </font></div></td>
 <td><div class="bulk"><font size="2" face="arial black">
-NUMEXONS / RFIRST initial exons are supposed to be predicted in LENGTHSi bases.
+NUMEXONS / RFIRST initial exons are supposed to be predicted in LENGTHSi<br>
+bases.
 </font></div></td>
 </tr><tr><td><div class="bulk"><font size="2" face="arial black">
 RINTER
 </font></div></td>
 <td><div class="bulk"><font size="2" face="arial black">
-NUMEXONS / RINTER internal exons are supposed to be predicted in LENGTHSi bases.
+NUMEXONS / RINTER internal exons are supposed to be predicted in<br>
+LENGTHSi bases.
 </font></div></td>
 </tr><tr><td><div class="bulk"><font size="2" face="arial black">
 RTERMI
 </font></div></td>
 <td><div class="bulk"><font size="2" face="arial black">
-NUMEXONS / RTERMI terminal exons are supposed to be predicted in LENGTHSi bases.
+NUMEXONS / RTERMI terminal exons are supposed to be predicted in<br>
+LENGTHSi bases.
 </font></div></td>
 </tr><tr><td><div class="bulk"><font size="2" face="arial black">
 RSINGL
 </font></div></td>
 <td><div class="bulk"><font size="2" face="arial black">
-NUMEXONS / RSINGL single genes are supposed to be predicted in LENGTHSi bases.
+NUMEXONS / RSINGL single genes are supposed to be predicted in<br>
+LENGTHSi bases.
 </font></div></td>
 </tr><tr><td><div class="bulk"><font size="2" face="arial black">
 RORF
 </font></div></td>
 <td><div class="bulk"><font size="2" face="arial black">
-NUMEXONS / RSINGL ORFs are supposed to be predicted in LENGTHSi bases.
+NUMEXONS / RSINGL ORFs are supposed to be predicted in<br>
+LENGTHSi bases.
 </font></div></td>
 </tr><tr><td><div class="bulk"><font size="2" face="arial black">
 FSORT
 </font></div></td>
 <td><div class="bulk"><font size="2" face="arial black">
-FSORT * NUMEXONS is the maximum number of predicted exons (both strands)
+FSORT * NUMEXONS is the maximum number of predicted exons (both strands)<br>
 in LENGTHSi bases.
 </font></div></td>
 </tr><tr><td><div class="bulk"><font size="2" face="arial black">
@@ -3607,7 +3612,7 @@ read from optional file.
 MAXHSP
 </font></div></td>
 <td><div class="bulk"><font size="2" face="arial black">
-Maximum number of HSPs (protein homology) read
+Maximum number of HSPs (protein homology) read<br>
 from optional file (per locus, strand and frame).
 </font></div></td>
 </tr><tr><td><div class="bulk"><font size="2" face="arial black">
@@ -3683,7 +3688,7 @@ Maximum number of chars for the name of the input sequence.
 OLIGOLENGTH
 </font></div></td>
 <td><div class="bulk"><font size="2" face="arial black">
-Maximum length for the oligonucleotides used in Markov chains
+Maximum length for the oligonucleotides used in Markov chains<br>
 (scoring sites and exons).
 </font></div></td>
 </tr><tr><td><div class="bulk"><font size="2" face="arial black">
@@ -3724,7 +3729,8 @@ String constants.
 BLOCK, NONBLOCK
 </font></div></td>
 <td><div class="bulk"><font size="2" face="arial black">
-Mark gene model rules as blocking or not blocking. To preserve or not
+Mark gene model rules as blocking or not blocking.<br>
+To preserve or not
 the group structure in gene annotations (evidences).
 </font></div></td>
 </tr><tr><td><div class="bulk"><font size="2" face="arial black">
