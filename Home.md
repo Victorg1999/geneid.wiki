@@ -15,6 +15,7 @@
 1.  [Description](#description)
 2.  [Main Features](#main-features)
 3.  [Examples](#examples)
+4.  [Training Geneid](#training-geneid)
 5.  [geneid on line](#geneid-on-line)
 6.  [Geneid authors email address](#geneid-authors-email-address)
 
@@ -98,6 +99,16 @@ and <em>Tetraodon nigroviridis</em> (which can be used for <em>Fugu rubripes</em
 </li><li><a href="https://github.com/Victorg1999/geneid/wiki/1.3-Running-geneid#--xml-output-format">xml format</a>
 </li><li><a href="https://github.com/Victorg1999/geneid/wiki/1.3-Running-geneid#--geneid-extended-output-format">extended format (geneid and gff formats)</a>
 </li></font></ul>
+
+# Training Geneid
+
+<p>&nbsp;<br class="hh">
+In order to build a parameter file for <tt>geneid</tt> it is necessary to "train" the program and parameter configurations exist for a number of eukaryotic species. Training basically consists of computing position weight matrices (PWMs) or Markov models for the splice sites and start codong and deriving a model for coding DNA (generally a Markov model of order 4 or 5). The basic requirements for a training set is an annotation file (preferably in <tt>geneid</tt> gff format and a set of fasta sequences corresponding to the gene models in the annotation file.<br><br>
+Generally as few as 100 gene models could be enough to build a reasonably accurate <tt>geneid</tt> parameter file, but generally a user would want to have as many sequences  as possible (&gt; 500) to build an optimally accurate matrix and also to be able to set aside some of the gene models for testing purposes (see training document).<br><br>
+If a user wants to evaluate the accuracy of the newly developed parameter file she will also require an annotation file and fasta files corresponding to the sequences in the evaluation set. However if a user only has a limited number of gene models to train <tt>geneid</tt> with (generally &lt; 500 sequences) she can use a "leave-one-out strategy" for evaluating the accuracty (more information in the training tutorial).<br><br>
+
+The user can go through an example of a typical <tt>geneid</tt> "training" protocol  (Training <tt>geneid</tt> for the parasite <i>Perkinsus marinus</i>)  by following this <a href="./training.html">tutorial</a><br><br>
+</p>
 
 # Geneid on line
 
