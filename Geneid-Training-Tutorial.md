@@ -12,12 +12,12 @@
 <b>Initial set of files required for training/evaluation of <tt>geneid</tt>: </b> <br>
 </font>
 </p><ul>
-<li> Fasta sequences containing the training set gene models: <a href="./docs/training/sequence/pmarinus4training.fa">pmarinus4training.fa</a>
-</li><li> Fasta sequences containing the evaluation set gene models: <a href="./docs/training/sequence/pmarinus4evaluation.fa">pmarinus4evaluation.fa</a>
-</li><li> Sequence  including gene models of training set in tabular format: <a href="./docs/training/sequence/pmarinus4training.tbl">pmarinus4training.tbl</a>
-</li><li> Sequence  including gene models of evaluation set in tabular format: <a href="./docs/training/sequence/pmarinus4evaluation.tbl">pmarinus4evaluation.tbl</a>
-</li><li> Annotation file corresponding to training set gene models: <a href="./docs/training/sequence/pmarinus4training.gff">pmarinus4training.gff</a>
-</li><li> Annotation file corresponding to training set gene models: <a href="./docs/training/sequence/pmarinus4evaluation.gff">pmarinus4evaluation.gff</a>
+<li> Fasta sequences containing the training set gene models: <a href="https://raw.githubusercontent.com/Victorg1999/geneid/master/Geneid_Training_Tutorial/pmarinus4training.fa">pmarinus4training.fa</a>
+</li><li> Fasta sequences containing the evaluation set gene models: <a href="https://raw.githubusercontent.com/Victorg1999/geneid/master/Geneid_Training_Tutorial/pmarinus4evaluation.fa">pmarinus4evaluation.fa</a>
+</li><li> Sequence  including gene models of training set in tabular format: <a href="https://raw.githubusercontent.com/Victorg1999/geneid/master/Geneid_Training_Tutorial/pmarinus4training.tbl">pmarinus4training.tbl</a>
+</li><li> Sequence  including gene models of evaluation set in tabular format: <a href="https://raw.githubusercontent.com/Victorg1999/geneid/master/Geneid_Training_Tutorial/pmarinus4evaluation.tbl">pmarinus4evaluation.tbl</a>
+</li><li> Annotation file corresponding to training set gene models: <a href="https://github.com/Victorg1999/geneid/blob/master/Geneid_Training_Tutorial/pmarinus4training.gff">pmarinus4training.gff</a>
+</li><li> Annotation file corresponding to training set gene models: <a href="https://github.com/Victorg1999/geneid/blob/master/Geneid_Training_Tutorial/pmarinus4evaluation.gff">pmarinus4evaluation.gff</a>
 </li></ul>
 <br class="hh">
 <b>NOTE: For <i>Perkinsus marinus</i> we used 765 sequences as part of the training set and 250 gene models to test the newly developed parameter file.</b><br class="hh">
