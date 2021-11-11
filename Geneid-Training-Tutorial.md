@@ -28,34 +28,32 @@
 
 The following wrapper <a href="http://en.wikipedia.org/wiki/Bash">BASH</a> script gives an example of how the CDS and intron sequences can be extracted from the genomic (<b>training</b>) fastas above: <br><br>
 
+```diff
++ #!/bin/bash
 
-<font size="2" face="Verdana" color="blue"><pre>#!/bin/bash
++ mkdir -p ./intron
++ mkdir -p ./cds
++ mkdir -p ./fastas
 
-mkdir -p ./intron
-mkdir -p ./cds
-mkdir -p ./fastas
-
-cd ./fastas/
++ cd ./fastas/
 
 #obtain multi -fastas
 
-TblToFastaFile pmarinus4training.tbl
++ TblToFastaFile pmarinus4training.tbl
 
-while read genomic_id gene_id
-do
-echo $genomic_id
-echo $gene_id
-   egrep -w "$gene_id\$" <b>pmarinus4training.gff</b> &gt;   /tmp/$$gff
-   <b>SSgff -cE</b> ../fastas/$genomic_id   /tmp/$$gff \
-      | sed -e 's/:/_/' -e 's/ CDS//' \
-    &gt; ../cds/$gene_id<br>
-   <b>SSgff -iE</b> ../fastas/$genomic_id   /tmp/$$gff \
-      | sed -e 's/:/_/' -e 's/ Intron.*//' \
-    &gt; ../intron/$gene_id
-done &lt; locus_id_training
-<br><br></pre>
-</font>
-
++ while read genomic_id gene_id
++ do
++ echo $genomic_id
++ echo $gene_id
++   egrep -w "$gene_id\$" <b>pmarinus4training.gff</b> &gt;   /tmp/$$gff
++   <b>SSgff -cE</b> ../fastas/$genomic_id   /tmp/$$gff \
++      | sed -e 's/:/_/' -e 's/ CDS//' \
++    &gt; ../cds/$gene_id<br>
++   <b>SSgff -iE</b> ../fastas/$genomic_id   /tmp/$$gff \
++      | sed -e 's/:/_/' -e 's/ Intron.*//' \
++    &gt; ../intron/$gene_id
++ done &lt; locus_id_training
+```
 <b>NOTE:</b> "locus_id_training" contains the list of all sequences and genes (fields $1 and $9 of the gff file). In the example above the genomic sequences are placed in a directory "fastas" and we the output CDS and intron fastas are output into directories "CDS" and "Intron". <br><br>A series of 765 single or multi-fasta files will be created in each of these 2 directories which should be concatenated into single multi-fasta files. It will also be necessary to convert these files to tabular format which can be done using the following awk script: <a href="./docs/training/software/FastaToTbl">FastaToTbl</a>. Finally the CDS sequences should be converted to proteins and the user should look for any sequences with in-frame stops and remove the from the training/evaluation set. Nucleotide CDS sequences can be converted to protein sequences using the <a href="./docs/training/software/Translate">Translate</a> script (To run Translate the user will also need <a href="./docs/training/software/genetic.code">genetic.code</a>). The user will also use <a href="./docs/training/software/TblToFastaFile">TblToFastaFile</a> to convert the multi-fasta file into separate fasta files. <br class="hh">.<br> 
 
 The following wrapper <a href="http://en.wikipedia.org/wiki/Bash">BASH</a> script lists the steps described above:<br class="hh">
