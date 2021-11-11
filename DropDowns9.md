@@ -3502,7 +3502,7 @@ them building the exonic sequence.
 <p>
 <table width="600" cellpadding="10" border="0">
 <tbody><tr>
-<td bgcolor="orange"><font size="3" face="arial black">Description:</font></td>
+<td bgcolor="orange"><font size="3" face="arial black"><b>Description</b></font></td>
 </tr><tr>
 <td>
 <div class="bulk"><font size="2" face="arial black">
@@ -3512,7 +3512,7 @@ the module which contains the implementation.
 </div>
 </td>
 </tr><tr>
-<td bgcolor="orange"><font size="3" face="arial black">Briefing:</font></td>
+<td bgcolor="orange"><font size="3" face="arial black"><b>Briefing</b></font></td>
 </tr><tr>
 <td bgcolor="skyblue">
 
