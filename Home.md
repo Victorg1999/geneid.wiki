@@ -108,7 +108,7 @@ In order to build a parameter file for <tt>geneid</tt> it is necessary to "train
 Generally as few as 100 gene models could be enough to build a reasonably accurate <tt>geneid</tt> parameter file, but generally a user would want to have as many sequences  as possible (&gt; 500) to build an optimally accurate matrix and also to be able to set aside some of the gene models for testing purposes (see training document).<br><br>
 If a user wants to evaluate the accuracy of the newly developed parameter file she will also require an annotation file and fasta files corresponding to the sequences in the evaluation set. However if a user only has a limited number of gene models to train <tt>geneid</tt> with (generally &lt; 500 sequences) she can use a "leave-one-out strategy" for evaluating the accuracty (more information in the training tutorial).<br><br>
 
-The user can go through an example of a typical <tt>geneid</tt> "training" protocol  (Training <tt>geneid</tt> for the parasite <i>Perkinsus marinus</i>)  by following this <a href="./training.html">tutorial</a><br><br>
+The user can go through an example of a typical <tt>geneid</tt> "training" protocol  (Training <tt>geneid</tt> for the parasite <i>Perkinsus marinus</i>)  by following this <a href="https://genome.crg.es/software/geneid/training.html">tutorial</a><br><br>
 </p>
 
 # Gene predictions on genomes
