@@ -84,7 +84,7 @@ and <em>Tetraodon nigroviridis</em> (which can be used for <em>Fugu rubripes</em
 ##  Samples
 <ul><font size="2" face="arial black">
 <li> INPUT: <a href="https://github.com/Victorg1999/geneid/blob/master/docs/chapter4/sequence/test.fa">test.fa</a>
-</li><li> <a href="./docs/chapter4/samples_html/acceptors.html">Prediction of acceptor splice sites</a>
+</li><li> <a href="https://github.com/Victorg1999/geneid/wiki/1.3-Running-geneid#--gene-prediction">Prediction of acceptor splice sites</a>
 </li><li> <a href="./docs/chapter4/samples_html/exons.html">Prediction of exons</a>
 </li><li> <a href="./docs/chapter4/samples_html/genes.html">Gene prediction</a>
 </li><li> <a href="./docs/chapter4/samples_html/evidences.html">Improving gene prediction by using re-annotation</a>
