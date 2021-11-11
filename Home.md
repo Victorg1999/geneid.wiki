@@ -14,6 +14,7 @@
 
 1.  [Description](#description)
 2.  [Main Features](#main-features)
+3.  [Examples](#examples)
 5.  [geneid on line](#geneid-on-line)
 6.  [Geneid authors email address](#geneid-authors-email-address)
 
@@ -57,28 +58,46 @@ Comments, suggestions and other questions will be warmly welcomed by the authors
 
 <li><tt>geneid</tt> accuracy compares to that of other existing
 "ab initio" gene prediction tools.</li>
-
+<br>
 <li><tt>geneid</tt> is very efficient in terms of speed and memory usage. In
 practice, <tt>geneid</tt> can analyze chromosome size sequences at a rate of
 about 1 Gbp per hour on the Intel(R) Xeon CPU 2.80 Ghz. For the largest
 human chromosome (chr1), it requires 1/2 Gbyte of RAM plus the size of the Fasta
 sequence.
 .<br></li>
-
+<br>
 <li> <tt>geneid</tt> offers support to integrate predictions from multiple sources
 (ESTs, blast HSPs) and to reannotate genomic sequences, via external <tt>gff</tt> files
 and together with the redefinition of the "gene model". <br></li>
-
+<br>
 <li> <tt>geneid</tt> output can be customized to different levels of
 detail, including exhaustive listing of potential signals and exons. Furthermore,
 several output formats as gff or  XML are available.<br></li>
-
+<br>
 <li> There are available parameter files in <tt>geneid v 1.2</tt> for <em>Drosophila Melanogaster</em>,
 <em>human</em> (which can be also used for vertebrate genomes), <em>Dictyostelium discoideum</em>
 and <em>Tetraodon nigroviridis</em> (which can be used for <em>Fugu rubripes</em>) among many others for species spanning the four "classical" kingdoms. The additional currently available parameter files can be found under the section  "<a href="index.html#parameters"><tt>geneid</tt> parameter files</a>" .<br></li>
 </ul>
 
-  
+# Examples
+
+##  Samples
+<ul><font size="2" face="arial black">
+<li> INPUT: <a href="./docs/chapter4/sequence/test.fa">test.fa</a>
+</li><li> <a href="./docs/chapter4/samples_html/acceptors.html">Prediction of acceptor splice sites</a>
+</li><li> <a href="./docs/chapter4/samples_html/exons.html">Prediction of exons</a>
+</li><li> <a href="./docs/chapter4/samples_html/genes.html">Gene prediction</a>
+</li><li> <a href="./docs/chapter4/samples_html/evidences.html">Improving gene prediction by using re-annotation</a>
+</li><li> <a href="./docs/chapter4/samples_html/sr.html">Improving gene prediction by using homology information</a>
+</li></font></ul>
+
+##  Formats
+<ul><font size="2" face="arial black">
+<li><a href="./docs/chapter4/formats_html/geneid.html">geneid format</a> (default)
+</li><li><a href="./docs/chapter4/formats_html/gff.html">gff format</a>
+</li><li><a href="./docs/chapter4/formats_html/xml.html">xml format</a>
+</li><li><a href="./docs/chapter4/formats_html/extended.html">extended format (geneid and gff formats)</a>
+</li></font></ul>
 
 # Geneid on line
 
