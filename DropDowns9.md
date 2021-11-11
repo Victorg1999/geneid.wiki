@@ -17,7 +17,7 @@
 | DumpHash.c | [Description](#dumphash) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/DumpHash.c) |
 | FetchSequence.c | [Description](#fetchsequence) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/FetchSequence.c) |
 | genamic.c | [Description](#genamic) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/genamic.c) |
-| geneid.c | [Description](#geneid) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/geneid.c) |
+| geneidc.c | [Description](#geneidc) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/geneid.c) |
 | GetSitesWithProfile.c | [Description](#getsiteswithprofile) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/GetSitesWithProfile.c) |
 | GetStopCodons.c | [Description](#getstopcodons) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/GetStopCodons.c) |
 | manager.c | [Description](#manager) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/manager.c) |
@@ -40,7 +40,6 @@
 | SwitchFrames.c | [Description](#switchframes) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/SwitchFrames.c) |
 | SwitchPositions.c | [Description](#switchpositions) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/SwitchPositions.c) |
 | Translate.c | [Description](#translate) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/Translate.c) |
-| geneidc.c | [Description](#geneidc) | [Code](https://github.com/Victorg1999/geneid/blob/master/src/geneid.c) |
 | geneidh.c | [Description](#geneidh) | [Code](https://github.com/Victorg1999/geneid/blob/master/include/geneid.h) |
 
 # account
