@@ -18,11 +18,35 @@
 
 # Description
 
-geneid is a program to predict genic elements as splice sites, exons and genes, along eukaryotic DNA sequences. geneid offers some type of support to integrate predictions from multiple sources and allows to improve the quality of predictions by using sequence homology information.  
+<tt>Geneid</tt> is a program to predict genic elements as splice sites, exons and genes, along eukaryotic DNA sequences. <tt>geneid</tt> offers some type of support to integrate predictions from multiple sources and allows to improve the quality of predictions by using sequence homology information.  
+
+<p>
+Designed with a hierarchical structure. 
+<ol>
+<li>In the first step, splice sites, start
+and stop codons are predicted and scored along the sequence using
+Position Weight Arrays (PWAs).</li>
+
+<li>In the second step, exons are built from the sites.
+Exons are scored as the sum of the scores of the defining sites, plus the the
+log-likelihood ratio of a Markov Model for coding DNA.</li> 
+
+<li>Finally, from the set of predicted exons,
+the gene structure is assembled, maximizing the sum of the scores of the assembled exons.</li>
+</ol> 
+<tt>Geneid</tt>
+offers some type of support to integrate predictions from multiple source via external <tt>gff</tt>
+files and the redefinition of the general gene structure or model is also feasible.
+The accuracy of <tt>geneid</tt> compares favorably to that of other existing tools, but
+<tt>geneid</tt> is likely more efficient in terms of speed and memory usage.
+<br><br>
+Currently, <tt>geneid v1.2</tt> analyzes the whole human genome in 3 hours (approx. 1 Gbp / hour) on a processor Intel(R) Xeon CPU 2.80 Ghz.
+<br><br>
+</p>
 
 The program is written in **ANSI C** and runs on UNIX operating systems such as Linux, Solaris or Irix. Installation, setup and usage are pretty fast and simple and there is a wide range of options to configure the behaviour of the program engine.  
-
-geneid source code, compiled binaries and documentation are available under the GNU GENERAL PUBLIC LICENSE.  
+<br>
+<tt>Geneid</tt> source code, compiled binaries and documentation are available under the **GNU GENERAL PUBLIC LICENSE.**  
 
 Comments, suggestions and other questions will be warmly welcomed by the authors.
 
