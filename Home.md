@@ -185,6 +185,9 @@ All of the files can be obtained from our <a href="https://genome.crg.es/pub/sof
 
 <ul>
 <li>
+<p>
+<tt>geneid v 1.4.4 (current development version):</tt><br>
+</p>
 <em><tt>geneid v 1.4.4</tt> full distribution: source code and documentation</em><br>
 <b>(documentation does not yet reflect new features; for help, type geneid -h)</b><br>
 <a href="https://genome.crg.es/pub/software/geneid/geneid_v1.4.4.Jan_13_2011.tar.gz">[DOWNLOAD]</a> <br><br></li>
