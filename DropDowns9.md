@@ -3547,24 +3547,24 @@ to be predicted on (computing NUMEXONS).
 RBSITES
 </font></div></td>
 <td><div class="bulk"><font size="2" face="arial black">
-Given a DNA sequence, one signal per RBSITES nucleotides is the estimated<br>
-ratio of sites which must be copied between 2 fragments<br>
-(computing BACKUPSITES).
+Given a DNA sequence, one signal per RBSITES nucleotides is<br> 
+the estimated ratio of sites which must be copied<br> 
+between 2 fragments (computing BACKUPSITES).
 </font></div></td>
 </tr><tr><td><div class="bulk"><font size="2" face="arial black">
 RBEXONS
 </font></div></td>
 <td><div class="bulk"><font size="2" face="arial black">
-Given a DNA sequence, one exon per RBEXONS nucleotides is the estimated<br>
-ratio of exons which must be copied between 2 fragments<br>
-(computing BACKUPEXONS).
+Given a DNA sequence, one exon per RBEXONS nucleotides is<br> 
+the estimated ratio of exons which must be copied<br>
+between 2 fragments (computing BACKUPEXONS).
 </font></div></td>
 </tr><tr><td><div class="bulk"><font size="2" face="arial black">
 RFIRST
 </font></div></td>
 <td><div class="bulk"><font size="2" face="arial black">
-NUMEXONS / RFIRST initial exons are supposed to be predicted in LENGTHSi<br>
-bases.
+NUMEXONS / RFIRST initial exons are supposed to be predicted<br>
+in LENGTHSi bases.
 </font></div></td>
 </tr><tr><td><div class="bulk"><font size="2" face="arial black">
 RINTER
@@ -3598,8 +3598,8 @@ LENGTHSi bases.
 FSORT
 </font></div></td>
 <td><div class="bulk"><font size="2" face="arial black">
-FSORT * NUMEXONS is the maximum number of predicted exons (both strands)<br>
-in LENGTHSi bases.
+FSORT * NUMEXONS is the maximum number of predicted<br>
+exons (both strands) in LENGTHSi bases.
 </font></div></td>
 </tr><tr><td><div class="bulk"><font size="2" face="arial black">
 NUMEVIDENCES
