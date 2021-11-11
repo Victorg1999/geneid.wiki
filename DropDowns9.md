@@ -3533,8 +3533,8 @@ Nucleotides shared between 2 consecutive fragments.
 RSITES
 </font></div></td>
 <td><div class="bulk"><font size="2" face="arial black">
-Given a DNA sequence, one signal per RSITES nucleotides is
-estimated to be predicted on (computing NUMSITES).
+Given a DNA sequence, one signal per RSITES nucleotides<br>
+is estimated to be predicted on (computing NUMSITES).
 </font></div></td>
 </tr><tr><td><div class="bulk"><font size="2" face="arial black">
 REXONS
@@ -3647,8 +3647,8 @@ MAXISOCHORES
 Maximum number of isochores in the parameters file.
 </font></div></td>
 </tr><tr><td><div class="bulk"><font size="2" face="arial black">
-EXONLENGTH <br>
-SINGLEGENELENGTH <br>
+EXONLENGTH<br>
+SINGLEGENELENGTH<br>
 ORFLENGTH 
 </font></div></td>
 <td><div class="bulk"><font size="2" face="arial black">
