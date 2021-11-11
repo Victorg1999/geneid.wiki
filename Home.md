@@ -181,6 +181,20 @@ All of the files can be obtained from our <a href="https://genome.crg.es/pub/sof
 </blockquote>
 </ul>
 
+<br>
+
+<ul>
+<li>
+<em><tt>geneid v 1.4.4</tt> full distribution: source code and documentation</em><br>
+<b>(documentation does not yet reflect new features; for help, type geneid -h)</b><br>
+<a href="https://genome.crg.es/pub/software/geneid/geneid_v1.4.4.Jan_13_2011.tar.gz">[DOWNLOAD]</a> <br><br></li>
+<b>Note: </b>Please, verify the check-sum file value<br><br>
+<blockquote>
+<font color="red">Type: md5sum  geneid_v1.4.4.Jan_13_2011.tar.gz</font><br><br>
+<font color="green">-&gt; 05c00f283a8fa996418aff0bc8db1c6d</font>
+</blockquote>
+</ul>
+
 
 
 # Geneid on line
