@@ -23,6 +23,8 @@
 9.  [Geneid Parameter Files](#geneid-parameter-files)
 10. [Web Server](#web-server)
 11. [If you encounter problems](#if-you-encounter-problems)
+12. [References](#references)
+13. [Authors and acknowledgements](#authors-and-acknowledgements)
 122.  [geneid on line](#geneid-on-line)
 123.  [Geneid authors email address](#geneid-authors-email-address)
 
@@ -483,7 +485,50 @@ geneid distribution can be obtained through anonymous ftp to:
 
 *   ftp.imim.es in the directory /pub/software/geneid
 
-  
+# References
+
+<ul class="lst">
+
+<li> E. Blanco, G. Parra and R. Guig�, <br class="hh">
+      "Using geneid to Identify Genes.", <br class="hh">
+      <b>In</b> A. Baxevanis, editor: <br class="hh">
+      <i>Current Protocols in Bioinformatics.</i> Unit 4.3. <br class="hh">
+      John Wiley &amp; Sons Inc., New York (2002) (in press) <br><br class="hh"></li>
+
+<li> E. Blanco, G. Parra, S. Castellano, J.F. Abril,
+     M. Burset, X. Fustero, X. Messeguer and R. Guigó <br class="hh">
+     "Gene Prediction in the Post-Genomic Era." <br class="hh">
+      IX<sup style="font-size: 9pt; font-style: italic;"> th &nbsp;</sup>ISMB (Poster), Copenhagen, Denmark (2001)<br><br class="hh"> </li>
+
+
+
+<li> G. Parra, E. Blanco, and R. Guig�, <br class="hh">
+     "Geneid in <i> Drosophila</i>", <br class="hh">
+     <i>Genome Research</i> 10(4):511-515 (2000). <br><br class="hh"></li>
+
+<li> R. Guig�,  <br class="hh">
+     "Assembling genes from predicted exons in linear time with dynamic programming",   <br class="hh">
+     <i>Journal of Computational Biology</i>, 5:681-702 (1998). <br><br class="hh"></li>
+
+<li> R. Guig�, S. Knudsen, N. Drake, and T. F. Smith,   <br class="hh">
+     "Prediction of gene structure",  <br class="hh">
+     <i>Journal of Molecular Biology</i>, 226:141-157 (1992). <br></li>
+
+</ul>
+
+# Authors and acknowledgements
+
+<p>&nbsp;<br class="hh">
+The current version of <tt>geneid</tt> has been written by
+<a href="MAILTO:eblanco@imim.es"><b>Enrique Blanco</b></a>,
+<a href="MAILTO:eblanco@imim.es"><b>Tyler Alioto</b></a> and
+<a href="MAILTO:rguigo@imim.es"><b>Roderic Guigó</b>.</a> <br>
+The parameter files have been constructed by
+<a href="MAILTO:gparra@imim.es"><b>Genis Parra</b></a>,
+<a href="MAILTO:gparra@imim.es"><b>Tyler Alioto</b></a>
+and <a href="MAILTO:fcamara@imim.es"><b>Francisco Camara</b></a>. <br>
+With contributions from Josep F.Abril, Moises Burset and Xavier Messeguer. <br><br></p>
+
 
 # Geneid authors email address
 
