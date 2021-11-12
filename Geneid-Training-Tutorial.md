@@ -1,6 +1,7 @@
-<td class="userspace" border="0" cellpadding="0" cellspacing="0">
-
 **<u>Training Tutorial</u>**
+
+* [References](#references)
+* [Authors and acknowledgements](#authors-and-acknowledgements)
 
 <br>
 
@@ -198,9 +199,8 @@ gawk '{print $1"_"$4}' pmarinus4training.gff | sort \
 
 If the user goes through the training protocol described in the BASH scripts of the previous section she should now have the following files required in subsequent steps: <br class="hh">
 
-<font size="2" face="arial black">
-</font><p><font size="2" face="arial black">&nbsp;<br class="hh">
-<b> Set of files required in subsequent <tt>geneid</tt> training steps: </b> <br>
+<b> Set of files required in subsequent geneid training steps </b>
+<br>
 </font>
 </p><ul>
 <li> Multi-fasta of training CDS sequences: <a href="./docs/training/output/all.cds.fa">all.cds.fa</a>
@@ -265,9 +265,8 @@ files.awk <b>30 36</b> log_mat.donors &gt; donor.geneid
 
 If the user follows the the steps above and calculates PWMs for each of the two splice sites and start codon she will generate the following files that can be introduced directly into the newly developed parameter file:<br>
 
-<font size="2" face="arial black">
-</font><p><font size="2" face="arial black">&nbsp;<br class="hh">
-<b>PWMs for start codon and splice sites that should be incorporated into parameter file: </b> <br>
+<b> PWMs for start codon and splice sites that should be incorporated into parameter file</b>
+ <br>
 </font>
 </p><ul>
 <li> PWM for donor site in <tt>geneid</tt> format : <a href="./docs/training/parameter/donor.geneid">donor.geneid</a>
@@ -721,21 +720,14 @@ If you encounter problems using <tt>geneid</tt>, or have suggestions on how to i
 </p>
 
 
-<table width="100%" cellspacing="0" cellpadding="0" border="0">
-<tbody><tr>
-<td class="section" border="0" cellpadding="0" cellspacing="0" width="80%" align="LEFT">
-<font class="K" size="5"><a name="refs">References</a></font>
-</td>
-<td class="section" border="0" cellpadding="0" cellspacing="0" width="20%" align="RIGHT">
-<a href="index.html#TOP" onmouseover="window.status='TOP:INDEX';">
-<img class="pnt" src="/g_icons/top.gif" width="15" height="15" border="0"></a>
-</td></tr>
-</tbody></table>
+
+# References
+
 <p>&nbsp;<br class="hh">
 
 </p><ul class="lst">
 
-<li> E. Blanco, G. Parra and R. Guig�, <br class="hh">
+<li> E. Blanco, G. Parra and R. Guigo, <br class="hh">
       "Using geneid to Identify Genes.", <br class="hh">
       <b>In</b> A. Baxevanis, editor: <br class="hh">
       <i>Current Protocols in Bioinformatics.</i> Unit 4.3. <br class="hh">
@@ -747,39 +739,31 @@ If you encounter problems using <tt>geneid</tt>, or have suggestions on how to i
       IX<sup style="font-size: 9pt; font-style: italic;"> th &nbsp;</sup>ISMB (Poster), Copenhagen, Denmark (2001)<br><br class="hh"> </li>
 
 
-<li> G. Parra, E. Blanco, and R. Guig�, <br class="hh">
+<li> G. Parra, E. Blanco, and R. Guigo, <br class="hh">
      "Geneid in <i> Drosophila</i>", <br class="hh">
      <i>Genome Research</i> 10(4):511-515 (2000). <br><br class="hh"></li>
 
-<li> R. Guig�,  <br class="hh">
+<li> R. Guigo,  <br class="hh">
      "Assembling genes from predicted exons in linear time with dynamic programming",   <br class="hh">
      <i>Journal of Computational Biology</i>, 5:681-702 (1998). <br><br class="hh"></li>
 
 
-<li> M. Burset and  R. Guig�   <br class="hh">
+<li> M. Burset and  R. Guigo   <br class="hh">
      "Evaluation of gene structure prediction programs",  <br class="hh">
      <i> Genomics</i>, 34(3):353-367 (1996). <br><br class="hh"></li>
 
 
-<li> R. Guig�, S. Knudsen, N. Drake, and T. F. Smith,   <br class="hh">
+<li> R. Guigo, S. Knudsen, N. Drake, and T. F. Smith,   <br class="hh">
      "Prediction of gene structure",  <br class="hh">
      <i>Journal of Molecular Biology</i>, 226:141-157 (1992). <br></li>
 
 
 </ul>
 
-<p></p>
 
-<table width="100%" cellspacing="0" cellpadding="0" border="0">
-<tbody><tr>
-<td class="section" border="0" cellpadding="0" cellspacing="0" width="80%" align="LEFT">
-<font class="K" size="5"><a name="ack">Authors and acknowledgements</a></font>
-</td>
-<td class="section" border="0" cellpadding="0" cellspacing="0" width="20%" align="RIGHT">
-<a href="index.html#TOP" onmouseover="window.status='TOP:INDEX';">
-<img class="pnt" src="/g_icons/top.gif" width="15" height="15" border="0"></a>
-</td></tr>
-</tbody></table>
+
+# Authors and acknowledgements
+
 <p>&nbsp;<br class="hh">
 The current version of <tt>geneid</tt> has been written by
 <a href="MAILTO:eblanco@imim.es"><b>Enrique Blanco</b></a>,
@@ -798,5 +782,9 @@ This training tutorial document was prepared by:
 <font size="4"><tt>geneid</tt> is under <a href="/main/GNU-GPL.html" onmouseover="window.status='GNU General Public License';"> GNU General Public License</a></font>.
 </center>
 <p></p>
-
 </td>
+<br><br>
+
+[Back to top](#top)
+[Go Wiki](https://github.com/Victorg1999/geneid/wiki)
+
