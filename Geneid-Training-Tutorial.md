@@ -336,7 +336,7 @@ At this stage the user can start building an initial (un-optimized) version of t
 
 At this point the user can start introducing the start codon and splice site profiles into the appropriate places in the template file. It should be noted that at present the syntax has to be strictly followed. <br><br> The start site profile (<a href="./docs/training/parameter/starts.geneid">starts.geneid</a>) should be inserted after the comment <b>"# These are the start transition probabilities"</b>. Furthermore each of the profiles has four parameters that should be considered when inserting them; for example for the start profile <br><br>
 
-# Parameters to Predict Sites: Lenght, Offset, Cutoff and order (Markov chain)<br>
+Parameters to Predict Sites: Lenght, Offset, Cutoff and order (Markov chain)<br>
 Start_profile<br>
 <b>13 8 -5 0</b><br><br>
 
