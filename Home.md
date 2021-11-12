@@ -174,6 +174,10 @@ All of the files can be obtained from our <a href="https://genome.crg.es/pub/sof
 <p><b>Cummulative change log: </b><a href="ChangeLog">ChangeLog</a>
 </p>
 
+<p>
+<tt>geneid v 1.4:</tt>
+</p>
+
 <ul>
 <details close>
 <summary><em><tt>geneid v 1.4.4</tt> full distribution: source code and documentation</em></summary>
@@ -209,6 +213,10 @@ All of the files can be obtained from our <a href="https://genome.crg.es/pub/sof
 
 <br>
 
+<p>
+<tt>geneid v 1.3:</tt>
+</p>
+
 <ul>
 <details close>
 <summary> <tt>geneid v 1.3 preview release 3 (version used for NGASP phase II category 4):</tt></summary>
@@ -243,6 +251,10 @@ All of the files can be obtained from our <a href="https://genome.crg.es/pub/sof
 </ul>
 
 <br>
+
+<p>
+<tt>geneid v 1.2:</tt>
+</p>
 
 <ul>
 <details close>
@@ -285,30 +297,29 @@ All of the files can be obtained from our <a href="https://genome.crg.es/pub/sof
 <b>Old releases:</b> <br class="hh"><br>
 </p>
 
-<p>
-<tt>geneid v 1.1:</tt>
-</p>
+
 
 <ul>
-<li>
-<em><tt>geneid v 1.1</tt> full distribution: source code and documentation</em> <br>
-<a href="https://genome.crg.es/pub/software/geneid/geneid_v1.1.Feb_26_2003.tar.gz">[DOWNLOAD]</a> <br></li><br>
-<li>
-<em><tt>geneid v 1.1</tt> Linux binary</em>  (gcc version 2.95 19990728)<br>
-<a href="https://genome.crg.es/pub/software/geneid/geneid.Oct_09_2002">[DOWNLOAD]</a>
-</li><br>
-<li>
-<em><tt>geneid v 1.1</tt> documentation (HTML)</em> <br>
+<details close>
+<summary> <tt>geneid v 1.1:</tt></summary>
+<br>
+<li><em><tt>geneid v 1.1</tt> full distribution: source code and documentation</em><br>
+<a href="https://genome.crg.es/pub/software/geneid/geneid_v1.1.Feb_26_2003.tar.gz">[DOWNLOAD]</a> <br><br></li>
+<li><em><tt>geneid v 1.1</tt> Linux binary</em>  (gcc version 2.95 19990728)<br>
+<a href="https://genome.crg.es/pub/software/geneid/geneid.Oct_09_2002">[DOWNLOAD]</a> <br><br></li>
+<br>
+<li><em><tt>geneid v 1.1</tt> documentation (HTML)</em> <br>
 <a href="https://genome.crg.es/pub/software/geneid/docs.Jul_15_2002.tar.gz">[DOWNLOAD]</a>
 <a href="./docs/index.html">[READ]</a><br></li>
+</details close>
 </ul>
 
 <br>
 
-<p><tt>geneid v 1.0:</tt>
-</p>
-
 <ul>
+<details close>
+<summary> <tt>geneid v 1.0:</tt> </summary>
+<br>
 <li> <em><tt>geneid v 1.0</tt> full distribution: source code and documentation</em><br>
 &nbsp;&nbsp;&nbsp;&nbsp;
 <a href="https://genome.crg.es/pub/software/geneid/geneid_v1.0.Sep_08_2000.tar.gz">[DOWNLOAD]</a> <br></li> 
@@ -330,15 +341,15 @@ All of the files can be obtained from our <a href="https://genome.crg.es/pub/sof
 
 <br>
 
-<p>
-<tt>geneid v 1.0 (Parallel version):</tt>
-<font color="red"> <b>Requires UNIX/LINUX pthreads library</b></font> <br>
-</p>
-
 <ul>
-<li> <em><tt>geneid Parallel</tt> full distribution: source code and documentation</em> <br>
+<details close>
+<summary><tt>geneid v 1.0 (Parallel version):</tt></summary>
+<br>
+<b>Requires UNIX/LINUX pthreads library</b> <br>
+<li><em><tt>geneid Parallel</tt> full distribution: source code and documentation</em> <br>
 &nbsp;&nbsp;&nbsp;&nbsp;
 <a href="https://genome.crg.es/pub/software/geneid/geneidP_v1.0.Jan_08_2001.tar.gz">[DOWNLOAD]</a> <br></li>
+</details close>
 </ul>
 
 # Geneid Parameter Files
