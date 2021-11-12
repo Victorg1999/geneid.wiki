@@ -544,7 +544,7 @@ If you need help about geneid, send a message to:
 
 <hr>
 
-<b> This training tutorial document was prepared by: Francisco Camara.</b>
+<p> This training tutorial document was prepared by: <a href="MAILTO:fcamara@imim.es"><b>Francisco Camara</b></a></p>
 
 [Back to top](#top)
 
