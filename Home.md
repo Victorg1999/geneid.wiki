@@ -21,6 +21,8 @@
 7.  [Speed](#speed)
 8.  [Source Code Distribution](#source-code-distribution)
 9.  [Geneid Parameter Files](#geneid-parameter-files)
+10. [Web Server](#web-server)
+11. [If you encounter problems](#if-you-encounter-problems)
 122.  [geneid on line](#geneid-on-line)
 123.  [Geneid authors email address](#geneid-authors-email-address)
 
@@ -457,7 +459,11 @@ for more details about the different parts of parameter files as well as their s
 </li><li><a href="https://genome.crg.es/pub/software/geneid/rice.param.Dec_4_2003">Oryza sativa</a>
 </li></ul>
 
+# Web Server
 
+<p>&nbsp;<br class="hh">
+A <a href="/software/geneid/geneid.html"><tt>geneid</tt> web server</a> is available to submit sequences over the Internet. There is no limit to the length of the submitted sequence, other than the imposed by the Internet (except when plotting is required).
+</p>
 
 # Geneid on line
 
@@ -466,7 +472,12 @@ geneid homepage including more information about program such as accuracy or eff
 *   [http://www1.imim.es/software/geneid/index.html](http://www1.imim.es/software/geneid/index.html) (web)
 *   [http://www1.imim.es/geneid.html](http://www1.imim.es/geneid.html) (server)
 
-  
+# If you encounter problems...
+
+<p>&nbsp;<br class="hh">
+If you encounter problems using <tt>geneid</tt>, or have suggestions on how to improve it  send an  e-mail to
+<a href="MAILTO:geneid@crg.es">geneid@crg.es</a>
+</p>
 
 geneid distribution can be obtained through anonymous ftp to:
 
