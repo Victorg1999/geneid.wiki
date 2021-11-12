@@ -269,7 +269,7 @@ All of the files can be obtained from our <a href="https://genome.crg.es/pub/sof
 <a href="./docs/chapter3/index.html">Instructions to install <tt>geneid</tt></a> in your computer. <br class="hh">
 </p>
 
-<br>
+<hr>
 
 <p>
 <b>Old releases:</b> <br class="hh"><br>
@@ -301,13 +301,17 @@ All of the files can be obtained from our <a href="https://genome.crg.es/pub/sof
 <ul>
 <li> <em><tt>geneid v 1.0</tt> full distribution: source code and documentation</em><br>
 &nbsp;&nbsp;&nbsp;&nbsp;
-<a href="https://genome.crg.es/pub/software/geneid/geneid_v1.0.Sep_08_2000.tar.gz">[DOWNLOAD]</a> <br></li>
+<a href="https://genome.crg.es/pub/software/geneid/geneid_v1.0.Sep_08_2000.tar.gz">[DOWNLOAD]</a> <br></li> 
+
+<br>
 
 <li> <em><tt>geneid v 1.0</tt> binary files for some architectures</em> <br>
 &nbsp;&nbsp;&nbsp;&nbsp;
 <a href="https://genome.crg.es/pub/software/geneid/geneid_v1.0.Linux.Sep_08_2000.tar.gz">Linux</a>,
 <a href="https://genome.crg.es/pub/software/geneid/geneid_v1.0.SGI.Sep_08_2000.tar.gz">SGI</a> and
 <a href="https://genome.crg.es/pub/software/geneid/geneid_v1.0.Solaris.Aug_22_2000.tar.gz">Solaris</a>. <br></li>
+
+<br>
 
 <li> <em><tt>geneid v 1.0</tt> documentation (PostScript)</em> <br>
 &nbsp;&nbsp;&nbsp;&nbsp;
@@ -318,7 +322,7 @@ All of the files can be obtained from our <a href="https://genome.crg.es/pub/sof
 
 <p>
 <tt>geneid v 1.0 (Parallel version):</tt>
-<font color="red"> -- Requires UNIX/LINUX pthreads library --</font> <br>
+<font color="red"> <b>Requires UNIX/LINUX pthreads library</b></font> <br>
 </p>
 
 <ul>
