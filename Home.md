@@ -497,8 +497,6 @@ If you encounter problems using <tt>geneid</tt>, or have suggestions on how to i
 <a href="MAILTO:geneid@crg.es">geneid@crg.es</a>
 </p>
 
-geneid distribution can be obtained through anonymous ftp to:
-
 *   ftp.imim.es in the directory /pub/software/geneid
 
 # References
