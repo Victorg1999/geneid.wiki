@@ -86,7 +86,7 @@ several output formats as gff or  XML are available.<br></li>
 <br>
 <li> There are available parameter files in <tt>geneid v 1.2</tt> for <em>Drosophila Melanogaster</em>,
 <em>human</em> (which can be also used for vertebrate genomes), <em>Dictyostelium discoideum</em>
-and <em>Tetraodon nigroviridis</em> (which can be used for <em>Fugu rubripes</em>) among many others for species spanning the four "classical" kingdoms. The additional currently available parameter files can be found under the section  "<a href="index.html#parameters"><tt>geneid</tt> parameter files</a>" .<br></li>
+and <em>Tetraodon nigroviridis</em> (which can be used for <em>Fugu rubripes</em>) among many others for species spanning the four "classical" kingdoms. The additional currently available parameter files can be found under the section  "<a href="https://github.com/Victorg1999/geneid/wiki#geneid-parameter-files"><tt>geneid</tt> parameter files</a>" .<br></li>
 </ul>
 
 # Examples
