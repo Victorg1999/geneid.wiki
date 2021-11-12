@@ -209,10 +209,10 @@ All of the files can be obtained from our <a href="https://genome.crg.es/pub/sof
 <em><tt>geneid v 1.3</tt> full distribution: source code and documentation</em><br>
 <b>(documentation does not yet reflect new features; for help, type geneid -h)</b><br>
 <a href="https://genome.crg.es/pub/software/geneid/geneid_v1.3.Mar_30_2007.tar.gz">[DOWNLOAD]</a> <br><br></li>
-<b>Note: </b>Please, verify the check-sum file value<br>
+<b>Note: </b>Please, verify the check-sum file value<br><br>
 <blockquote>
-<font color="red">Type: md5sum geneid_v1.3.Mar_30_2007.tar.gz</font><br>
-<font color="green">-&gt; 10cad4e6ae25a57fcc6bb062692626ae</font><br><br><br>
+<font color="red">Type: md5sum geneid_v1.3.Mar_30_2007.tar.gz</font><br><br>
+<font color="green">-&gt; 10cad4e6ae25a57fcc6bb062692626ae</font>
 </blockquote>
 </ul>
 
@@ -224,10 +224,10 @@ All of the files can be obtained from our <a href="https://genome.crg.es/pub/sof
 <em><tt>geneid v 1.3</tt> full distribution: source code and documentation</em><br>
 <b>(documentation does not yet reflect new features; for help, type geneid -h)</b><br>
 <a href="https://genome.crg.es/pub/software/geneid/geneid_v1.3.Dec_21_2006.tar.gz">[DOWNLOAD]</a> <br><br></li>
-<b>Note: </b>Please, verify the check-sum file value<br>
+<b>Note: </b>Please, verify the check-sum file value<br><br>
 <blockquote>
-<font color="red">Type: md5sum geneid_v1.3.Dec_21_2006.tar.gz</font><br>
-<font color="green">-&gt; 1ff0f870e5ec5a553e4603102a9d7c62</font><br><br><br>
+<font color="red">Type: md5sum geneid_v1.3.Dec_21_2006.tar.gz</font><br><br>
+<font color="green">-&gt; 1ff0f870e5ec5a553e4603102a9d7c62</font>
 </blockquote>
 </ul>
 
@@ -241,20 +241,24 @@ All of the files can be obtained from our <a href="https://genome.crg.es/pub/sof
 <li>
 <em><tt>geneid v 1.2</tt> full distribution: source code and documentation</em><br>
 <a href="https://genome.crg.es/pub/software/geneid/geneid_v1.2.March_1_2005.tar.gz">[DOWNLOAD]</a> <br><br></li>
-<b>Note: </b>Please, verify the check-sum file value<br>
+<b>Note: </b>Please, verify the check-sum file value<br><br>
 <blockquote>
-<font color="red">Type: md5sum geneid_v1.2.March_1_2005.tar.gz</font><br>
-<font color="green">-&gt; 6f350210ead7e49ac76be1fd17ef91f9</font><br><br><br>
+<font color="red">Type: md5sum geneid_v1.2.March_1_2005.tar.gz</font><br><br>
+<font color="green">-&gt; 6f350210ead7e49ac76be1fd17ef91f9</font>
 </blockquote>
 <li>
 <em><tt>geneid v 1.2</tt> Solaris 64-bits distribution</em><br>
 (Makefiles optimized by Mithun Sridharan, Sun Microsystems GmbH)<br>
 <a href="https://genome.crg.es/pub/software/geneid/geneid_v1.2.Solarisx64.Jun_07_2006.tar.gz">[FULL VERSION - DOWNLOAD]</a>
 <a href="https://genome.crg.es/pub/software/geneid/geneid_v1.2.Solarisx64.Jun_07_2006">[BINARY FILE]</a>
-</li><li>
+</li><br>
+
+<li>
 <em><tt>geneid v 1.2</tt> Linux binary</em>  (gcc version 3.3.1)<br>
 <a href="https://genome.crg.es/pub/software/geneid/geneid.March_1_2005">[DOWNLOAD]</a>
-</li><li>
+</li><br>
+
+<li>
 <em><tt>geneid v 1.2</tt> documentation (HTML)</em> <br>
 <a href="./docs_1.2/index.html">[READ]</a><br></li>
 </ul>
@@ -271,8 +275,6 @@ All of the files can be obtained from our <a href="https://genome.crg.es/pub/sof
 <b>Old releases:</b> <br class="hh"><br>
 </p>
 
-<br>
-
 <p>
 <tt>geneid v 1.1:</tt>
 </p>
@@ -280,11 +282,12 @@ All of the files can be obtained from our <a href="https://genome.crg.es/pub/sof
 <ul>
 <li>
 <em><tt>geneid v 1.1</tt> full distribution: source code and documentation</em> <br>
-<a href="https://genome.crg.es/pub/software/geneid/geneid_v1.1.Feb_26_2003.tar.gz">[DOWNLOAD]</a> <br></li>
+<a href="https://genome.crg.es/pub/software/geneid/geneid_v1.1.Feb_26_2003.tar.gz">[DOWNLOAD]</a> <br></li><br>
 <li>
 <em><tt>geneid v 1.1</tt> Linux binary</em>  (gcc version 2.95 19990728)<br>
 <a href="https://genome.crg.es/pub/software/geneid/geneid.Oct_09_2002">[DOWNLOAD]</a>
-</li><li>
+</li><br>
+<li>
 <em><tt>geneid v 1.1</tt> documentation (HTML)</em> <br>
 <a href="https://genome.crg.es/pub/software/geneid/docs.Jul_15_2002.tar.gz">[DOWNLOAD]</a>
 <a href="./docs/index.html">[READ]</a><br></li>
