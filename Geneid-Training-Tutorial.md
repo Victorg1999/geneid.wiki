@@ -2,6 +2,7 @@
 
 * [References](#references)
 * [Authors and acknowledgements](#authors-and-acknowledgements)
+* [Go Wiki](https://github.com/Victorg1999/geneid/wiki)
 
 <br>
 
@@ -786,5 +787,3 @@ This training tutorial document was prepared by:
 <br><br>
 
 [Back to top](#top)
-[Go Wiki](https://github.com/Victorg1999/geneid/wiki)
-
