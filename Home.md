@@ -464,7 +464,7 @@ for more details about the different parts of parameter files as well as their s
 # Web Server
 
 <p>&nbsp;<br class="hh">
-A <a href="/software/geneid/geneid.html"><tt>geneid</tt> web server</a> is available to submit sequences over the Internet. There is no limit to the length of the submitted sequence, other than the imposed by the Internet (except when plotting is required).
+A <a href="https://github.com/Victorg1999/gene-id-web/blob/pre-prod/client/src/components/GeneIdFormComponent.vue"><tt>geneid</tt> web server</a> is available to submit sequences over the Internet. There is no limit to the length of the submitted sequence, other than the imposed by the Internet (except when plotting is required).
 </p>
 
 # Geneid on line
