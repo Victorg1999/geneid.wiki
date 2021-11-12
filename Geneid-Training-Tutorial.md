@@ -56,7 +56,15 @@ The following wrapper <a href="http://en.wikipedia.org/wiki/Bash">BASH</a> scrip
     &gt; ../intron/$gene_id
  done &lt; locus_id_training
 ```
-<b>NOTE:</b> "locus_id_training" contains the list of all sequences and genes (fields $1 and $9 of the gff file). In the example above the genomic sequences are placed in a directory "fastas" and we the output CDS and intron fastas are output into directories "CDS" and "Intron". <br><br>A series of 765 single or multi-fasta files will be created in each of these 2 directories which should be concatenated into single multi-fasta files. It will also be necessary to convert these files to tabular format which can be done using the following awk script: <a href="https://github.com/Victorg1999/geneid/blob/master/Geneid_Training_Tutorial/FastaToTbl">FastaToTbl</a>. Finally the CDS sequences should be converted to proteins and the user should look for any sequences with in-frame stops and remove the from the training/evaluation set. Nucleotide CDS sequences can be converted to protein sequences using the <a href="https://github.com/Victorg1999/geneid/blob/master/Geneid_Training_Tutorial/Translate">Translate</a> script (To run Translate the user will also need <a href="https://github.com/Victorg1999/geneid/blob/master/Geneid_Training_Tutorial/genetic.code">genetic.code</a>). The user will also use <a href="https://github.com/Victorg1999/geneid/blob/master/Geneid_Training_Tutorial/TblToFastaFile">TblToFastaFile</a> to convert the multi-fasta file into separate fasta files. <br class="hh"><br> 
+<b>NOTE:</b> "locus_id_training" contains the list of all sequences and genes (fields $1 and $9 of the gff file). In the example above the genomic sequences are placed in a directory "fastas" and we the output CDS and intron fastas are output into directories "CDS" and "Intron". <br><br>
+
+A series of 765 single or multi-fasta files will be created in each of these 2 directories which should be concatenated into single multi-fasta files. It will also be necessary to convert these files to tabular format which can be done using the following awk script: <a href="https://github.com/Victorg1999/geneid/blob/master/Geneid_Training_Tutorial/FastaToTbl">FastaToTbl</a>. 
+<br><br>
+
+Finally the CDS sequences should be converted to proteins and the user should look for any sequences with in-frame stops and remove the from the training/evaluation set. Nucleotide CDS sequences can be converted to protein sequences using the <a href="https://github.com/Victorg1999/geneid/blob/master/Geneid_Training_Tutorial/Translate">Translate</a> script (To run Translate the user will also need <a href="https://github.com/Victorg1999/geneid/blob/master/Geneid_Training_Tutorial/genetic.code">genetic.code</a>). 
+<br><br>
+
+The user will also use <a href="https://github.com/Victorg1999/geneid/blob/master/Geneid_Training_Tutorial/TblToFastaFile">TblToFastaFile</a> to convert the multi-fasta file into separate fasta files. <br class="hh"><br> 
 
 The following wrapper <a href="http://en.wikipedia.org/wiki/Bash">BASH</a> script lists the steps described above:<br class="hh">
 <br>
@@ -130,7 +138,10 @@ egrep -vf seqs_wrong_Don Donor_sites.tbl &gt; Donor_sites_filter1.tbl
 
 
 In the following step of the training process the user will derive frequency matrices for the donors, acceptors and start codons.<br>
-However to do this the user will first have to parse the sequences (normally the sequences in which the gene models are embedded) for background dinucleotides ("GT","AG" or "ATG") flanked by approximately 30 nucleotides of sequence on each side. The awk program <a href="./docs/training/software/FindRegexp">"FindRegexp"</a> and the BASH script <a href="./docs/training/software/BoundarySites.sh">"BoundarySites.sh"</a> can be used to obtain these background sequences in an appropriate format. Furthermore in order to exclude the real donors, acceptors and starts from the background the user can use a combination of awk and linux commands (as shown below).  It should be pointed out that this program can be very slow if we are dealing with large fasta files. <br><br>
+However to do this the user will first have to parse the sequences (normally the sequences in which the gene models are embedded) for background dinucleotides ("GT","AG" or "ATG") flanked by approximately 30 nucleotides of sequence on each side. 
+<br><br>
+
+The awk program <a href="./docs/training/software/FindRegexp">"FindRegexp"</a> and the BASH script <a href="./docs/training/software/BoundarySites.sh">"BoundarySites.sh"</a> can be used to obtain these background sequences in an appropriate format. Furthermore in order to exclude the real donors, acceptors and starts from the background the user can use a combination of awk and linux commands (as shown below).  It should be pointed out that this program can be very slow if we are dealing with large fasta files. <br><br>
 
 The following BASH script demonstrates how the user can obtain the background data for "GT", "AG" and "ATG":
 <br><br>
@@ -208,8 +219,9 @@ If the user goes through the training protocol described in the BASH scripts of 
 The files above should be all the user needs can to compute the markov models or PWMs for the splice sites and for deriving a model for coding DNA.<br><br>
 
 
-Once the user has obtained a large set of background ATG, GT and AGs ("false" start codon and splice sites) and extracted the real splice sites and start codon profiles from the annotated sequences as described in the previous section she can proceed to calculate the frequencies of nucleotides at the positions surrounding the different sites (false and real) by using the awk script <a href="./docs/training/software/frequency.awk">frequency.awk</a>.<br> 
-Then the user should determine the range around the sites which is informative (<i>i.e</i> the positional frequency of nucleotides flanking the sites is significantly different from the same positional frequencies in "false" background sites) by running another awk script: <a href="./docs/training/software/information.awk">information.awk</a>. This will give the user an indication of the range of nucleotides around the splice sites and start codon which are usefule to use in building the position weight matrices (PWMs). <br>
+Once the user has obtained a large set of background ATG, GT and AGs ("false" start codon and splice sites) and extracted the real splice sites and start codon profiles from the annotated sequences as described in the previous section she can proceed to calculate the frequencies of nucleotides at the positions surrounding the different sites (false and real) by using the awk script <a href="./docs/training/software/frequency.awk">frequency.awk</a>.<br><br>
+
+Then the user should determine the range around the sites which is informative (<i>i.e</i> the positional frequency of nucleotides flanking the sites is significantly different from the same positional frequencies in "false" background sites) by running another awk script: <a href="./docs/training/software/information.awk">information.awk</a>. This will give the user an indication of the range of nucleotides around the splice sites and start codon which are usefule to use in building the position weight matrices (PWMs). <br><br>
 
 Furthermore the information content within the real splice sites and start codon profiles can be displayed as a graph (using the <a href="./docs/training/software/pictogram.tar.gz">pictogram (tar-gzipped version)</a> tool), in which the nucleotide height at any given position is proportional to the frequency of the base at that position with the information content being displayed as bit scores.  The following example shows the <a href="./docs/training/html/donor.html">Donor site profile</a> diagram the user would obtain for <i>P. marinus</i>. This example shows that the Donor profile includes nucleotides carrying significant information from positions -2 to +3 (with reference to the GT dinucleotide). <br><br>
 
@@ -249,9 +261,9 @@ gawk -f aux4.awk freq.GTs.1 freq.donors.1 &gt; log_mat.donors
 files.awk <b>30 36</b> log_mat.donors &gt; donor.geneid
 ```
 
-<br><br>
+<br>
 
-If the user follows the the steps above and calculates PWMs for each of the two splice sites and start codon she will generate the following files that can be introduced directly into the newly developed parameter file:<br><br>
+If the user follows the the steps above and calculates PWMs for each of the two splice sites and start codon she will generate the following files that can be introduced directly into the newly developed parameter file:<br>
 
 <font size="2" face="arial black">
 </font><p><font size="2" face="arial black">&nbsp;<br class="hh">
@@ -262,7 +274,7 @@ If the user follows the the steps above and calculates PWMs for each of the two 
 </li><li> PWM for acceptor site in <tt>geneid</tt> format: <a href="./docs/training/parameter/acceptor.geneid">acceptor.geneid</a>
 </li><li> PWM for start codon in <tt>geneid</tt> format: <a href="./docs/training/parameter/starts.geneid">starts.geneid</a>
 </li></ul>
-<br><br>
+<br>
 
 Once the user has computed PWMs for all splice sites and start codon she can proceed to derive a model for the coding potential.  The model for coding DNA will be a Markov of order 4 or 5 depending on the <a href="./docs/training/html/gif.html">amount</a> of coding/non-coding data available. In order to estimate the number of coding and non-coding nucleotides de user can run the following BASH script:  <br><br>
 
@@ -277,7 +289,13 @@ gawk '{ l=length($2); L+=l; print l} END{ print "TOTAL: "L;}' all.intron.tbl
 ```
 <br><br>
 
-For this species we were provided with enough data to compute a more accurate Markov model of order 5 which was estimated on both exonic (<a href="./docs/training/output/all.cds_filter1.tbl">all.cds.tbl</a>) and intronic (<a href="./docs/training/output/all.intron.tbl">all.intron.tbl</a>) sequences. For the exon sequences we estimate the transition probability distribution of each nucleotide given the pentanucleotide preceding it for each of the three possible frames and an initial probability matrix from the pentamers observed at each codon position using the awk program <a href="./docs/training/software/MarkovMatrices.awk">MarkovMatrices.awk</a>. For the intron sequences a single transition matrix was computed as well as a single initial probabilty matrix using the awk script <a href="./docs/training/software/MarkovMatrices-noframe.awk">MarkovMatrices-noframe.awk</a>. Once the Initial and Transition probability matrices are calculated the user proceed to compute the coding potential. The coding potential is computed as log-likelihood ratio (as described in more detail elsewhere) using the the awk programs <a href="./docs/training/software/pro2log_ini.awk">pro2log_ini.awk</a> (ratios of Initial probability matrices between exonic and intronic sequences) and <a href="./docs/training/software/pro2log_tran.awk">pro2log_tran.awk</a> (ratios of Transition probability matrices between exonic and intronic sequences). The user should also open the actual programs to check for running options. <br><br>
+For this species we were provided with enough data to compute a more accurate Markov model of order 5 which was estimated on both exonic (<a href="./docs/training/output/all.cds_filter1.tbl">all.cds.tbl</a>) and intronic (<a href="./docs/training/output/all.intron.tbl">all.intron.tbl</a>) sequences. For the exon sequences we estimate the transition probability distribution of each nucleotide given the pentanucleotide preceding it for each of the three possible frames and an initial probability matrix from the pentamers observed at each codon position using the awk program <a href="./docs/training/software/MarkovMatrices.awk">MarkovMatrices.awk</a>.
+<br><br>
+
+For the intron sequences a single transition matrix was computed as well as a single initial probabilty matrix using the awk script <a href="./docs/training/software/MarkovMatrices-noframe.awk">MarkovMatrices-noframe.awk</a>. Once the Initial and Transition probability matrices are calculated the user proceed to compute the coding potential. 
+<br><br>
+
+The coding potential is computed as log-likelihood ratio (as described in more detail elsewhere) using the the awk programs <a href="./docs/training/software/pro2log_ini.awk">pro2log_ini.awk</a> (ratios of Initial probability matrices between exonic and intronic sequences) and <a href="./docs/training/software/pro2log_tran.awk">pro2log_tran.awk</a> (ratios of Transition probability matrices between exonic and intronic sequences). The user should also open the actual programs to check for running options. <br><br>
 
 
 The following BASH script employs a combination of the scripts indicated above, awk and linux commands that will allow the user to compute the coding potential in format which can be introduced into the <tt>geneid</tt> parameter file for this species.<br><br>
@@ -317,7 +335,7 @@ gawk 'BEGIN {p=-1}{if (((NR+2) % 3)==0) p+=1; print $2,p,$1,$3}' \
 gawk 'BEGIN {p=-1}{if (((NR+2) % 3)==0) p+=1; print $2,p,$1,$4}' \
   set1.cds-intron.5.transition &gt; <b>set1.cds-intron.5.transition.geneid</b>
 ```
-<br><br>
+<br>
 
 If the user goes through the training protocol described above of she should up with two coding potential probability matrix files which are ready to be inserted into the parameter file for this species: <br class="hh">
 
@@ -329,7 +347,7 @@ If the user goes through the training protocol described above of she should up 
 <li>  coding potential probability distribution ratio (Initial) in <tt>geneid</tt> format: <a href="./docs/training/parameter/set1.cds-intron.5.initial.geneid">set1.cds-intron.5.initial.geneid</a>
 </li><li>  coding potential probability distribution ratio (Transition) in <tt>geneid</tt> format: <a href="./docs/training/parameter/set1.cds-intron.5.transition.geneid">set1.cds-intron.5.transition.geneid</a>
 </li></ul>
-<br><br>
+<br>
 
 
 At this stage the user can start building an initial (un-optimized) version of the parameter file for <i>Perkinsus marinus</i> using the previously computed PWMs and the coding potential data. The user can obtain a "template" of a  <tt>geneid</tt> parameter file <a href="./docs/training/parameter/geneid_template.param">here</a>. <br><br>
@@ -392,10 +410,13 @@ Donor_Profile
 7 1 -5 0
 # These are the donor transition probabilities
 ```
+<br>
+
+
+Once the user has inserted the different PWM profiles following the instructions shown above she can proceed to insert the markov chain matrices intot the appropriate places in the parameter file.
 <br><br>
-
-
-Once the user has inserted the different PWM profiles following the instructions shown above she can proceed to insert the markov chain matrices intot the appropriate places in the parameter file. But first the user must indicate the Markov order number below "Markov_oligo_logs_file" in the parameter file (in this case "5" for a Markov model of this order). The user should then insert the Markov Initial and Transition probability matrices (<a href="./docs/training/parameter/set1.cds-intron.5.initial.geneid">set1.cds-intron.5.initial.geneid</a> and <a href="./docs/training/parameter/set1.cds-intron.5.transition.geneid">set1.cds-intron.5.transition.geneid</a>) below the text "Markov_Initial_probability_matrix" and "Markov_Transition_probability_matrix" respectively. <br><br> 
+ 
+But first the user must indicate the Markov order number below "Markov_oligo_logs_file" in the parameter file (in this case "5" for a Markov model of this order). The user should then insert the Markov Initial and Transition probability matrices (<a href="./docs/training/parameter/set1.cds-intron.5.initial.geneid">set1.cds-intron.5.initial.geneid</a> and <a href="./docs/training/parameter/set1.cds-intron.5.transition.geneid">set1.cds-intron.5.transition.geneid</a>) below the text "Markov_Initial_probability_matrix" and "Markov_Transition_probability_matrix" respectively. <br><br> 
 
 ```console
 # Parameters to Predict Exons: Markov chains(initial - transition)
@@ -409,7 +430,10 @@ Markov_Transition_probability_matrix
 ```
 <br><br>
 
-The parameter file has another section at its very end ("Gene model") which when optimized can improve the gene prediction by increasing the stringency of the gene assemblies.For example for  <i>Perkinsus marinus</i> when know from information extracted from the training set that 99% of 5076 introns range between 21 and 1600. Therefore the user can force <tt>geneid</tt> to only assemble genes within these limits by setting low and high boundaries for intron length below "INTRAgenic connections" that are similar to the range of values observed in the training set. It could also prove useful to set a minimum (and maximum) intergenic distance (below "INTERgeneic connections") especially in gene-dense organisms.<br> 
+The parameter file has another section at its very end ("Gene model") which when optimized can improve the gene prediction by increasing the stringency of the gene assemblies.For example for  <i>Perkinsus marinus</i> when know from information extracted from the training set that 99% of 5076 introns range between 21 and 1600. 
+<br><br>
+
+Therefore the user can force <tt>geneid</tt> to only assemble genes within these limits by setting low and high boundaries for intron length below "INTRAgenic connections" that are similar to the range of values observed in the training set. It could also prove useful to set a minimum (and maximum) intergenic distance (below "INTERgeneic connections") especially in gene-dense organisms.<br> 
 The values the user can insert for this species are shown below (in bold): <br><br> 
 
 ```console
@@ -436,10 +460,19 @@ First+:Internal+:Terminal+:Single+               End+              0:Infinity
 First-:Internal-:Terminal-:Single-               End-              0:Infinity
 ```
 
+<br>
+
+At this point the user will have a working <i>Perkinsus marinus</i> parameter file albeit not yet optimized. There are two parameters internal to the parameter file of geneid (elaborated in more detail elsewhere) which can be modified to optimize gene predictions. 
 <br><br>
 
-At this point the user will have a working <i>Perkinsus marinus</i> parameter file albeit not yet optimized. There are two parameters internal to the parameter file of geneid (elaborated in more detail elsewhere) which can be modified to optimize gene predictions. These parameters (shown <a href="./docs/training/html/optimization.html">here</a>) basically set cutoffs to the the scores of the predicted exons to minimize overprediction (eWF) and set the ratio of information from signal and coding statistics used (oWF).A more detailed explanation can be found elsewhere in our group's page. <br><br>
-"Optimization" basically consists of evaluating the <tt>geneid</tt> predictions on the training set against the training set annotations themselves and picking the combination of oWF and eWF that optimize the prediction accuracy as measured by accuracy at nucleotide, exon and gene level. Very briefly, "evaluate" gives the user a measure of the "sensitivity" or the proportion of annotated nucleotides, exons or genes that are predicted correctly and the "specificity" or the proportion of the predicted nucleotides/exons/genes which are true-positive (<i>i.e.</i>) fall within the annotations; a more detailed explanation can be found elsewhere). The evaluation tool we use to can be downloaded from <a href="./docs/training/software/Evaluation.tgz">here (tar-gzipped version)</a>.<br><br>
+These parameters (shown <a href="./docs/training/html/optimization.html">here</a>) basically set cutoffs to the the scores of the predicted exons to minimize overprediction (eWF) and set the ratio of information from signal and coding statistics used (oWF).A more detailed explanation can be found elsewhere in our group's page. 
+<br><br>
+
+
+"Optimization" basically consists of evaluating the <tt>geneid</tt> predictions on the training set against the training set annotations themselves and picking the combination of oWF and eWF that optimize the prediction accuracy as measured by accuracy at nucleotide, exon and gene level. 
+<br><br>
+
+Very briefly, "evaluate" gives the user a measure of the "sensitivity" or the proportion of annotated nucleotides, exons or genes that are predicted correctly and the "specificity" or the proportion of the predicted nucleotides/exons/genes which are true-positive (<i>i.e.</i>) fall within the annotations; a more detailed explanation can be found elsewhere). The evaluation tool we use to can be downloaded from <a href="./docs/training/software/Evaluation.tgz">here (tar-gzipped version)</a>.<br><br>
 "Optimization" requires some processing of the input files using a combination of linux and awk command line instructions as well as the awk tool <a href="./docs/training/software/gff2cds">gff2cds</a>. The steps involved in setting up the optimization process are shown in the BASH script below:<br><br>
 
 ```console
