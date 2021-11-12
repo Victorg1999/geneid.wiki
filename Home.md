@@ -334,6 +334,131 @@ All of the files can be obtained from our <a href="https://genome.crg.es/pub/sof
 
 # Geneid Parameter Files
 
+<p>&nbsp;<br class="hh">
+<code>geneid</code> has been trained on several species and it is being trained
+on other genomes as well. See <a href="./docs_1.2/chapter8/index.html">this help</a>
+for more details about the different parts of parameter files as well as their statistical meaning.
+<br><br>
+
+```diff
+- The parameter files for <code>geneid v 1.2</code> are not compatible with previous versions 
+
+- The parameter files for <code>geneid v 1.3 and 1.4</code> are not back-compatible with previous versions, however, version 1.2 parameter files ARE forward-compatible with version 1.3 and 1.4 
+```
+<br><br>
+</p>
+
+<b>List of available parameter files (<code>geneid v 1.3 and 1.4</code>):</b>
+
+<ul>
+<li><a href="https://genome.crg.es/pub/software/geneid/human.070123.param">Homo sapiens</a> (suitable for vertebrates) (UPDATED - January 2nd, 2007)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/drosophila.U12.070102.param">Drosophila melanogaster</a> (suitable for fly and mosquito) (UPDATED - January 2nd, 2007)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/apisumGCAG.param_Jun_27_2008">Acyrthosiphon pisum</a> (This version of the aphid parameter file detects GC donors and requires <code>geneid v 1.3 and above</code>)
+</li></ul>
+
+<b>List of available ANIMAL parameter files (<code>geneid v 1.2 and above</code>):</b>
+
+<ul>
+<li><a href="https://genome.crg.es/pub/software/geneid/human.param.Feb_22_2006">Homo sapiens</a> (suitable for vertebrates) (UPDATED - February 22nd, 2006)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/tetraodon.param.Apr_22_2004">Tetraodon nigroviridis</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/lloa.param.Jan_27_2010">Loa loa</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/celegans.param.Dec_20_2006">Caenorhabditis elegans</a>  (UPDATED - December 20th, 2006)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/cintestinalis.param_Apr_26_2006">Ciona intestinalis</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/odioica.param_Nov_10_2006">Oikopleura dioica</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/sjaponica.param.Sep_9_2005">Schistosoma japonicum</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/dlongipes.param.Oct_18_2012">Dinoponera longipes</a> (dino ant)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/nvitripennis.param.Oct_6_2008">Nasonia vitripennis</a> (parasitoid wasp species)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/pcanadensis.Jul_13_2012">Polistes canadensis</a>  (red paper wasp)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/poccidentalis.Feb_13_2017">Polybia occidentalis</a>  (camoati wasp) (NEW - Feb 13th, 2017)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/mcingulata.Feb_13_2017">Metapolybia cingulata</a>  (paper wasp) (NEW - Feb 13th, 2017)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/lflavolineata.param.Nov_29_2017">Liostenogaster flavolineata</a>  (tropical hover wasp) (NEW - Nov 29th, 2017)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/hsaltator.param.Jun_26_2012">Harpegnathos saltator </a> 
+</li><li><a href="https://genome.crg.es/pub/software/geneid/dmelanogaster.param.Nov_13_2015">Drosophila melanogaster</a> (suitable for species of fly and mosquito) (UPDATED: Nov 13, 2015)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/cpipiens.param.Jan_23_2007">Culex pipiens</a> (suitable for species of mosquito)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/amel.param.Jan_15_2011">Apis mellifera</a> (European honey bee) 
+</li><li><a href="https://genome.crg.es/pub/software/geneid/adorsata.param.Nov_6_2014">Apis dorsata</a> (Giant bee)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/aflorea.param.Nov_27_2014">Apis florea</a> (Dwarf bee)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/bimpatiens.param_May_24_2011">Bombus impatiens</a> (common eastern bumble bee)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/bterrestris.param_Jul_14_2011">Bombus terrestris</a> (buff-tailed bumble bee)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/apisum.param_Jun_26_2008">Acyrthosiphon pisum</a> (pea aphid)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/ccedri.param.May_26_2014">Cinara cedri</a> (aphid species)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/rechinopus.param.Jul_20_2016">Rhizoglyphus echinopus</a> (bulbmite) (NEW - July 20th, 2016)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/atosichella.param.Jun_25_2018">Aceria tosichella</a> (NEW - June 25th, 2018)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/gbullatarudis.param.May_29_2018">Gyrodactylus bullatarudis</a> (NEW - May 29th, 2018)
+</li></ul>
+
+<b>List of available PROTIST parameter files (<code>geneid v 1.2 and above</code>):</b>
+
+<ul>
+<li><a href="https://genome.crg.es/pub/software/geneid/dictyostelium.param.Mar_8_2006">Dictyostelium discoideum</a> 
+</li><li><a href="https://genome.crg.es/pub/software/geneid/pmarinus.param.Feb_8_2007">Perkinsus marinus</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/pvivax.param_May_31_2011">Plasmodium vivax</a> 
+</li><li><a href="https://genome.crg.es/pub/software/geneid/plasmodium.param.Apr_22_2004">Plasmodium falciparum</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/tbrucei.param.Feb_7_2006">Trypanosoma brucei</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/bhominis.param.Oct_16_2008">Blastocystis hominis</a> 
+</li><li><a href="https://genome.crg.es/pub/software/geneid/cubiquitum.param.Sep_3_2018">Cryptosporidium ubiquitum</a> (NEW - September 3rd, 2018)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/cparvum.param.Sep_3_2018">Cryptosporidium parvum</a> (NEW - September 3rd, 2018)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/ptetraurelia.param.Mar_5_2005">Paramecium tetraurelia</a> (uses codon table 6 -only TGA is a stop codon-. Please contact us for modified version of geneid required to predict on this species)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/tthermophila.Feb_2_2012">Tetrahymena thermophila</a> (uses codon table 6 -only TGA is a stop codon-. Please contact us for modified version of geneid required to predict on this species)
+</li></ul>
+
+
+<b>List of available PLANT parameter files (<code>geneid v 1.2 and above</code>):</b>
+
+<ul>
+<li><a href="https://genome.crg.es/pub/software/geneid/taestivum.param.Feb_12_2014">Triticum aestivum</a> (wheat) (UPDATED - February 12th, 2014)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/rice.param.Aug_3_2004">Oryza sativa</a> (rice)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/bdistachyon.param.Feb_14_2012">Brachypodium distachyon</a>  (a grass spp.)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/solanaceae.param.Oct_10_2005">Solanaceae</a> (suitable for species of tomato, potato, tobacco and petunia)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/slycopersicum.param_Jan_16_2008">Solanum lycopersicum</a> (tomato) 
+</li><li><a href="https://genome.crg.es/pub/software/geneid/stuberosum.param.Feb_17_2011">Solanum tuberosum</a> (potato)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/pvulgaris.param.Sep_29_2011">Phaseolus vulgaris</a> (common bean)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/cmelo.param.Jan_21_2011">Cucumis melo</a> (melon) (UPDATED - January 21st, 2011)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/cucurbitaceae.param.Aug_14_2009">Cucumis spp.</a> (suitable for species of melon and cucumber)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/vvinifera.param.Jan_12_2007">Vitis vinifera</a> (grape)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/arabidopsis.param.Aug_4_2004">Arabidopsis thaliana</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/ccrispus.param.Mar_20_2009">Chondrus crispus</a> (red algae)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/macuminata.param.Jun_9_2010">Musa acuminata</a> (banana tree)
+</li></ul>
+
+
+<b>List of available FUNGI parameter files (<code>geneid v 1.2 and above</code>):</b>
+
+<ul>
+<li><a href="https://genome.crg.es/pub/software/geneid/aspergillus.param.Mar_5_2004">Emericella nidulans</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/neurospora.param.Mar_1_2004">Neurospora crassa</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/cneoformans.param.Jul_10_2006">Filobasidiella neoformans</a>  
+</li><li><a href="https://genome.crg.es/pub/software/geneid/cinereus.param.Apr_14_2004">Coprinopsis cinerea</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/chaetomium.param.Mar_24_2005">Chaetomium globosum</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/snodorum.param.Apr_18_2005">Stagonospora nodorum</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/roryzae.param.May_12_2005">Rhizopus oryzae</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/ssclerotiorum.param.Jun_7_2005">Sclerotinia sclerotiorum</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/hcapsulatum.param.Oct_6_2005">Histoplasma capsulatum</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/cimmitis.param.Oct_6_2005">Coccidioides immitis</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/sjaponicus.param_Oct_12_2006">Schizosaccharomyces japonicus</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/pinfestans.param.Nov_9_2006">Phytophthora infestans</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/bdendrobatidis.param.Dec_4_2006">Batrachochytrium dendrobatidis</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/pgraminis.param.Jan_26_2007">Puccinia graminis</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/foxysporum.param.Feb_8_2012">Fusarium oxysporum</a> 
+</li><li><a href="https://genome.crg.es/pub/software/geneid/pcucumerina.param.Jul_5_2013">Plectosphaerella cucumerina</a>
+</li></ul>
+
+<b>List of available parameter files for OLDER VERSION OF GENEID (<code>geneid v 1.1</code>):</b>
+
+<ul>
+<li><a href="https://genome.crg.es/pub/software/geneid/human.param.Mar_28_2003">Homo sapiens</a> (suitable for vertebrates)
+</li><li><a href="https://genome.crg.es/pub/software/geneid/drosophila.param.Mar_28_2003">Drosophila melanogaster</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/tetraodon.param.Dec_8_2003">Tetraodon nigroviridis</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/dictyostelium.param.Mar_28_2003">Dictyostelium discoideum</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/plasmodium.param.Mar_28_2003">Plasmodium falciparum</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/wheat.param.Nov_4_2003">Triticum aestivum</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/celegans.param.Mar_10_2004">Caenorhabditis elegans</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/arabidopsis.param.Jun_6_2003">Arabidopsis thaliana</a>
+</li><li><a href="https://genome.crg.es/pub/software/geneid/rice.param.Dec_4_2003">Oryza sativa</a>
+</li></ul>
+
+
+
 # Geneid on line
 
 geneid homepage including more information about program such as accuracy or efficiency (benchmarking) and a geneid online webserver service are provided over there:
