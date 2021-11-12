@@ -542,6 +542,10 @@ If you need help about geneid, send a message to:
 
 *   [geneid@imim.es](mailto:geneid@imim.es)
 
+<hr>
+
+<b> This training tutorial document was prepared by: Francisco Camara.</b>
+
 [Back to top](#top)
 
 [Next Chapter](https://github.com/Victorg1999/geneid/wiki/1.1-Signals,-exons-and-genes)
