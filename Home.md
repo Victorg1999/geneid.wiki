@@ -489,7 +489,7 @@ geneid distribution can be obtained through anonymous ftp to:
 
 <ul class="lst">
 
-<li> E. Blanco, G. Parra and R. Guig�, <br class="hh">
+<li> E. Blanco, G. Parra and R. Guigo, <br class="hh">
       "Using geneid to Identify Genes.", <br class="hh">
       <b>In</b> A. Baxevanis, editor: <br class="hh">
       <i>Current Protocols in Bioinformatics.</i> Unit 4.3. <br class="hh">
@@ -502,15 +502,15 @@ geneid distribution can be obtained through anonymous ftp to:
 
 
 
-<li> G. Parra, E. Blanco, and R. Guig�, <br class="hh">
+<li> G. Parra, E. Blanco, and R. Guigo, <br class="hh">
      "Geneid in <i> Drosophila</i>", <br class="hh">
      <i>Genome Research</i> 10(4):511-515 (2000). <br><br class="hh"></li>
 
-<li> R. Guig�,  <br class="hh">
+<li> R. Guigo,  <br class="hh">
      "Assembling genes from predicted exons in linear time with dynamic programming",   <br class="hh">
      <i>Journal of Computational Biology</i>, 5:681-702 (1998). <br><br class="hh"></li>
 
-<li> R. Guig�, S. Knudsen, N. Drake, and T. F. Smith,   <br class="hh">
+<li> R. Guigo, S. Knudsen, N. Drake, and T. F. Smith,   <br class="hh">
      "Prediction of gene structure",  <br class="hh">
      <i>Journal of Molecular Biology</i>, 226:141-157 (1992). <br></li>
 
