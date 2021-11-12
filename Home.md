@@ -246,6 +246,7 @@ All of the files can be obtained from our <a href="https://genome.crg.es/pub/sof
 <font color="red">Type: md5sum geneid_v1.2.March_1_2005.tar.gz</font><br><br>
 <font color="green">-&gt; 6f350210ead7e49ac76be1fd17ef91f9</font>
 </blockquote>
+<br>
 <li>
 <em><tt>geneid v 1.2</tt> Solaris 64-bits distribution</em><br>
 (Makefiles optimized by Mithun Sridharan, Sun Microsystems GmbH)<br>
