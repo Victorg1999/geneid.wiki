@@ -20,6 +20,7 @@
 6.  [Accuracy](#accuracy)
 7.  [Speed](#speed)
 8.  [Source Code Distribution](#source-code-distribution)
+9.  [Geneid Parameter Files](#geneid-parameter-files)
 122.  [geneid on line](#geneid-on-line)
 123.  [Geneid authors email address](#geneid-authors-email-address)
 
@@ -263,6 +264,67 @@ All of the files can be obtained from our <a href="https://genome.crg.es/pub/sof
 <p>
 <a href="./docs/chapter3/index.html">Instructions to install <tt>geneid</tt></a> in your computer. <br class="hh">
 </p>
+
+<br>
+
+<p>
+<b>Old releases:</b> <br class="hh"><br>
+</p>
+
+<br>
+
+<p>
+<tt>geneid v 1.1:</tt>
+</p>
+
+<ul>
+<li>
+<em><tt>geneid v 1.1</tt> full distribution: source code and documentation</em> <br>
+<a href="https://genome.crg.es/pub/software/geneid/geneid_v1.1.Feb_26_2003.tar.gz">[DOWNLOAD]</a> <br></li>
+<li>
+<em><tt>geneid v 1.1</tt> Linux binary</em>  (gcc version 2.95 19990728)<br>
+<a href="https://genome.crg.es/pub/software/geneid/geneid.Oct_09_2002">[DOWNLOAD]</a>
+</li><li>
+<em><tt>geneid v 1.1</tt> documentation (HTML)</em> <br>
+<a href="https://genome.crg.es/pub/software/geneid/docs.Jul_15_2002.tar.gz">[DOWNLOAD]</a>
+<a href="./docs/index.html">[READ]</a><br></li>
+</ul>
+
+<br>
+
+<p><tt>geneid v 1.0:</tt>
+</p>
+
+<ul>
+<li> <em><tt>geneid v 1.0</tt> full distribution: source code and documentation</em><br>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="https://genome.crg.es/pub/software/geneid/geneid_v1.0.Sep_08_2000.tar.gz">[DOWNLOAD]</a> <br></li>
+
+<li> <em><tt>geneid v 1.0</tt> binary files for some architectures</em> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="https://genome.crg.es/pub/software/geneid/geneid_v1.0.Linux.Sep_08_2000.tar.gz">Linux</a>,
+<a href="https://genome.crg.es/pub/software/geneid/geneid_v1.0.SGI.Sep_08_2000.tar.gz">SGI</a> and
+<a href="https://genome.crg.es/pub/software/geneid/geneid_v1.0.Solaris.Aug_22_2000.tar.gz">Solaris</a>. <br></li>
+
+<li> <em><tt>geneid v 1.0</tt> documentation (PostScript)</em> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="https://genome.crg.es/pub/software/geneid/docs.Aug_22_2000.ps.gz">[DOWNLOAD]</a><br></li>
+</ul>
+
+<br>
+
+<p>
+<tt>geneid v 1.0 (Parallel version):</tt>
+<font color="red"> -- Requires UNIX/LINUX pthreads library --</font> <br>
+</p>
+
+<ul>
+<li> <em><tt>geneid Parallel</tt> full distribution: source code and documentation</em> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="https://genome.crg.es/pub/software/geneid/geneidP_v1.0.Jan_08_2001.tar.gz">[DOWNLOAD]</a> <br></li>
+</ul>
+
+# Geneid Parameter Files
 
 # Geneid on line
 
