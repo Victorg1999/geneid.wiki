@@ -175,76 +175,80 @@ All of the files can be obtained from our <a href="https://genome.crg.es/pub/sof
 </p>
 
 <ul>
-<li>
-<em><tt>geneid v 1.4.4</tt> full distribution: source code and documentation</em><br>
+<details close>
+<summary><em><tt>geneid v 1.4.4</tt> full distribution: source code and documentation</em></summary>
+<br>
 <b>(documentation does not yet reflect new features; for help, type geneid -h)</b><br>
-<a href="https://genome.crg.es/pub/software/geneid/geneid_v1.4.4.Jan_13_2011.tar.gz">[DOWNLOAD]</a> <br><br></li>
+<a href="https://genome.crg.es/pub/software/geneid/geneid_v1.4.4.Jan_13_2011.tar.gz">[DOWNLOAD]</a> <br><br>
 <b>Note: </b>Please, verify the check-sum file value<br><br>
 <blockquote>
 <font color="red">Type: md5sum  geneid_v1.4.4.Jan_13_2011.tar.gz</font><br><br>
 <font color="green">-&gt; 05c00f283a8fa996418aff0bc8db1c6d</font>
 </blockquote>
+</details close>
 </ul>
 
 <br>
 
 <ul>
-<li>
+<details close>
+<summary> <tt>geneid v 1.4.4 (current development version):</tt></summary>
 <p>
-<tt>geneid v 1.4.4 (current development version):</tt><br>
+<br>
 </p>
 <em><tt>geneid v 1.4.4</tt> full distribution: source code and documentation</em><br>
 <b>(documentation does not yet reflect new features; for help, type geneid -h)</b><br>
-<a href="https://genome.crg.es/pub/software/geneid/geneid_v1.4.4.Jan_13_2011.tar.gz">[DOWNLOAD]</a> <br><br></li>
+<a href="https://genome.crg.es/pub/software/geneid/geneid_v1.4.4.Jan_13_2011.tar.gz">[DOWNLOAD]</a> <br><br>
 <b>Note: </b>Please, verify the check-sum file value<br><br>
 <blockquote>
 <font color="red">Type: md5sum  geneid_v1.4.4.Jan_13_2011.tar.gz</font><br><br>
 <font color="green">-&gt; 05c00f283a8fa996418aff0bc8db1c6d</font>
 </blockquote>
+</details close>
 </ul>
 
 <br>
 
-<p>
-<tt>geneid v 1.3 preview release 3 (version used for NGASP phase II category 4):</tt><br>
-</p>
 <ul>
-<li>
+<details close>
+<summary> <tt>geneid v 1.3 preview release 3 (version used for NGASP phase II category 4):</tt></summary>
+<p>
+<br>
+</p>
 <em><tt>geneid v 1.3</tt> full distribution: source code and documentation</em><br>
 <b>(documentation does not yet reflect new features; for help, type geneid -h)</b><br>
-<a href="https://genome.crg.es/pub/software/geneid/geneid_v1.3.Mar_30_2007.tar.gz">[DOWNLOAD]</a> <br><br></li>
+<a href="https://genome.crg.es/pub/software/geneid/geneid_v1.3.Mar_30_2007.tar.gz">[DOWNLOAD]</a> <br><br>
 <b>Note: </b>Please, verify the check-sum file value<br><br>
 <blockquote>
 <font color="red">Type: md5sum geneid_v1.3.Mar_30_2007.tar.gz</font><br><br>
 <font color="green">-&gt; 10cad4e6ae25a57fcc6bb062692626ae</font>
 </blockquote>
+</summary>
 </ul>
 
 <br>
 
-<tt>geneid v 1.3 preview release 1 (version used for NGASP phase I category 1):</tt>
 <ul>
-<li>
+<details close>
+<summary> <tt>geneid v 1.3 preview release 1 (version used for NGASP phase I category 1):</tt></summary>
 <em><tt>geneid v 1.3</tt> full distribution: source code and documentation</em><br>
 <b>(documentation does not yet reflect new features; for help, type geneid -h)</b><br>
-<a href="https://genome.crg.es/pub/software/geneid/geneid_v1.3.Dec_21_2006.tar.gz">[DOWNLOAD]</a> <br><br></li>
+<a href="https://genome.crg.es/pub/software/geneid/geneid_v1.3.Dec_21_2006.tar.gz">[DOWNLOAD]</a> <br><br>
 <b>Note: </b>Please, verify the check-sum file value<br><br>
 <blockquote>
 <font color="red">Type: md5sum geneid_v1.3.Dec_21_2006.tar.gz</font><br><br>
 <font color="green">-&gt; 1ff0f870e5ec5a553e4603102a9d7c62</font>
 </blockquote>
+</details close>
 </ul>
 
 <br>
 
-<p>
-<tt>geneid v 1.2:</tt><br>
-</p>
-
 <ul>
-<li>
-<em><tt>geneid v 1.2</tt> full distribution: source code and documentation</em><br>
-<a href="https://genome.crg.es/pub/software/geneid/geneid_v1.2.March_1_2005.tar.gz">[DOWNLOAD]</a> <br><br></li>
+<details close>
+<summary> <em><tt>geneid v 1.2</tt> full distribution: source code and documentation</em></summary>
+<br>
+<a href="https://genome.crg.es/pub/software/geneid/geneid_v1.2.March_1_2005.tar.gz">[DOWNLOAD]</a> <br><br>
 <b>Note: </b>Please, verify the check-sum file value<br><br>
 <blockquote>
 <font color="red">Type: md5sum geneid_v1.2.March_1_2005.tar.gz</font><br><br>
@@ -266,6 +270,7 @@ All of the files can be obtained from our <a href="https://genome.crg.es/pub/sof
 <li>
 <em><tt>geneid v 1.2</tt> documentation (HTML)</em> <br>
 <a href="./docs_1.2/index.html">[READ]</a><br></li>
+</details close>
 </ul>
 
 <br>
