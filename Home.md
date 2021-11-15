@@ -94,19 +94,19 @@ and <em>Tetraodon nigroviridis</em> (which can be used for <em>Fugu rubripes</em
 ##  Samples
 <ul><font size="2" face="arial black">
 <li> INPUT: <a href="https://github.com/Victorg1999/geneid/blob/master/docs/chapter4/sequence/test.fa">test.fa</a>
-</li><li> <a href="https://github.com/Victorg1999/geneid/wiki/1.3-Running-geneid#--prediction-of-acceptor-splice-sites">Prediction of acceptor splice sites</a>
-</li><li> <a href="https://github.com/Victorg1999/geneid/wiki/1.3-Running-geneid#--prediction-of-exons">Prediction of exons</a>
-</li><li> <a href="https://github.com/Victorg1999/geneid/wiki/1.3-Running-geneid#--gene-prediction">Gene prediction</a>
-</li><li> <a href="https://github.com/Victorg1999/geneid/wiki/1.3-Running-geneid#--geneid-samples-re-annotation">Improving gene prediction by using re-annotation</a>
-</li><li> <a href="https://github.com/Victorg1999/geneid/wiki/1.3-Running-geneid#--geneid-samples-homology-information">Improving gene prediction by using homology information</a>
+</li><li> <a href="https://github.com/Victorg1999/geneid/wiki/Running-geneid#--prediction-of-acceptor-splice-sites">Prediction of acceptor splice sites</a>
+</li><li> <a href="https://github.com/Victorg1999/geneid/wiki/Running-geneid#--prediction-of-exons">Prediction of exons</a>
+</li><li> <a href="https://github.com/Victorg1999/geneid/wiki/Running-geneid#--gene-prediction">Gene prediction</a>
+</li><li> <a href="https://github.com/Victorg1999/geneid/wiki/Running-geneid#--geneid-samples-re-annotation">Improving gene prediction by using re-annotation</a>
+</li><li> <a href="https://github.com/Victorg1999/geneid/wiki/Running-geneid#--geneid-samples-homology-information">Improving gene prediction by using homology information</a>
 </li></font></ul>
 
 ##  Formats
 <ul><font size="2" face="arial black">
-<li><a href="https://github.com/Victorg1999/geneid/wiki/1.3-Running-geneid#--geneid-format">geneid format</a> (default)
-</li><li><a href="https://github.com/Victorg1999/geneid/wiki/1.3-Running-geneid#--gff-output-format">gff format</a>
-</li><li><a href="https://github.com/Victorg1999/geneid/wiki/1.3-Running-geneid#--xml-output-format">xml format</a>
-</li><li><a href="https://github.com/Victorg1999/geneid/wiki/1.3-Running-geneid#--geneid-extended-output-format">extended format (geneid and gff formats)</a>
+<li><a href="https://github.com/Victorg1999/geneid/wiki/Running-geneid#--geneid-format">geneid format</a> (default)
+</li><li><a href="https://github.com/Victorg1999/geneid/wiki/Running-geneid#--gff-output-format">gff format</a>
+</li><li><a href="https://github.com/Victorg1999/geneid/wiki/Running-geneid#--xml-output-format">xml format</a>
+</li><li><a href="https://github.com/Victorg1999/geneid/wiki/Running-geneid#--geneid-extended-output-format">extended format (geneid and gff formats)</a>
 </li></font></ul>
 
 # Training Geneid
