@@ -281,7 +281,7 @@ All of the files can be obtained from our <a href="https://genome.crg.es/pub/sof
 
 <li>
 <em><tt>geneid v 1.2</tt> documentation (HTML)</em> <br>
-<a href="./docs_1.2/index.html">[READ]</a><br></li>
+<a href="https://github.com/Victorg1999/geneid/wiki">[READ]</a><br></li>
 </details close>
 </ul>
 
