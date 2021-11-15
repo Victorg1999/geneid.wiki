@@ -372,7 +372,7 @@ All of the files can be obtained from our <a href="https://genome.crg.es/pub/sof
 
 <p>&nbsp;<br class="hh">
 <code>geneid</code> has been trained on several species and it is being trained
-on other genomes as well. See <a href="./docs_1.2/chapter8/index.html">this help</a>
+on other genomes as well. See <a href="https://github.com/Victorg1999/geneid/wiki/Geneid-parameter-file">this help</a>
 for more details about the different parts of parameter files as well as their statistical meaning.
 <br><br>
 
