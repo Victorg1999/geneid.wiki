@@ -291,6 +291,22 @@ All of the files can be obtained from our <a href="https://genome.crg.es/pub/sof
 <a href="https://github.com/Victorg1999/geneid/wiki/1.2-How-to-install-geneid">Instructions to install <tt>geneid</tt></a> in your computer. <br class="hh">
 </p>
 
+<details close>
+
+<summary><i>Geneid</i> Chapter's Documentation</summary><br>
+
+[1. Signals, exons and genes](https://github.com/Victorg1999/geneid/wiki/Signals,-exons-and-genes)<br>
+[2. How to install geneid](https://github.com/Victorg1999/geneid/wiki/How-to-install-geneid)<br>
+[3. Running Geneid](https://github.com/Victorg1999/geneid/wiki/Running-geneid)<br>
+[4. Assembling predicted exons into gene structures](https://github.com/Victorg1999/geneid/wiki/Assembling-predicted-exons-into-gene-structures)<br>
+[5. Introducing external information: annotations](https://github.com/Victorg1999/geneid/wiki/Introducing-external-information:-annotations)<br>
+[6. Using sequence homology information](https://github.com/Victorg1999/geneid/wiki/Using-sequence-homology-information)<br>
+[7. Geneid parameter file](https://github.com/Victorg1999/geneid/wiki/Geneid-parameter-file)<br>
+[8. Source Code Documentation](https://github.com/Victorg1999/geneid/wiki/Source-Code-Documentation)<br>
+[9. Geneid History](https://github.com/Victorg1999/geneid/wiki/Geneid-History)<br>
+
+</details close>
+
 <hr>
 
 <p>
@@ -360,11 +376,12 @@ on other genomes as well. See <a href="./docs_1.2/chapter8/index.html">this help
 for more details about the different parts of parameter files as well as their statistical meaning.
 <br><br>
 
-```diff
-- The parameter files for <code>geneid v 1.2</code> are not compatible with previous versions 
+:information_source: 
 
-- The parameter files for <code>geneid v 1.3 and 1.4</code> are not back-compatible with previous versions, however, version 1.2 parameter files ARE forward-compatible with version 1.3 and 1.4 
-```
+The parameter files for <code>geneid v 1.2</code> are not compatible with previous versions 
+
+The parameter files for <code>geneid v 1.3 and 1.4</code> are not back-compatible with previous versions, however, version 1.2 parameter files ARE forward-compatible with version 1.3 and 1.4 
+
 <br><br>
 </p>
 
