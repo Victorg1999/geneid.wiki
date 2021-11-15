@@ -326,7 +326,7 @@ All of the files can be obtained from our <a href="https://genome.crg.es/pub/sof
 <br>
 <li><em><tt>geneid v 1.1</tt> documentation (HTML)</em> <br>
 <a href="https://genome.crg.es/pub/software/geneid/docs.Jul_15_2002.tar.gz">[DOWNLOAD]</a>
-<a href="./docs/index.html">[READ]</a><br></li>
+<a href="https://github.com/Victorg1999/geneid/wiki">[READ]</a><br></li>
 </details close>
 </ul>
 
