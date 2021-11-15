@@ -122,7 +122,7 @@ The user can go through an example of a typical <tt>geneid</tt> "training" proto
 # Gene predictions on genomes
 
 <p>&nbsp;<br class="hh">
-This <a href="https://genome.crg.es/genepredictions/index.html">link</a> contains the set of predicted genes
+This <a href="https://github.com/Victorg1999/geneid/wiki/GENE-PREDICTIONS-on-WHOLE-GENOMES">link</a> contains the set of predicted genes
 using <tt>geneid</tt> on the recently sequenced genomes (<i>Drosophila melanogaster, Homo sapiens, Mus musculus,
 Fugu rubripes or Dictyostelium discoideum</i>) for some of their most common releases.
 </p>
