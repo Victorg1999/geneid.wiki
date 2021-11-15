@@ -2,7 +2,7 @@
 
 * [References](#references)
 * [Authors and acknowledgements](#authors-and-acknowledgements)
-* [Go Wiki](https://github.com/Victorg1999/geneid/wiki)
+* [INDEX](https://github.com/Victorg1999/geneid/wiki)
 
 <br>
 
