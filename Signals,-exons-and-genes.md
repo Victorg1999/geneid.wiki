@@ -16,9 +16,6 @@ Table of contents:
 geneid is a program to predict genes in anonymous genomic sequences designed with a hierarchical structure. First of all, splice sites and start/stop codons are predicted and scored along the DNA sequence by using Position Weight Arrays (PWA). Secondly, exons are built from the set of predicted signals before. Exons are scored as the sum of the scores of the defining sites, plus the log-likelihood ratio of a Markov model to distinguish between coding and non-coding DNA. Finally, from the set of predicted exons, the best gene structure is assembled maximizing the sum of the scores of the assembled exons.
 
   
-
-  
-
 # Signals
 
 geneid is able to detect the following signals:
@@ -76,6 +73,6 @@ Gene structures are series of frame compatible exons that are assembled followin
 
 [Back to top](#top)
 
-[Previous Chapter](https://github.com/Victorg1999/geneid/wiki) · . [Next Chapter](https://github.com/Victorg1999/geneid/wiki/1.2-How-to-install-geneid)
+[Previous Chapter](https://github.com/Victorg1999/geneid/wiki) · . [Next Chapter](https://github.com/Victorg1999/geneid/wiki/How-to-install-geneid)
 
 Enrique Blanco Garcia © 2003
