@@ -171,7 +171,7 @@ as well as several parameters files and other extra information.
 All of the files can be obtained from our <a href="https://genome.crg.es/pub/software/geneid/">ftp server</a>: <br>
 </p>
 
-<p><b>Cummulative change log: </b><a href="ChangeLog">ChangeLog</a>
+<p><b>Cummulative change log: </b><a href="https://genome.crg.es/software/geneid/ChangeLog">ChangeLog</a>
 </p>
 
 <p>
