@@ -134,7 +134,7 @@ Because of the lack of well annotated large genomic sequences, it is
 difficult to assess the accuracy of "ab initio" gene finders. We have
 attempted to analyze the accuracy of geneid in a number of different
 sets. We believe  that in the analysis of large genomic sequences <tt>geneid</tt> may be superior to other existing tools.  A side by side comparison with
-<tt>genscan</tt> can be found <a href="https://genome.crg.es/software/geneid/accuracy.html">here.</a>
+<tt>genscan</tt> can be found <a href="https://github.com/Victorg1999/geneid/wiki/geneid-Accuracy">here.</a>
 </p>
 
 # Speed
