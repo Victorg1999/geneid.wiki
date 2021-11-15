@@ -288,7 +288,7 @@ All of the files can be obtained from our <a href="https://genome.crg.es/pub/sof
 <br>
 
 <p>
-<a href="https://github.com/Victorg1999/geneid/wiki/1.2-How-to-install-geneid">Instructions to install <tt>geneid</tt></a> in your computer. <br class="hh">
+<a href="https://github.com/Victorg1999/geneid/wiki/How-to-install-geneid">Instructions to install <tt>geneid</tt></a> in your computer. <br class="hh">
 </p>
 
 <details close>
