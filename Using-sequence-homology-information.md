@@ -55,7 +55,7 @@ i.e. Given a sequence which its first position is called 1, one HSP which starts
 
   
 
-In geneid, the frame is defined as the number of nucleotides (0,1,2) from the first nucleotide in the exon sequence to the the first nucleotide in the first COMPLETE codon translated from the genomic sequence ([see section Frame and Remainder (chapter)](https://github.com/Victorg1999/geneid/wiki/Signals,-exons-and-genes#frame-and-remainder)).  
+In geneid, the frame is defined as the number of nucleotides (0,1,2) from the first nucleotide in the exon sequence to the the first nucleotide in the first COMPLETE codon translated from the genomic sequence ([see section Frame and Remainder chapter](https://github.com/Victorg1999/geneid/wiki/Signals,-exons-and-genes#frame-and-remainder)).  
 
 * * *
 
